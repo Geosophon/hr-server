@@ -1,0 +1,222 @@
+{
+  "table": {
+    "name": "hr_ai_digest",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "t1.id",
+      "t1.title",
+      "to_char(t1.business_date, 'YYYY-MM-DD') as business_date",
+      "t1.trigger_kind",
+      "t1.item_count",
+      "t1.target_count",
+      "t1.state",
+      "to_char(t1.found_time, 'YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') as found_time",
+      "(select case when count(*)=0 then 'pending' when bool_or(n.state='unknown') then 'unknown' when bool_and(n.state in ('accepted','succeeded')) then 'accepted' when bool_or(n.state in ('accepted','succeeded')) and bool_or(n.state in ('failed','blocked','cancelled')) then 'partial_failed' when bool_or(n.state in ('failed','blocked','cancelled')) then 'failed' when bool_or(n.state='running') then 'running' else 'pending' end from hr_ai_digest_recipient r left join hr_notification_task n on n.id=r.notification_task_id and n.tenant_id=r.tenant_id and n.application_id=r.application_id where r.tenant_id=t1.tenant_id and r.application_id=t1.application_id and r.digest_id=t1.id) as dispatch_state",
+      "(select string_agg(r.recipient_name,'、' order by r.id) from hr_ai_digest_recipient r where r.tenant_id=t1.tenant_id and r.application_id=t1.application_id and r.digest_id=t1.id) as recipient_names"
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "pageSize": 20
+  },
+  "order": [
+    "t1.found_time desc",
+    "t1.id desc"
+  ],
+  "columns": [
+    {
+      "field": "title",
+      "title": "快递标题",
+      "width": 260,
+      "visible": true
+    },
+    {
+      "field": "businessDate",
+      "title": "日期",
+      "width": 120,
+      "visible": true
+    },
+    {
+      "field": "triggerKind",
+      "title": "触发方式",
+      "width": 100,
+      "visible": true
+    },
+    {
+      "field": "itemCount",
+      "title": "实际条数",
+      "width": 100,
+      "visible": true
+    },
+    {
+      "field": "targetCount",
+      "title": "目标条数",
+      "width": 100,
+      "visible": true
+    },
+    {
+      "field": "state",
+      "title": "生成状态",
+      "width": 120,
+      "visible": true
+    },
+    {
+      "field": "dispatchState",
+      "title": "发送状态",
+      "width": 120,
+      "visible": true
+    },
+    {
+      "field": "recipientNames",
+      "title": "接收人",
+      "width": 180,
+      "visible": true
+    },
+    {
+      "field": "foundTime",
+      "title": "生成时间",
+      "width": 180,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "t1.title",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "businessDate",
+        "var": "t1.business_date",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "state",
+        "var": "t1.state",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "dispatchState",
+        "var": "(select case when count(*)=0 then 'pending' when bool_or(n.state='unknown') then 'unknown' when bool_and(n.state in ('accepted','succeeded')) then 'accepted' when bool_or(n.state in ('accepted','succeeded')) and bool_or(n.state in ('failed','blocked','cancelled')) then 'partial_failed' when bool_or(n.state in ('failed','blocked','cancelled')) then 'failed' when bool_or(n.state='running') then 'running' else 'pending' end from hr_ai_digest_recipient r left join hr_notification_task n on n.id=r.notification_task_id and n.tenant_id=r.tenant_id and n.application_id=r.application_id where r.tenant_id=t1.tenant_id and r.application_id=t1.application_id and r.digest_id=t1.id)",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 12,
+          "attrs": {
+            "label": "标题关键词",
+            "clearable": true
+          }
+        },
+        {
+          "id": "businessDate",
+          "model": "businessDate",
+          "type": "ZZDatePicker",
+          "span": 12,
+          "attrs": {
+            "label": "日期",
+            "clearable": true,
+            "valueFormat": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "state",
+          "model": "state",
+          "type": "ZZSelect",
+          "span": 12,
+          "attrs": {
+            "label": "生成状态",
+            "clearable": true
+          },
+          "options": [
+            {
+              "value": "queued",
+              "label": "排队中"
+            },
+            {
+              "value": "collecting",
+              "label": "采集中"
+            },
+            {
+              "value": "generating",
+              "label": "生成中"
+            },
+            {
+              "value": "ready",
+              "label": "待发送"
+            },
+            {
+              "value": "published",
+              "label": "已发布"
+            },
+            {
+              "value": "blocked",
+              "label": "待配置"
+            },
+            {
+              "value": "failed",
+              "label": "失败"
+            },
+            {
+              "value": "expired",
+              "label": "已过期"
+            }
+          ]
+        },
+        {
+          "id": "dispatchState",
+          "model": "dispatchState",
+          "type": "ZZSelect",
+          "span": 12,
+          "attrs": {
+            "label": "发送状态",
+            "clearable": true
+          },
+          "options": [
+            {
+              "value": "pending",
+              "label": "待发送"
+            },
+            {
+              "value": "running",
+              "label": "发送中"
+            },
+            {
+              "value": "accepted",
+              "label": "已受理"
+            },
+            {
+              "value": "partial_failed",
+              "label": "部分失败"
+            },
+            {
+              "value": "failed",
+              "label": "失败"
+            },
+            {
+              "value": "unknown",
+              "label": "结果未知"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

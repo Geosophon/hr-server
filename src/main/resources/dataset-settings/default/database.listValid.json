@@ -1,0 +1,106 @@
+{
+  "datasetId": "listValid",
+  "modelId": "database",
+  "datasetType": "sql",
+  "datasetDesc": "没有关联过的数据库",
+  "model": "数据库数据模型",
+  "table": {
+    "name": "zz_database",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "t1.*",
+      "t2.id as ta_id",
+      "t2.tenant_id",
+      "t2.application_id"
+    ],
+    "joins": [
+      {
+        "type": "left",
+        "alias": "t2",
+        "table": "zz_tenant_application",
+        "conditions": [
+          "t1.database_id=t2.database_id"
+        ]
+      }
+    ],
+    "distinct": "distinct"
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "id",
+        "var": "t1.id",
+        "join": "and",
+        "values": [
+          1
+        ],
+        "compare": 110
+      },
+      {
+        "key": "applicationId",
+        "var": "t2.application_id",
+        "join": "and",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "tenantId",
+        "var": "t2.tenant_id",
+        "join": "and",
+        "values": [],
+        "compare": 10
+      }
+    ]
+  },
+  "columns": [
+    {
+      "field": "id",
+      "fixed": "left",
+      "title": "ID",
+      "width": 70,
+      "visible": false,
+      "resizable": true
+    },
+    {
+      "field": "databaseId",
+      "title": "数据库编号",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "url",
+      "title": "url",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "driver",
+      "title": "驱动",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "type",
+      "title": "类型",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "username",
+      "title": "账号",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    }
+  ]
+}

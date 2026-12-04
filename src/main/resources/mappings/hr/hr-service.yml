@@ -1,0 +1,4 @@
+# HR-owned signed bridge protocol; actual Jiusi event conversion must be verified upstream.
+interviewProvider.events:
+  datasets:
+    - "interviewProvider.events": bean.events

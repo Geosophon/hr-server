@@ -1,0 +1,150 @@
+{
+  "datasetId": "list",
+  "modelId": "userRole",
+  "datasetType": "sql",
+  "datasetDesc": "用户角色数据集",
+  "model": "用户数据模型",
+  "table": {
+    "name": "zz_user_role",
+    "alias": "",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "tenantId",
+        "var": "tenant_id",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "applicationId",
+        "var": "application_id",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "userId",
+        "var": "user_id",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "roleId",
+        "var": "role_id",
+        "values": [],
+        "compare": 50
+      }
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "size": 2000
+  },
+  "order": [
+    "update_time desc"
+  ],
+  "columns": [
+    {
+      "field": "id",
+      "fixed": "left",
+      "title": "ID",
+      "width": 70,
+      "visible": false,
+      "resizable": true
+    },
+    {
+      "field": "code",
+      "title": "登录用户名",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "name",
+      "title": "姓名",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "slot": "sex",
+      "field": "sex",
+      "title": "性别",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "mobile",
+      "title": "手机号",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "email",
+      "title": "电子邮件",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "slot": "status",
+      "field": "status",
+      "title": "状态",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "updaterName",
+      "title": "修改人",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "updateTime",
+      "title": "修改时间",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "slot": "isSys",
+      "field": "isSys",
+      "title": "是否系统保留",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    }
+  ],
+  "button": {
+    "btns": [
+      {
+        "btn": {
+          "buttonId": "publishModel"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "modify"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "remove"
+        }
+      }
+    ]
+  }
+}

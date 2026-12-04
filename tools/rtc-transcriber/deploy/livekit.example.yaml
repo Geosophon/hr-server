@@ -1,0 +1,24 @@
+# COPY to private storage and replace placeholders. This file is not deployable as-is.
+# Single Linux node behind HTTPS reverse proxy; TURN gets a separate public IP/domain.
+port: 7880
+log_level: warn
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 60000
+  use_external_ip: true
+keys:
+  REPLACE_API_KEY: REPLACE_WITH_RANDOM_API_SECRET
+webhook:
+  api_key: REPLACE_API_KEY
+  urls:
+    - https://hr.example.invalid/hr/hr-server/rtc/webhook
+turn:
+  enabled: true
+  domain: turn.example.invalid
+  tls_port: 443
+  udp_port: 3478
+  cert_file: /etc/livekit-tls/fullchain.pem
+  key_file: /etc/livekit-tls/privkey.pem
+# No egress service or auto_egress configuration.
+# Add production Redis using your approved infrastructure configuration.

@@ -1,0 +1,4 @@
+# 生产环境继承 app.yml 公共配置；仅在此添加环境差异。
+
+# Public snapshot links for this deployment environment.
+hr.resume-share.public-base-url: ${HR_RESUME_SHARE_PUBLIC_BASE_URL:https://www.example.invalid/hr/hr-server}

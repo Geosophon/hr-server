@@ -1,0 +1,314 @@
+{
+    "form": [
+        {
+            "formItems": [
+                {
+                    "id": "applicationId",
+                    "span": 12,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "应用编号",
+                        "clearable": true,
+                        "placeholder": "应用编号"
+                    },
+                    "model": "applicationId"
+                },
+                {
+                    "id": "applicationName",
+                    "span": 12,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "应用名称",
+                        "clearable": true,
+                        "placeholder": "应用名称"
+                    },
+                    "model": "applicationName"
+                },
+                {
+                    "id": "isSys",
+                    "span": 12,
+                    "type": "ZZSwitch",
+                    "attrs": {
+                        "label": "是否系统保留",
+                        "clearable": true,
+                        "placeholder": "是否系统保留",
+                        "active-value": 1,
+                        "inactive-value": 0
+                    },
+                    "model": "isSys"
+                },
+                {
+                    "id": "client",
+                    "span": 12,
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "客户端",
+                        "clearable": true,
+                        "placeholder": "客户端"
+                    },
+                    "model": "client"
+                },
+                {
+                    "id": "type",
+                    "span": 12,
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "应用类型",
+                        "clearable": true,
+                        "placeholder": "应用类型"
+                    },
+                    "model": "type",
+                    "options": [
+                        {
+                            "label": "单租户",
+                            "value": 0
+                        },
+                        {
+                            "label": "多租户",
+                            "value": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "dir",
+                    "span": 12,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "存储根目录",
+                        "clearable": true,
+                        "placeholder": "存储根目录"
+                    },
+                    "model": "dir"
+                },
+                {
+                    "id": "catalogPath",
+                    "span": 12,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "胶囊根目录",
+                        "clearable": true,
+                        "placeholder": "胶囊根目录"
+                    },
+                    "model": "catalogPath"
+                },
+                {
+                    "id": "memo",
+                    "span": 12,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "type": "textarea",
+                        "label": "备注",
+                        "clearable": true,
+                        "placeholder": "备注"
+                    },
+                    "model": "memo"
+                }
+            ]
+        }
+    ],
+    "joins": {
+        "cols": [
+            "t1.id",
+            "t1.application_id",
+            "t1.application_name",
+            "t1.memo",
+            "t1.type",
+            "t1.is_sys",
+            "t1.client",
+            "t1.dir",
+            "t1.catalog_path"
+        ]
+    },
+    "order": [
+        "t1.application_id asc"
+    ],
+    "rules": {
+        "client": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key} 不能为空"
+            }
+        ],
+        "applicationId": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key} 不能为空"
+            },
+            {
+                "ruleId": "uniqueRule",
+                "message": "{key} 值已存在, 不能重复"
+            }
+        ],
+        "applicationName": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key} 不能为空"
+            }
+        ]
+    },
+    "table": {
+        "name": "zz_application",
+        "alias": "t1",
+        "keyFields": [
+            "id"
+        ]
+    },
+    "columns": [
+        {
+            "field": "id",
+            "title": "记录id",
+            "width": 100,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "applicationId",
+            "title": "应用id",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "applicationName",
+            "title": "应用名称",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "slot": "type",
+            "field": "type",
+            "title": "应用类型",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "memo",
+            "title": "备注",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "slot": "isSys",
+            "field": "isSys",
+            "title": "是否系统保留",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "slot": "client",
+            "field": "client",
+            "title": "客户端",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "dir",
+            "title": "存储根路径",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "catalogPath",
+            "title": "胶囊根目录",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "dir",
+            "title": "文件根目录",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        }
+    ],
+    "conditions": {
+        "join": "and",
+        "items": [
+            {
+                "key": "applicationId",
+                "var": "t1.application_id",
+                "join": "and",
+                "values": [
+                ],
+                "compare": 50
+            },
+            {
+                "key": "applicationName",
+                "var": "t1.application_name",
+                "join": "and",
+                "values": [
+                ],
+                "compare": 50
+            },
+            {
+                "var": "t1.app_type",
+                "join": "and",
+                "values": [
+                    1
+                ],
+                "compare": 10
+            }
+        ]
+    },
+    "condition-form": [
+        {
+            "formItems": [
+                {
+                    "id": "applicationId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "应用id",
+                        "clearable": true,
+                        "placeholder": "应用id"
+                    },
+                    "model": "applicationId"
+                },
+                {
+                    "id": "applicationName",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "应用名称",
+                        "clearable": true,
+                        "placeholder": "应用名称"
+                    },
+                    "model": "applicationName"
+                }
+            ]
+        }
+    ],
+    "postProcessors": [
+        {
+            "name": "formatter",
+            "config": {
+                "isSys": [
+                    {
+                        "enum": {
+                            "0": "否",
+                            "1": "是"
+                        },
+                        "name": "enumFormatter",
+                        "default": "否"
+                    }
+                ]
+            }
+        }
+    ]
+}

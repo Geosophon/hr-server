@@ -1,0 +1,134 @@
+{
+  "datasetId": "list",
+  "modelId": "tenant",
+  "datasetType": "sql",
+  "datasetDesc": "租户数据集",
+  "model": "租户管理",
+  "table": {
+    "name": "zz_tenant",
+    "alias": "",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "tenantId",
+        "var": "tenant_id",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "tenantName",
+        "var": "tenant_name",
+        "values": [],
+        "compare": 50
+      }
+    ]
+  },
+  "order": [
+    "update_time desc"
+  ],
+  "columns": [
+    {
+      "field": "id",
+      "fixed": "left",
+      "title": "ID",
+      "width": 70,
+      "visible": false,
+      "resizable": true
+    },
+    {
+      "field": "tenantId",
+      "title": "租户ID",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "tenantName",
+      "title": "租户名称",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    }
+  ],
+  "button": {
+    "btns": [
+      {
+        "btn": {
+          "buttonId": "detail"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "modify"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "remove"
+        }
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "tenantId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "租户ID",
+            "clearable": true,
+            "placeholder": "租户ID"
+          },
+          "model": "tenantId"
+        },
+        {
+          "id": "tenantName",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "租户名称",
+            "clearable": true,
+            "placeholder": "租户名称"
+          },
+          "model": "tenantName"
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "tenantId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "租户ID",
+            "clearable": true,
+            "placeholder": "租户ID"
+          },
+          "model": "tenantId"
+        },
+        {
+          "id": "tenantName",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "租户名称",
+            "clearable": true,
+            "placeholder": "租户名称"
+          },
+          "model": "tenantName"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "table": {
+    "name": "hr_job",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [],
+    "cols": [
+      "t1.id",
+      "t1.title",
+      "t1.job_code",
+      "t1.department_name",
+      "t1.location",
+      "t1.headcount",
+      "t1.target_type",
+      "t1.status",
+      "t1.version_no",
+      "t1.revision",
+      "t1.update_time",
+      "t1.published_revision",
+      "t1.category_id",
+      "t1.category_name",
+      "t1.interview_duration_minutes",
+      "t1.first_interview_mode",
+      "(select count(*) from hr_interviewer_job ij where ij.tenant_id=t1.tenant_id and ij.application_id=t1.application_id and ij.job_id=t1.id and ij.enabled=true) as interviewer_count"
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "size": 20
+  },
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "columns": [
+    {
+      "field": "title",
+      "title": "职位名称",
+      "width": 240,
+      "visible": true
+    },
+    {
+      "field": "status",
+      "title": "状态",
+      "width": 110,
+      "visible": true,
+      "slot": "status"
+    },
+    {
+      "field": "interviewerCount",
+      "title": "面试官",
+      "width": 110,
+      "visible": true,
+      "slot": "interviewerCount"
+    },
+    {
+      "field": "versionNo",
+      "title": "发布版本",
+      "width": 100,
+      "visible": true,
+      "slot": "versionNo"
+    },
+    {
+      "field": "jobCode",
+      "title": "职位编号",
+      "width": 170,
+      "visible": true
+    },
+    {
+      "field": "categoryName",
+      "title": "职位分类",
+      "width": 190,
+      "visible": true
+    },
+    {
+      "field": "interviewDurationMinutes",
+      "title": "一般时长（分钟）",
+      "width": 150,
+      "visible": true
+    },
+    {
+      "field": "firstInterviewMode",
+      "title": "初面方式",
+      "width": 120,
+      "visible": true,
+      "slot": "firstInterviewMode"
+    },
+    {
+      "field": "departmentName",
+      "title": "招聘部门",
+      "width": 150,
+      "visible": true
+    },
+    {
+      "field": "location",
+      "title": "工作地点",
+      "width": 180,
+      "visible": true
+    },
+    {
+      "field": "headcount",
+      "title": "人数",
+      "width": 85,
+      "visible": true,
+      "slot": "headcount"
+    },
+    {
+      "field": "targetType",
+      "title": "招聘对象",
+      "width": 110,
+      "visible": true,
+      "slot": "targetType"
+    },
+    {
+      "field": "revision",
+      "title": "修订号",
+      "width": 90,
+      "visible": true
+    },
+    {
+      "field": "updateTime",
+      "title": "更新日期",
+      "width": 190,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "title",
+        "var": "t1.title",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "jobCode",
+        "var": "t1.job_code",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "status",
+        "var": "t1.status",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "targetType",
+        "var": "t1.target_type",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "categoryId",
+        "var": "t1.category_id",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "title",
+          "type": "ZZInput",
+          "model": "title",
+          "span": 12,
+          "attrs": {
+            "label": "职位名称",
+            "placeholder": "请填写职位名称",
+            "clearable": true
+          }
+        },
+        {
+          "id": "jobCode",
+          "type": "ZZInput",
+          "model": "jobCode",
+          "span": 12,
+          "attrs": {
+            "label": "职位编号",
+            "placeholder": "请填写职位编号",
+            "clearable": true
+          }
+        },
+        {
+          "id": "status",
+          "type": "ZZSelect",
+          "model": "status",
+          "span": 12,
+          "attrs": {
+            "label": "招聘状态",
+            "placeholder": "请选择招聘状态",
+            "clearable": true,
+            "filterable": true
+          },
+          "options": [
+            {
+              "label": "草稿",
+              "value": "draft"
+            },
+            {
+              "label": "招聘中",
+              "value": "published"
+            },
+            {
+              "label": "已撤销",
+              "value": "closed"
+            }
+          ]
+        },
+        {
+          "id": "targetType",
+          "type": "ZZSelect",
+          "model": "targetType",
+          "span": 12,
+          "attrs": {
+            "label": "招聘对象",
+            "placeholder": "请选择招聘对象",
+            "clearable": true,
+            "filterable": true
+          },
+          "options": [
+            {
+              "label": "不限",
+              "value": "any"
+            },
+            {
+              "label": "应届生",
+              "value": "campus"
+            },
+            {
+              "label": "社会招聘",
+              "value": "social"
+            }
+          ]
+        },
+        {
+          "id": "categoryId",
+          "type": "ZZSelect",
+          "model": "categoryId",
+          "span": 12,
+          "attrs": {
+            "label": "职位分类",
+            "clearable": true,
+            "filterable": true,
+            "placeholder": "请选择职位分类"
+          },
+          "options": []
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "jobCode",
+          "type": "ZZInput",
+          "model": "jobCode",
+          "span": 12,
+          "attrs": {
+            "label": "职位编号",
+            "placeholder": "请填写职位编号",
+            "clearable": true,
+            "maxlength": 64
+          }
+        },
+        {
+          "id": "title",
+          "type": "ZZInput",
+          "model": "title",
+          "span": 12,
+          "attrs": {
+            "label": "职位名称",
+            "placeholder": "请填写职位名称",
+            "clearable": true,
+            "maxlength": 120
+          }
+        },
+        {
+          "id": "departmentId",
+          "type": "ZZSelect",
+          "model": "departmentId",
+          "span": 12,
+          "attrs": {
+            "label": "招聘部门",
+            "placeholder": "请选择招聘部门",
+            "clearable": true,
+            "filterable": true
+          },
+          "options": []
+        },
+        {
+          "id": "categoryId",
+          "type": "ZZSelect",
+          "model": "categoryId",
+          "span": 12,
+          "attrs": {
+            "label": "职位分类",
+            "clearable": true,
+            "filterable": true,
+            "placeholder": "请选择职位分类"
+          },
+          "options": []
+        },
+        {
+          "id": "interviewDurationMinutes",
+          "type": "ZZNumber",
+          "model": "interviewDurationMinutes",
+          "span": 12,
+          "attrs": {
+            "label": "一般面试时长（分钟）",
+            "clearable": true,
+            "min": 15,
+            "max": 180,
+            "step": 15
+          }
+        },
+        {
+          "id": "firstInterviewMode",
+          "type": "ZZSelect",
+          "model": "firstInterviewMode",
+          "span": 12,
+          "attrs": {
+            "label": "默认初面方式",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "数字人（可人工兜底）",
+              "value": "digital"
+            },
+            {
+              "label": "人工初面",
+              "value": "human"
+            }
+          ]
+        },
+        {
+          "id": "location",
+          "type": "ZZInput",
+          "model": "location",
+          "span": 24,
+          "attrs": {
+            "label": "工作地点",
+            "placeholder": "请填写工作地点",
+            "clearable": true,
+            "maxlength": 1000
+          },
+          "slot": true
+        },
+        {
+          "id": "headcount",
+          "type": "ZZInput",
+          "model": "headcount",
+          "span": 12,
+          "attrs": {
+            "label": "招聘人数",
+            "placeholder": "若干或1—9999之间的整数",
+            "clearable": true,
+            "maxlength": 4
+          }
+        },
+        {
+          "id": "targetType",
+          "type": "ZZSelect",
+          "model": "targetType",
+          "span": 12,
+          "attrs": {
+            "label": "招聘对象",
+            "placeholder": "请选择招聘对象",
+            "clearable": true,
+            "filterable": true
+          },
+          "options": [
+            {
+              "label": "不限",
+              "value": "any"
+            },
+            {
+              "label": "应届生",
+              "value": "campus"
+            },
+            {
+              "label": "社会招聘",
+              "value": "social"
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "type": "ZZSelect",
+          "model": "education",
+          "span": 12,
+          "attrs": {
+            "label": "学历要求",
+            "placeholder": "请选择学历要求",
+            "clearable": true,
+            "filterable": true
+          },
+          "options": [
+            {
+              "label": "不限",
+              "value": "any"
+            },
+            {
+              "label": "高中/中专及以上",
+              "value": "secondary"
+            },
+            {
+              "label": "大专及以上",
+              "value": "college"
+            },
+            {
+              "label": "本科及以上",
+              "value": "bachelor"
+            },
+            {
+              "label": "硕士及以上",
+              "value": "master"
+            },
+            {
+              "label": "博士",
+              "value": "doctor"
+            }
+          ]
+        },
+        {
+          "id": "major",
+          "type": "ZZInput",
+          "model": "major",
+          "span": 12,
+          "attrs": {
+            "label": "专业要求",
+            "placeholder": "请填写专业要求",
+            "clearable": true,
+            "maxlength": 1000
+          }
+        },
+        {
+          "id": "salaryText",
+          "type": "ZZInput",
+          "model": "salaryText",
+          "span": 12,
+          "attrs": {
+            "label": "薪资说明",
+            "placeholder": "请填写薪资说明",
+            "clearable": true,
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "experienceText",
+          "type": "ZZInput",
+          "model": "experienceText",
+          "span": 12,
+          "attrs": {
+            "label": "经验要求",
+            "placeholder": "请填写经验要求",
+            "clearable": true,
+            "maxlength": 500
+          }
+        },
+        {
+          "id": "responsibilities",
+          "type": "ZZInput",
+          "model": "responsibilities",
+          "span": 24,
+          "attrs": {
+            "label": "岗位职责",
+            "placeholder": "请填写岗位职责",
+            "clearable": true,
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 10000
+          }
+        },
+        {
+          "id": "requirements",
+          "type": "ZZInput",
+          "model": "requirements",
+          "span": 24,
+          "attrs": {
+            "label": "任职要求",
+            "placeholder": "请填写任职要求",
+            "clearable": true,
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 10000
+          }
+        },
+        {
+          "id": "publicNote",
+          "type": "ZZInput",
+          "model": "publicNote",
+          "span": 24,
+          "attrs": {
+            "label": "公开说明",
+            "placeholder": "请填写公开说明",
+            "clearable": true,
+            "type": "textarea",
+            "rows": 2,
+            "maxlength": 2000
+          }
+        },
+        {
+          "id": "internalNote",
+          "type": "ZZInput",
+          "model": "internalNote",
+          "span": 24,
+          "attrs": {
+            "label": "内部备注（不对外展示）",
+            "placeholder": "请填写内部备注（不对外展示）",
+            "clearable": true,
+            "type": "textarea",
+            "rows": 2,
+            "maxlength": 2000
+          }
+        },
+        {
+          "id": "sortOrder",
+          "type": "ZZNumber",
+          "model": "sortOrder",
+          "span": 12,
+          "attrs": {
+            "label": "展示排序（小值优先）",
+            "placeholder": "请填写展示排序（小值优先）",
+            "clearable": true,
+            "min": 0,
+            "max": 999999
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "jobCode": [
+      {
+        "required": true,
+        "message": "请填写职位编号",
+        "trigger": "change"
+      }
+    ],
+    "title": [
+      {
+        "required": true,
+        "message": "请填写职位名称",
+        "trigger": "change"
+      }
+    ],
+    "departmentId": [
+      {
+        "required": true,
+        "message": "请填写招聘部门",
+        "trigger": "change"
+      }
+    ],
+    "location": [
+      {
+        "required": true,
+        "message": "请填写工作地点",
+        "trigger": "change"
+      }
+    ],
+    "headcount": [],
+    "targetType": [
+      {
+        "required": true,
+        "message": "请填写招聘对象",
+        "trigger": "change"
+      }
+    ],
+    "education": [
+      {
+        "required": true,
+        "message": "请填写学历要求",
+        "trigger": "change"
+      }
+    ],
+    "responsibilities": [
+      {
+        "required": true,
+        "message": "请填写岗位职责",
+        "trigger": "change"
+      }
+    ],
+    "requirements": [
+      {
+        "required": true,
+        "message": "请填写任职要求",
+        "trigger": "change"
+      }
+    ],
+    "interviewDurationMinutes": [
+      {
+        "required": true,
+        "message": "请填写面试时长",
+        "trigger": "change"
+      }
+    ],
+    "firstInterviewMode": [
+      {
+        "required": true,
+        "message": "请选择初面方式",
+        "trigger": "change"
+      }
+    ]
+  }
+}

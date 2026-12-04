@@ -1,0 +1,39 @@
+{
+  "datasetId": "tenantRoles",
+  "modelId": "role",
+  "datasetType": "sql",
+  "datasetDesc": "根据租户查询角色",
+  "model": "角色数据模型",
+  "table": {
+    "name": "zz_tenant_role",
+    "alias": "",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  },
+  "rules": {
+    "roleId": [
+      {
+        "ruleId": "requireRule",
+        "message": "{key}不能为空"
+      }
+    ],
+    "tenantId": [
+      {
+        "ruleId": "requireRule",
+        "message": "{key}不能为空"
+      }
+    ],
+    "applicationId": [
+      {
+        "ruleId": "requireRule",
+        "message": "{key}不能为空"
+      }
+    ]
+  }
+}

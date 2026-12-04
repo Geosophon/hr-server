@@ -1,0 +1,243 @@
+{
+    "form": [
+        {
+            "formItems": [
+                {
+                    "id": "menuObj",
+                    "span": 24,
+                    "type": "ZZOpenSelect",
+                    "attrs": {
+                        "label": "引用菜单",
+                        "placeholder": "引用菜单"
+                    },
+                    "model": "menuObj",
+                    "datasetId": "menu.list",
+                    "labelField": "menuName",
+                    "valueField": "menuId"
+                },
+                {
+                    "id": "code",
+                    "span": 24,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "业务组件名",
+                        "placeholder": "业务组件名"
+                    },
+                    "model": "code"
+                },
+                {
+                    "id": "embedCode",
+                    "span": 24,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "嵌入组件名",
+                        "placeholder": "嵌入组件名"
+                    },
+                    "model": "embedCode"
+                },
+                {
+                    "id": "applicationId",
+                    "span": 24,
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "所属应用",
+                        "placeholder": "所属应用"
+                    },
+                    "model": "applicationId",
+                    "datasetId": "application.list",
+                    "fetchType": 2,
+                    "labelField": "applicationName",
+                    "valueField": "applicationId"
+                }
+            ]
+        }
+    ],
+    "joins": {
+        "cols": [
+            "t1.id",
+            "t1.code",
+            "t1.embed_code",
+            "t1.menu_id",
+            "t1.application_id",
+            "t2.menu_name"
+        ],
+        "joins": [
+            {
+                "type": "INNER",
+                "alias": "t2",
+                "table": "zz_menu",
+                "conditions": [
+                    "t1.menu_id = t2.menu_id",
+                    "t1.application_id=t2.application_id"
+                ]
+            }
+        ]
+    },
+    "rules": {
+        "code": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key} 不能为空"
+            },
+            {
+                "ruleId": "uniqueRule",
+                "message": "{key} 值已存在, 不能重复"
+            }
+        ],
+        "menuId": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key} 不能为空"
+            }
+        ]
+    },
+    "table": {
+        "name": "zz_busi_component",
+        "alias": "t1",
+        "keyFields": [
+            "id"
+        ]
+    },
+    "columns": [
+        {
+            "field": "id",
+            "width": 80,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "code",
+            "title": "业务组件名称",
+            "width": "",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "embedCode",
+            "title": "嵌入组件名称",
+            "width": "",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "menuId",
+            "title": "关联菜单号",
+            "width": "",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "menuName",
+            "title": "菜单名称",
+            "width": "",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "applicationId",
+            "title": "所属应用",
+            "width": "150",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        }
+    ],
+    "conditions": {
+        "join": "and",
+        "items": [
+            {
+                "key": "applicationId",
+                "var": "t1.application_id",
+                "values": [],
+                "compare": 10
+            },
+            {
+                "key": "code",
+                "var": "t1.code",
+                "join": "and",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "embedCode",
+                "var": "t1.embed_code",
+                "join": "and",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "menuId",
+                "var": "t1.menu_id",
+                "join": "and",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "menuName",
+                "var": "t2.menu_name",
+                "join": "and",
+                "values": [],
+                "compare": 50
+            }
+        ]
+    },
+    "condition-form": [
+        {
+            "formItems": [
+                {
+                    "id": "code",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "业务组件名称"
+                    },
+                    "model": "code"
+                },
+                {
+                    "id": "embedCode",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "嵌入名称"
+                    },
+                    "model": "embedCode"
+                },
+                {
+                    "id": "menuId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "菜单号"
+                    },
+                    "model": "menuId"
+                },
+                {
+                    "id": "menuName",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "菜单名"
+                    },
+                    "model": "menuName"
+                }
+            ]
+        }
+    ],
+    "postProcessors": [
+        {
+            "name": "formatter",
+            "config": {
+                "code": [
+                    {}
+                ]
+            }
+        }
+    ]
+}

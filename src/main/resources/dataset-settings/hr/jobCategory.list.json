@@ -1,0 +1,226 @@
+{
+  "table": {
+    "name": "hr_job_category",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "LEFT",
+        "table": "hr_job_category",
+        "alias": "p",
+        "conditions": "p.id=t1.parent_id and p.tenant_id=t1.tenant_id and p.application_id=t1.application_id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.parent_id",
+      "t1.code",
+      "t1.name",
+      "t1.status",
+      "t1.sort_order",
+      "t1.revision",
+      "p.name as parent_name"
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "pageSize": 20
+  },
+  "order": [
+    "t1.parent_id",
+    "t1.sort_order",
+    "t1.id"
+  ],
+  "columns": [
+    {
+      "field": "name",
+      "title": "分类名称",
+      "width": 220,
+      "visible": true
+    },
+    {
+      "field": "code",
+      "title": "编号",
+      "width": 190,
+      "visible": true
+    },
+    {
+      "field": "parentName",
+      "title": "父分类",
+      "width": 180,
+      "visible": true,
+      "slot": "parentName"
+    },
+    {
+      "field": "status",
+      "title": "状态",
+      "width": 100,
+      "visible": true,
+      "slot": "status"
+    },
+    {
+      "field": "sortOrder",
+      "title": "排序",
+      "width": 80,
+      "visible": true
+    },
+    {
+      "field": "revision",
+      "title": "修订号",
+      "width": 90,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "name",
+        "var": "t1.name",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "status",
+        "var": "t1.status",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "name",
+          "type": "ZZInput",
+          "model": "name",
+          "span": 12,
+          "attrs": {
+            "label": "分类名称",
+            "clearable": true
+          }
+        },
+        {
+          "id": "status",
+          "type": "ZZSelect",
+          "model": "status",
+          "span": 12,
+          "attrs": {
+            "label": "分类状态",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "启用",
+              "value": "enabled"
+            },
+            {
+              "label": "停用",
+              "value": "disabled"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "code",
+          "type": "ZZInput",
+          "model": "code",
+          "span": 12,
+          "attrs": {
+            "label": "分类编号",
+            "clearable": true,
+            "maxlength": 64
+          }
+        },
+        {
+          "id": "name",
+          "type": "ZZInput",
+          "model": "name",
+          "span": 12,
+          "attrs": {
+            "label": "分类名称",
+            "clearable": true,
+            "maxlength": 100
+          }
+        },
+        {
+          "id": "parentId",
+          "type": "ZZSelect",
+          "model": "parentId",
+          "span": 12,
+          "attrs": {
+            "label": "父分类",
+            "clearable": true,
+            "filterable": true,
+            "placeholder": "不选择为一级分类"
+          },
+          "options": []
+        },
+        {
+          "id": "status",
+          "type": "ZZSelect",
+          "model": "status",
+          "span": 12,
+          "attrs": {
+            "label": "分类状态",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "启用",
+              "value": "enabled"
+            },
+            {
+              "label": "停用",
+              "value": "disabled"
+            }
+          ]
+        },
+        {
+          "id": "sortOrder",
+          "type": "ZZNumber",
+          "model": "sortOrder",
+          "span": 12,
+          "attrs": {
+            "label": "排序",
+            "clearable": true,
+            "min": 0,
+            "max": 999999
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "code": [
+      {
+        "required": true,
+        "message": "请填写分类编号",
+        "trigger": "change"
+      }
+    ],
+    "name": [
+      {
+        "required": true,
+        "message": "请填写分类名称",
+        "trigger": "change"
+      }
+    ],
+    "status": [
+      {
+        "required": true,
+        "message": "请填写分类状态",
+        "trigger": "change"
+      }
+    ]
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "table": {
+    "name": "hr_application",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "LEFT",
+        "table": "hr_resume_version",
+        "alias": "rv",
+        "conditions": "rv.id=t1.resume_version_id and rv.tenant_id=t1.tenant_id and rv.application_id=t1.application_id and rv.candidate_id=t1.candidate_id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_interview_result",
+        "alias": "ir",
+        "conditions": "ir.id=t1.latest_interview_result_id and ir.tenant_id=t1.tenant_id and ir.application_id=t1.application_id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.state",
+      "t1.current_round_no",
+      "t1.snapshot->'profile'->>'name' as candidate_name",
+      "t1.snapshot->'job'->>'title' as title",
+      "rv.intended_location as location",
+      "coalesce(nullif(rv.education_level,''),t1.snapshot->'profile'->>'education') as education",
+      "(select e.found_time from hr_application_event e where e.id=(select max(s.id) from hr_application_event s where s.tenant_id=t1.tenant_id and s.application_id=t1.application_id and s.application_record_id=t1.id and s.event_type='human_screen')) as screened_at",
+      "rv.school as primary_school",
+      "rv.major as primary_major",
+      "rv.education_history::text as education_history",
+      "rv.base_info::text as resume_base_info",
+      "t1.snapshot->'profile' as resume_profile",
+      "t1.snapshot->'resumeData' as resume_data",
+      "ir.conclusion as latest_conclusion"
+    ]
+  },
+  "columns": [
+    {
+      "field": "candidateName",
+      "title": "应聘人",
+      "visible": true,
+      "width": 150,
+      "fixed": "left"
+    },
+    {
+      "field": "title",
+      "title": "投递职位",
+      "visible": true,
+      "width": 240
+    },
+    {
+      "field": "stageLabel",
+      "title": "当前阶段",
+      "visible": true,
+      "width": 170
+    },
+    {
+      "field": "location",
+      "title": "意向地点",
+      "visible": true,
+      "width": 150
+    },
+    {
+      "field": "educationLabel",
+      "title": "学历",
+      "visible": true,
+      "width": 110
+    },
+    {
+      "field": "schools",
+      "title": "毕业学校",
+      "visible": true,
+      "width": 260
+    },
+    {
+      "field": "majors",
+      "title": "专业",
+      "visible": true,
+      "width": 260
+    },
+    {
+      "field": "workYears",
+      "title": "工作年限",
+      "visible": true,
+      "width": 110
+    },
+    {
+      "field": "screenedAt",
+      "title": "初筛通过时间",
+      "visible": true,
+      "width": 180,
+      "slot": "screenedAt"
+    },
+    {
+      "field": "interested",
+      "title": "面试意愿",
+      "visible": true,
+      "width": 130,
+      "slot": "interested"
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "concat(t1.snapshot->'profile'->>'name',' ',t1.snapshot->'job'->>'title')",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "location",
+        "var": "rv.intended_location",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "education",
+        "var": "lower(trim(coalesce(nullif(rv.education_level,''),t1.snapshot->'profile'->>'education')))",
+        "compare": 40,
+        "values": []
+      },
+      {
+        "key": "school",
+        "var": "coalesce((select string_agg(coalesce(coalesce(nullif(btrim(e.value->>'school'),''),nullif(btrim(e.value->>'university'),''),nullif(btrim(e.value->>'institution'),'')),'—'),'、') from jsonb_array_elements(case when jsonb_typeof(rv.education_history::jsonb)='array' and rv.education_history::jsonb<>'[]'::jsonb then rv.education_history::jsonb when jsonb_typeof(t1.snapshot->'resumeData'->'education')='array' then t1.snapshot->'resumeData'->'education' else '[]'::jsonb end) e(value) where coalesce(coalesce(nullif(btrim(e.value->>'school'),''),nullif(btrim(e.value->>'university'),''),nullif(btrim(e.value->>'institution'),'')),coalesce(nullif(btrim(e.value->>'major'),''),nullif(btrim(e.value->>'fieldOfStudy'),''),nullif(btrim(e.value->>'specialization'),''))) is not null),coalesce(nullif(btrim(rv.school),''),nullif(btrim(t1.snapshot->'profile'->>'school'),''),''))",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "major",
+        "var": "coalesce((select string_agg(coalesce(coalesce(nullif(btrim(e.value->>'major'),''),nullif(btrim(e.value->>'fieldOfStudy'),''),nullif(btrim(e.value->>'specialization'),'')),'—'),'、') from jsonb_array_elements(case when jsonb_typeof(rv.education_history::jsonb)='array' and rv.education_history::jsonb<>'[]'::jsonb then rv.education_history::jsonb when jsonb_typeof(t1.snapshot->'resumeData'->'education')='array' then t1.snapshot->'resumeData'->'education' else '[]'::jsonb end) e(value) where coalesce(coalesce(nullif(btrim(e.value->>'school'),''),nullif(btrim(e.value->>'university'),''),nullif(btrim(e.value->>'institution'),'')),coalesce(nullif(btrim(e.value->>'major'),''),nullif(btrim(e.value->>'fieldOfStudy'),''),nullif(btrim(e.value->>'specialization'),''))) is not null),coalesce(nullif(btrim(rv.major),''),nullif(btrim(t1.snapshot->'profile'->>'major'),''),''))",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "screenedFromEpoch",
+        "var": "extract(epoch from (select e.found_time from hr_application_event e where e.id=(select max(s.id) from hr_application_event s where s.tenant_id=t1.tenant_id and s.application_id=t1.application_id and s.application_record_id=t1.id and s.event_type='human_screen')))",
+        "compare": 21,
+        "values": []
+      },
+      {
+        "key": "screenedToEpoch",
+        "var": "extract(epoch from (select e.found_time from hr_application_event e where e.id=(select max(s.id) from hr_application_event s where s.tenant_id=t1.tenant_id and s.application_id=t1.application_id and s.application_record_id=t1.id and s.event_type='human_screen')))",
+        "compare": 31,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "姓名或职位",
+            "placeholder": "姓名或职位"
+          }
+        },
+        {
+          "id": "location",
+          "model": "location",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "意向地点",
+            "placeholder": "请输入意向地点",
+            "clearable": true,
+            "maxlength": 120
+          }
+        },
+        {
+          "id": "education",
+          "model": "education",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "学历",
+            "placeholder": "全部学历",
+            "clearable": true
+          },
+          "options": [
+            {
+              "value": "secondary",
+              "label": "高中/中专"
+            },
+            {
+              "value": "college",
+              "label": "大专"
+            },
+            {
+              "value": "bachelor",
+              "label": "本科"
+            },
+            {
+              "value": "master",
+              "label": "硕士"
+            },
+            {
+              "value": "doctor",
+              "label": "博士"
+            }
+          ]
+        },
+        {
+          "id": "school",
+          "model": "school",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "毕业学校",
+            "placeholder": "请输入毕业学校",
+            "clearable": true,
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "major",
+          "model": "major",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "专业",
+            "placeholder": "请输入专业",
+            "clearable": true,
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "screenedTimeRange",
+          "model": "screenedTimeRange",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "初筛通过时间段",
+            "type": "datetimerange",
+            "format": "YYYY-MM-DD HH:mm",
+            "valueFormat": "YYYY-MM-DDTHH:mm:ssZ",
+            "rangeSeparator": "至",
+            "startPlaceholder": "开始时间",
+            "endPlaceholder": "结束时间",
+            "clearable": true,
+            "style": {
+              "width": "100%"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "navi": {
+    "page": 1,
+    "pageSize": 20
+  }
+}

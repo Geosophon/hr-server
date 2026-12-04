@@ -1,0 +1,273 @@
+{
+  "table": {
+    "name": "hr_interview",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "INNER",
+        "table": "hr_candidate",
+        "alias": "c",
+        "conditions": "c.id=t1.candidate_id"
+      },
+      {
+        "type": "INNER",
+        "table": "hr_application",
+        "alias": "a",
+        "conditions": "a.id=t1.application_record_id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.application_record_id",
+      "t1.state",
+      "t1.revision",
+      "t1.round_no",
+      "t1.found_time",
+      "coalesce(nullif(a.snapshot->'profile'->>'name',''),nullif(c.name,''),'未提供姓名') as candidate_name",
+      "a.snapshot->'job'->>'title' as title"
+    ]
+  },
+  "columns": [
+    {
+      "field": "candidateName",
+      "title": "候选人",
+      "width": 150,
+      "visible": true
+    },
+    {
+      "field": "title",
+      "title": "投递职位",
+      "width": 230,
+      "visible": true
+    },
+    {
+      "field": "state",
+      "title": "记录状态",
+      "width": 150,
+      "visible": true,
+      "slot": "state"
+    },
+    {
+      "field": "roundNo",
+      "title": "轮次",
+      "width": 70,
+      "visible": true
+    },
+    {
+      "field": "revision",
+      "title": "修订",
+      "width": 70,
+      "visible": true
+    },
+    {
+      "field": "foundTime",
+      "title": "创建时间",
+      "width": 180,
+      "visible": true,
+      "slot": "foundTime"
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "c.name",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "state",
+        "var": "t1.state",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "搜索关键词",
+            "placeholder": "请填写搜索关键词"
+          }
+        },
+        {
+          "id": "state",
+          "model": "state",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "状态",
+            "placeholder": "全部状态"
+          },
+          "options": [
+            {
+              "label": "等待服务",
+              "value": "await_provider"
+            },
+            {
+              "label": "题目就绪",
+              "value": "ready"
+            },
+            {
+              "label": "进行中",
+              "value": "active"
+            },
+            {
+              "label": "等待最终记录",
+              "value": "finish_requested"
+            },
+            {
+              "label": "记录完整",
+              "value": "complete_record"
+            },
+            {
+              "label": "技术中断",
+              "value": "technical_interrupted"
+            },
+            {
+              "label": "已复核",
+              "value": "reviewed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "group": "review",
+      "formItems": [
+        {
+          "id": "decision",
+          "model": "decision",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "人工结论",
+            "placeholder": "请填写人工结论"
+          },
+          "options": [
+            {
+              "label": "通过",
+              "value": "pass"
+            },
+            {
+              "label": "继续人工核实",
+              "value": "review"
+            },
+            {
+              "label": "不通过",
+              "value": "reject"
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "model": "reason",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "处理依据/原因",
+            "placeholder": "请填写处理依据/原因",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 2000
+          }
+        },
+        {
+          "id": "manualSupplement",
+          "model": "manualSupplement",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "人工补面记录（记录缺段时必填）",
+            "placeholder": "请填写人工补面记录（记录缺段时必填）",
+            "type": "textarea",
+            "rows": 5,
+            "maxlength": 10000
+          }
+        }
+      ]
+    },
+    {
+      "group": "prepareQuestions",
+      "formItems": [
+        {
+          "id": "questionsText",
+          "model": "questionsText",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "面试问题（每行一道，最多8道）",
+            "placeholder": "请填写面试问题（每行一道，最多8道）",
+            "type": "textarea",
+            "rows": 8,
+            "maxlength": 10000
+          }
+        },
+        {
+          "id": "reason",
+          "model": "reason",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "处理依据/原因",
+            "placeholder": "请填写处理依据/原因",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 2000
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "review.decision": [
+      {
+        "required": true,
+        "message": "请填写人工结论",
+        "trigger": "change"
+      }
+    ],
+    "review.reason": [
+      {
+        "required": true,
+        "message": "请填写处理依据/原因",
+        "trigger": "change"
+      }
+    ],
+    "prepareQuestions.questionsText": [
+      {
+        "required": true,
+        "message": "请填写面试问题（每行一道，最多8道）",
+        "trigger": "change"
+      }
+    ],
+    "prepareQuestions.reason": [
+      {
+        "required": true,
+        "message": "请填写处理依据/原因",
+        "trigger": "change"
+      }
+    ]
+  },
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "navi": {
+    "page": 1,
+    "size": 20
+  }
+}

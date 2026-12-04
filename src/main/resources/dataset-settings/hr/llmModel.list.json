@@ -1,0 +1,462 @@
+{
+  "table": {
+    "name": "hr_llm_model",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [],
+    "cols": [
+      "t1.id",
+      "t1.code",
+      "t1.name",
+      "t1.base_url",
+      "t1.model_name",
+      "t1.status",
+      "t1.last_test_state",
+      "t1.max_output_tokens",
+      "t1.concurrency_limit",
+      "t1.revision",
+      "t1.pdf_input_mode"
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "pageSize": 20
+  },
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "columns": [
+    {
+      "field": "name",
+      "title": "服务名称",
+      "width": 190,
+      "visible": true
+    },
+    {
+      "field": "modelName",
+      "title": "模型标识",
+      "width": 200,
+      "visible": true
+    },
+    {
+      "field": "pdfInputMode",
+      "title": "PDF输入",
+      "width": 150,
+      "visible": true,
+      "slot": "pdfInputMode"
+    },
+    {
+      "field": "baseUrl",
+      "title": "服务地址",
+      "width": 260,
+      "visible": true
+    },
+    {
+      "field": "status",
+      "title": "启用状态",
+      "width": 100,
+      "visible": true,
+      "slot": "status"
+    },
+    {
+      "field": "lastTestState",
+      "title": "合成测试",
+      "width": 120,
+      "visible": true,
+      "slot": "lastTestState"
+    },
+    {
+      "field": "maxOutputTokens",
+      "title": "输出上限",
+      "width": 110,
+      "visible": true
+    },
+    {
+      "field": "concurrencyLimit",
+      "title": "并发",
+      "width": 80,
+      "visible": true
+    },
+    {
+      "field": "revision",
+      "title": "修订号",
+      "width": 90,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "name",
+        "var": "t1.name",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "status",
+        "var": "t1.status",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "name",
+          "type": "ZZInput",
+          "model": "name",
+          "span": 12,
+          "attrs": {
+            "label": "服务名称",
+            "clearable": true
+          }
+        },
+        {
+          "id": "status",
+          "type": "ZZSelect",
+          "model": "status",
+          "span": 12,
+          "attrs": {
+            "label": "启用状态",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "启用",
+              "value": "enabled"
+            },
+            {
+              "label": "停用",
+              "value": "disabled"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "code",
+          "type": "ZZInput",
+          "model": "code",
+          "span": 12,
+          "attrs": {
+            "label": "配置编号",
+            "clearable": true,
+            "maxlength": 64
+          }
+        },
+        {
+          "id": "name",
+          "type": "ZZInput",
+          "model": "name",
+          "span": 12,
+          "attrs": {
+            "label": "服务名称",
+            "clearable": true,
+            "maxlength": 120
+          }
+        },
+        {
+          "id": "baseUrl",
+          "type": "ZZInput",
+          "model": "baseUrl",
+          "span": 12,
+          "attrs": {
+            "label": "Base URL（包含部署的 /v1 前缀）",
+            "clearable": true,
+            "maxlength": 500
+          }
+        },
+        {
+          "id": "modelName",
+          "type": "ZZInput",
+          "model": "modelName",
+          "span": 12,
+          "attrs": {
+            "label": "模型标识",
+            "clearable": true,
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "authentication",
+          "type": "ZZSelect",
+          "model": "authentication",
+          "span": 12,
+          "attrs": {
+            "label": "鉴权方式",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "Bearer密钥",
+              "value": "bearer"
+            },
+            {
+              "label": "无鉴权（受控服务）",
+              "value": "none"
+            }
+          ]
+        },
+        {
+          "id": "status",
+          "type": "ZZSelect",
+          "model": "status",
+          "span": 12,
+          "attrs": {
+            "label": "启用状态",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "启用",
+              "value": "enabled"
+            },
+            {
+              "label": "停用",
+              "value": "disabled"
+            }
+          ]
+        },
+        {
+          "id": "keyAction",
+          "type": "ZZSelect",
+          "model": "keyAction",
+          "span": 12,
+          "attrs": {
+            "label": "密钥操作",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "保留原值",
+              "value": "keep"
+            },
+            {
+              "label": "替换密钥",
+              "value": "replace"
+            },
+            {
+              "label": "清除密钥",
+              "value": "clear"
+            }
+          ]
+        },
+        {
+          "id": "secret",
+          "type": "ZZInput",
+          "model": "secret",
+          "span": 12,
+          "attrs": {
+            "label": "新密钥",
+            "clearable": true,
+            "type": "password",
+            "maxlength": 4096,
+            "autocomplete": "off"
+          }
+        },
+        {
+          "id": "maxInputChars",
+          "type": "ZZNumber",
+          "model": "maxInputChars",
+          "span": 12,
+          "attrs": {
+            "label": "输入字符上限",
+            "clearable": true,
+            "min": 2000,
+            "max": 200000
+          }
+        },
+        {
+          "id": "maxOutputTokens",
+          "type": "ZZNumber",
+          "model": "maxOutputTokens",
+          "span": 12,
+          "attrs": {
+            "label": "输出token上限",
+            "clearable": true,
+            "min": 128,
+            "max": 16384
+          }
+        },
+        {
+          "id": "timeoutSeconds",
+          "type": "ZZNumber",
+          "model": "timeoutSeconds",
+          "span": 12,
+          "attrs": {
+            "label": "请求超时（秒）",
+            "clearable": true,
+            "min": 5,
+            "max": 120
+          }
+        },
+        {
+          "id": "concurrencyLimit",
+          "type": "ZZNumber",
+          "model": "concurrencyLimit",
+          "span": 12,
+          "attrs": {
+            "label": "并发上限",
+            "clearable": true,
+            "min": 1,
+            "max": 8
+          }
+        },
+        {
+          "id": "outputLimitParameter",
+          "type": "ZZSelect",
+          "model": "outputLimitParameter",
+          "span": 12,
+          "attrs": {
+            "label": "输出上限参数",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "max_completion_tokens",
+              "value": "max_completion_tokens"
+            },
+            {
+              "label": "max_tokens（旧兼容服务）",
+              "value": "max_tokens"
+            }
+          ]
+        },
+        {
+          "id": "responseFormat",
+          "type": "ZZSelect",
+          "model": "responseFormat",
+          "span": 12,
+          "attrs": {
+            "label": "服务端输出格式",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "文本中返回JSON",
+              "value": "text"
+            },
+            {
+              "label": "支持JSON mode",
+              "value": "json_object"
+            }
+          ]
+        },
+        {
+          "id": "instructionRole",
+          "type": "ZZSelect",
+          "model": "instructionRole",
+          "span": 12,
+          "attrs": {
+            "label": "指令角色",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "system",
+              "value": "system"
+            },
+            {
+              "label": "developer",
+              "value": "developer"
+            }
+          ]
+        },
+        {
+          "id": "pdfInputMode",
+          "type": "ZZSelect",
+          "model": "pdfInputMode",
+          "span": 12,
+          "attrs": {
+            "label": "PDF输入方式",
+            "placeholder": "文件直读需服务支持并通过解析智能体测试"
+          },
+          "options": [
+            {
+              "label": "提取文字后由模型解析",
+              "value": "text"
+            },
+            {
+              "label": "大模型直接读取PDF",
+              "value": "file"
+            }
+          ]
+        },
+        {
+          "id": "imageInputEnabled",
+          "type": "ZZSelect",
+          "model": "imageInputEnabled",
+          "span": 12,
+          "attrs": {
+            "label": "简历截图视觉输入"
+          },
+          "options": [
+            {
+              "label": "不支持",
+              "value": false
+            },
+            {
+              "label": "支持（需通过合成截图测试）",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "code": [
+      {
+        "required": true,
+        "message": "请填写配置编号",
+        "trigger": "change"
+      }
+    ],
+    "name": [
+      {
+        "required": true,
+        "message": "请填写服务名称",
+        "trigger": "change"
+      }
+    ],
+    "baseUrl": [
+      {
+        "required": true,
+        "message": "请填写Base URL",
+        "trigger": "change"
+      }
+    ],
+    "modelName": [
+      {
+        "required": true,
+        "message": "请填写模型标识",
+        "trigger": "change"
+      }
+    ],
+    "authentication": [
+      {
+        "required": true,
+        "message": "请填写鉴权方式",
+        "trigger": "change"
+      }
+    ],
+    "status": [
+      {
+        "required": true,
+        "message": "请填写启用状态",
+        "trigger": "change"
+      }
+    ]
+  }
+}

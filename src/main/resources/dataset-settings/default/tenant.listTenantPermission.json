@@ -1,0 +1,20 @@
+{
+  "datasetId": "listTenantPermission",
+  "modelId": "tenant",
+  "datasetType": "sql",
+  "datasetDesc": "查询应用给租户的授权",
+  "model": "租户管理",
+  "table": {
+    "name": "zz_tenant_menu_button",
+    "alias": "",
+    "keyFields": [
+      "application_id",
+      "tenant_id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  }
+}

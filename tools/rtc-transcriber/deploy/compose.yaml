@@ -1,0 +1,33 @@
+# Linux host template. Does not provision ASR models, TLS or Redis.
+# Images must be approved immutable references; credentials stay outside Git.
+services:
+  livekit:
+    image: ${LIVEKIT_IMAGE:?Set an approved LiveKit image digest}
+    command: ["--config", "/etc/livekit.yaml"]
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    volumes:
+      - ${LIVEKIT_CONFIG_FILE:?Set private rendered config file}:/etc/livekit.yaml:ro
+      - ${LIVEKIT_TLS_DIRECTORY:?Set private TURN certificate directory}:/etc/livekit-tls:ro
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+  transcriber:
+    image: ${HR_RTC_WORKER_IMAGE:?Build and set approved worker image digest}
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    env_file: ${HR_RTC_WORKER_ENV_FILE:?Set private worker environment file}
+    environment: {TZ: UTC}
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    ulimits:
+      core: {soft: 0, hard: 0}
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}

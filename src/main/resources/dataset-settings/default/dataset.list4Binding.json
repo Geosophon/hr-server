@@ -1,0 +1,121 @@
+{
+    "joins": {
+        "cols": [
+            "*"
+        ]
+    },
+    "order": [
+        "application_id",
+        "update_time desc"
+    ],
+    "table": {
+        "name": "zz_dataset",
+        "alias": "",
+        "keyFields": [
+            "id"
+        ]
+    },
+    "columns": [
+        {
+            "field": "datasetId",
+            "fixed": "left",
+            "title": "数据集编号",
+            "visible": true,
+            "resizable": true
+        },
+        {
+            "field": "datasetDesc",
+            "fixed": "left",
+            "title": "数据集名称",
+            "visible": true,
+            "resizable": true
+        },
+        {
+            "field": "modelId",
+            "title": "模型编号",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "modelName",
+            "title": "模型名称",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "applicationId",
+            "title": "所属应用",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        }
+    ],
+    "conditions": {
+        "join": "and",
+        "items": [
+            {
+                "key": "modelId",
+                "var": "model_id",
+                "join": "and",
+                "values": [],
+                "compare": 10
+            },
+            {
+                "key": "datasetId",
+                "var": "dataset_id",
+                "join": "and",
+                "values": [],
+                "compare": 10
+            },
+            {
+                "join": "and",
+                "items": [
+                    {
+                        "key": "applicationId",
+                        "var": "application_id",
+                        "join": "and",
+                        "values": [],
+                        "compare": 50
+                    },
+                    {
+                        "key": "applicationId2",
+                        "var": "application_id",
+                        "join": "or",
+                        "values": [
+                            "default"
+                        ],
+                        "compare": 10
+                    }
+                ]
+            }
+        ]
+    },
+    "condition-form": [
+        {
+            "formItems": [
+                {
+                    "id": "datasetId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "数据集编号",
+                        "clearable": true,
+                        "placeholder": "数据集编号"
+                    },
+                    "model": "datasetId"
+                },
+                {
+                    "id": "modelId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "数据模型编号",
+                        "clearable": true,
+                        "placeholder": "数据模型编号"
+                    },
+                    "model": "modelId"
+                }
+            ]
+        }
+    ]
+}

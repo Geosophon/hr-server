@@ -1,0 +1,838 @@
+{
+  "table": {
+    "name": "hr_evaluation",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "INNER",
+        "table": "hr_application",
+        "alias": "a",
+        "conditions": "a.id=t1.application_record_id"
+      },
+      {
+        "type": "INNER",
+        "table": "hr_candidate",
+        "alias": "c",
+        "conditions": "c.id=a.candidate_id"
+      },
+      {
+        "type": "INNER",
+        "table": "hr_appointment",
+        "alias": "appt",
+        "conditions": "appt.id=t1.appointment_id and appt.tenant_id=t1.tenant_id and appt.application_id=t1.application_id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.application_record_id",
+      "t1.appointment_id",
+      "t1.employee_id",
+      "t1.state",
+      "t1.revision",
+      "t1.score",
+      "t1.recommendation",
+      "t1.content",
+      "coalesce(nullif(a.snapshot->'profile'->>'name',''),nullif(c.name,''),'未提供姓名') as candidate_name",
+      "a.snapshot->'job'->>'title' as title",
+      "appt.round_no as round_no",
+      "t1.evaluation_details::text as evaluation_details"
+    ]
+  },
+  "columns": [
+    {
+      "field": "candidateName",
+      "title": "候选人",
+      "width": 150,
+      "visible": true
+    },
+    {
+      "field": "title",
+      "title": "投递职位",
+      "width": 240,
+      "visible": true
+    },
+    {
+      "field": "roundNo",
+      "title": "面试轮次",
+      "width": 110,
+      "visible": true
+    },
+    {
+      "field": "state",
+      "title": "评价状态",
+      "width": 130,
+      "visible": true,
+      "slot": "state"
+    },
+    {
+      "field": "score",
+      "title": "人工评分",
+      "width": 100,
+      "visible": true,
+      "slot": "score"
+    },
+    {
+      "field": "recommendation",
+      "title": "建议",
+      "width": 130,
+      "visible": true,
+      "slot": "recommendation"
+    },
+    {
+      "field": "revision",
+      "title": "修订",
+      "width": 70,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "c.name",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "state",
+        "var": "t1.state",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "搜索关键词",
+            "placeholder": "请填写搜索关键词"
+          }
+        },
+        {
+          "id": "state",
+          "model": "state",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "状态",
+            "placeholder": "全部状态"
+          },
+          "options": [
+            {
+              "label": "草稿",
+              "value": "draft"
+            },
+            {
+              "label": "已提交",
+              "value": "submitted"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "group": "save",
+      "formItems": [
+        {
+          "id": "candidateName",
+          "model": "evaluationDetails.candidateName",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "应聘人姓名",
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "gender",
+          "model": "evaluationDetails.gender",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "性别",
+            "maxlength": 40
+          }
+        },
+        {
+          "id": "age",
+          "model": "evaluationDetails.age",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "年龄",
+            "maxlength": 40
+          }
+        },
+        {
+          "id": "jobTitle",
+          "model": "evaluationDetails.jobTitle",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "应聘职位",
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "workYears",
+          "model": "evaluationDetails.workYears",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "工作年限",
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "jobResponsibilities",
+          "model": "evaluationDetails.jobResponsibilities",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "岗位职责（入职后的工作内容，不是JD）",
+            "maxlength": 4000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "communication",
+          "model": "evaluationDetails.communication",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "沟通表达能力",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "personality",
+          "model": "evaluationDetails.personality",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "性格特点",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "professionalSkills",
+          "model": "evaluationDetails.professionalSkills",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "所具备的专业知识及工作技能掌握情况",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "jobMatch",
+          "model": "evaluationDetails.jobMatch",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "与招聘职位要求的匹配度",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "learningAbility",
+          "model": "evaluationDetails.learningAbility",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "自主学习能力情况",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "suggestedLevel",
+          "model": "evaluationDetails.suggestedLevel",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "建议职级",
+            "placeholder": "请选择职级",
+            "clearable": true,
+            "filterable": true
+          },
+          "options": [
+            {
+              "label": "T1",
+              "value": "T1"
+            },
+            {
+              "label": "T2",
+              "value": "T2"
+            },
+            {
+              "label": "T3",
+              "value": "T3"
+            },
+            {
+              "label": "T4",
+              "value": "T4"
+            },
+            {
+              "label": "T5",
+              "value": "T5"
+            },
+            {
+              "label": "T6",
+              "value": "T6"
+            },
+            {
+              "label": "M1",
+              "value": "M1"
+            },
+            {
+              "label": "M2",
+              "value": "M2"
+            },
+            {
+              "label": "M3",
+              "value": "M3"
+            },
+            {
+              "label": "M4",
+              "value": "M4"
+            },
+            {
+              "label": "M5",
+              "value": "M5"
+            },
+            {
+              "label": "M6",
+              "value": "M6"
+            },
+            {
+              "label": "S1",
+              "value": "S1"
+            },
+            {
+              "label": "S2",
+              "value": "S2"
+            },
+            {
+              "label": "S3",
+              "value": "S3"
+            },
+            {
+              "label": "S4",
+              "value": "S4"
+            },
+            {
+              "label": "S5",
+              "value": "S5"
+            },
+            {
+              "label": "S6",
+              "value": "S6"
+            }
+          ]
+        },
+        {
+          "id": "suggestedSalaryAmount",
+          "model": "evaluationDetails.suggestedSalaryAmount",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "建议薪资金额（元）",
+            "placeholder": "请输入金额",
+            "min": 0.01,
+            "max": 999999999.99,
+            "precision": 2
+          }
+        },
+        {
+          "id": "suggestedSalaryPeriod",
+          "model": "evaluationDetails.suggestedSalaryPeriod",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "建议薪资单位",
+            "placeholder": "请选择月薪或年薪",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "月薪",
+              "value": "monthly"
+            },
+            {
+              "label": "年薪",
+              "value": "yearly"
+            }
+          ]
+        },
+        {
+          "id": "evaluatorTitle",
+          "model": "evaluationDetails.evaluatorTitle",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "评价人职务",
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "recommendation",
+          "model": "recommendation",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "评价结果"
+          },
+          "options": [
+            {
+              "label": "建议录用",
+              "value": "hire"
+            },
+            {
+              "label": "安排再次面试",
+              "value": "next_round"
+            },
+            {
+              "label": "储备",
+              "value": "reserve"
+            },
+            {
+              "label": "不予录用",
+              "value": "reject"
+            }
+          ]
+        },
+        {
+          "id": "content",
+          "model": "content",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "综合评语",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 10000
+          }
+        },
+        {
+          "id": "score",
+          "model": "score",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "评分（0–10分）",
+            "min": 0,
+            "max": 10,
+            "precision": 1,
+            "step": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "group": "submit",
+      "formItems": [
+        {
+          "id": "candidateName",
+          "model": "evaluationDetails.candidateName",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "应聘人姓名",
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "gender",
+          "model": "evaluationDetails.gender",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "性别",
+            "maxlength": 40
+          }
+        },
+        {
+          "id": "age",
+          "model": "evaluationDetails.age",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "年龄",
+            "maxlength": 40
+          }
+        },
+        {
+          "id": "jobTitle",
+          "model": "evaluationDetails.jobTitle",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "应聘职位",
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "workYears",
+          "model": "evaluationDetails.workYears",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "工作年限",
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "jobResponsibilities",
+          "model": "evaluationDetails.jobResponsibilities",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "岗位职责（入职后的工作内容，不是JD）",
+            "maxlength": 4000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "communication",
+          "model": "evaluationDetails.communication",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "沟通表达能力",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "personality",
+          "model": "evaluationDetails.personality",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "性格特点",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "professionalSkills",
+          "model": "evaluationDetails.professionalSkills",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "所具备的专业知识及工作技能掌握情况",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "jobMatch",
+          "model": "evaluationDetails.jobMatch",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "与招聘职位要求的匹配度",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "learningAbility",
+          "model": "evaluationDetails.learningAbility",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "自主学习能力情况",
+            "maxlength": 2000,
+            "type": "textarea",
+            "rows": 3
+          }
+        },
+        {
+          "id": "suggestedLevel",
+          "model": "evaluationDetails.suggestedLevel",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "建议职级",
+            "placeholder": "请选择职级",
+            "clearable": true,
+            "filterable": true
+          },
+          "options": [
+            {
+              "label": "T1",
+              "value": "T1"
+            },
+            {
+              "label": "T2",
+              "value": "T2"
+            },
+            {
+              "label": "T3",
+              "value": "T3"
+            },
+            {
+              "label": "T4",
+              "value": "T4"
+            },
+            {
+              "label": "T5",
+              "value": "T5"
+            },
+            {
+              "label": "T6",
+              "value": "T6"
+            },
+            {
+              "label": "M1",
+              "value": "M1"
+            },
+            {
+              "label": "M2",
+              "value": "M2"
+            },
+            {
+              "label": "M3",
+              "value": "M3"
+            },
+            {
+              "label": "M4",
+              "value": "M4"
+            },
+            {
+              "label": "M5",
+              "value": "M5"
+            },
+            {
+              "label": "M6",
+              "value": "M6"
+            },
+            {
+              "label": "S1",
+              "value": "S1"
+            },
+            {
+              "label": "S2",
+              "value": "S2"
+            },
+            {
+              "label": "S3",
+              "value": "S3"
+            },
+            {
+              "label": "S4",
+              "value": "S4"
+            },
+            {
+              "label": "S5",
+              "value": "S5"
+            },
+            {
+              "label": "S6",
+              "value": "S6"
+            }
+          ]
+        },
+        {
+          "id": "suggestedSalaryAmount",
+          "model": "evaluationDetails.suggestedSalaryAmount",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "建议薪资金额（元）",
+            "placeholder": "请输入金额",
+            "min": 0.01,
+            "max": 999999999.99,
+            "precision": 2
+          }
+        },
+        {
+          "id": "suggestedSalaryPeriod",
+          "model": "evaluationDetails.suggestedSalaryPeriod",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "建议薪资单位",
+            "placeholder": "请选择月薪或年薪",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "月薪",
+              "value": "monthly"
+            },
+            {
+              "label": "年薪",
+              "value": "yearly"
+            }
+          ]
+        },
+        {
+          "id": "evaluatorTitle",
+          "model": "evaluationDetails.evaluatorTitle",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "评价人职务",
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "recommendation",
+          "model": "recommendation",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "评价结果"
+          },
+          "options": [
+            {
+              "label": "建议录用",
+              "value": "hire"
+            },
+            {
+              "label": "安排再次面试",
+              "value": "next_round"
+            },
+            {
+              "label": "储备",
+              "value": "reserve"
+            },
+            {
+              "label": "不予录用",
+              "value": "reject"
+            }
+          ]
+        },
+        {
+          "id": "content",
+          "model": "content",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "综合评语",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 10000
+          }
+        },
+        {
+          "id": "score",
+          "model": "score",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "评分（必填，0–10分）",
+            "min": 0,
+            "max": 10,
+            "precision": 1,
+            "step": 0.1
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "submit.score": [
+      {
+        "required": true,
+        "message": "请填写评分",
+        "trigger": "change"
+      }
+    ],
+    "submit.recommendation": [
+      {
+        "required": true,
+        "message": "请选择评价结果",
+        "trigger": "change"
+      }
+    ],
+    "submit.evaluationDetails.jobResponsibilities": [
+      {
+        "required": true,
+        "message": "请填写岗位职责",
+        "trigger": "change"
+      }
+    ],
+    "submit.evaluationDetails.communication": [
+      {
+        "required": true,
+        "message": "请填写沟通表达能力",
+        "trigger": "change"
+      }
+    ],
+    "submit.evaluationDetails.personality": [
+      {
+        "required": true,
+        "message": "请填写性格特点",
+        "trigger": "change"
+      }
+    ],
+    "submit.evaluationDetails.professionalSkills": [
+      {
+        "required": true,
+        "message": "请填写所具备的专业知识及工作技能掌握情况",
+        "trigger": "change"
+      }
+    ],
+    "submit.evaluationDetails.jobMatch": [
+      {
+        "required": true,
+        "message": "请填写与招聘职位要求的匹配度",
+        "trigger": "change"
+      }
+    ],
+    "submit.evaluationDetails.learningAbility": [
+      {
+        "required": true,
+        "message": "请填写自主学习能力情况",
+        "trigger": "change"
+      }
+    ],
+    "submit.content": [
+      {
+        "required": true,
+        "message": "请填写综合评语",
+        "trigger": "change"
+      }
+    ]
+  },
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "navi": {
+    "page": 1,
+    "size": 20
+  }
+}

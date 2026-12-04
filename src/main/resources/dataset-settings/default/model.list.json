@@ -1,0 +1,167 @@
+{
+  "datasetId": "list",
+  "modelId": "model",
+  "datasetType": "sql",
+  "datasetDesc": "模型管理",
+  "model": "模型管理",
+  "table": {
+    "name": "zz_flow_model",
+    "alias": "",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "id",
+        "var": "id",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "modelName",
+        "var": "model_name",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "modelSign",
+        "var": "model_sign",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "modelType",
+        "var": "model_type",
+        "values": [],
+        "compare": 50
+      }
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "size": 2000
+  },
+  "order": [
+    "update_time desc"
+  ],
+  "columns": [
+    {
+      "field": "modelName",
+      "title": "模型名称"
+    },
+    {
+      "field": "modelType",
+      "title": "模型类型"
+    },
+    {
+      "field": "modelSign",
+      "title": "模型标识"
+    },
+    {
+      "field": "description",
+      "title": "模型描述"
+    }
+  ],
+  "button": {
+    "btns": [
+      {
+        "btn": {
+          "buttonId": "detail"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "modify"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "remove"
+        }
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "model_name",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "模型名称",
+            "clearable": true,
+            "placeholder": "模型名称"
+          },
+          "model": "model_name"
+        },
+        {
+          "id": "dict_code",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "胶囊编号",
+            "clearable": true,
+            "placeholder": "胶囊编号"
+          },
+          "model": "dict_code"
+        },
+        {
+          "id": "dict_data_type",
+          "type": "ZZSelect",
+          "attrs": {
+            "label": "数据类型",
+            "clearable": true,
+            "placeholder": "数据类型"
+          },
+          "model": "dict_data_type"
+        },
+        {
+          "id": "is_multi_data_time",
+          "type": "ZZSelect",
+          "attrs": {
+            "label": "多时相",
+            "clearable": true,
+            "placeholder": "多时相"
+          },
+          "model": "is_multi_data_time"
+        }
+      ]
+    }
+  ],
+  "postProcessors": [
+    {
+      "name": "formatter",
+      "config": {
+        "dictDataType": [
+          {
+            "name": "enumFormatter",
+            "enums": {
+              "1": "矢量数据",
+              "2": "栅格数据",
+              "3": "三维数据",
+              "4": "文件数据"
+            },
+            "default": "无"
+          }
+        ],
+        "isMultiDataTime": [
+          {
+            "name": "enumFormatter",
+            "enums": {
+              "0": "否",
+              "1": "是"
+            },
+            "default": "无"
+          }
+        ]
+      }
+    }
+  ]
+}

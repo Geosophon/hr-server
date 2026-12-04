@@ -1,0 +1,151 @@
+{
+  "datasetId": "bind",
+  "modelId": "dataset",
+  "datasetType": "sql",
+  "datasetDesc": "数据集绑定、解绑",
+  "model": "数据集数据模型",
+  "table": {
+    "name": "zz_menu_button_op",
+    "alias": "",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  },
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "id",
+          "type": "ZZNumber",
+          "model": "id",
+          "isHidden": 0
+        },
+        {
+          "id": "menuId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "菜单ID",
+            "placeholder": "菜单ID"
+          },
+          "model": "menuId",
+          "isHidden": 0
+        },
+        {
+          "id": "buttonId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮ID",
+            "placeholder": "按钮ID"
+          },
+          "model": "buttonId",
+          "isHidden": 0
+        },
+        {
+          "id": "modelId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "数据模型ID",
+            "placeholder": "数据模型ID"
+          },
+          "model": "modelId",
+          "isHidden": 0
+        },
+        {
+          "id": "datasetId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "数据集ID",
+            "placeholder": "数据集ID"
+          },
+          "model": "datasetId",
+          "isHidden": 0
+        },
+        {
+          "id": "whereConfig",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "条件配置",
+            "placeholder": "条件配置"
+          },
+          "model": "whereConfig",
+          "isHidden": 0
+        },
+        {
+          "id": "orderConfig",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "排序配置",
+            "placeholder": "排序配置"
+          },
+          "model": "orderConfig",
+          "isHidden": 0
+        },
+        {
+          "id": "groupConfig",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "分组配置",
+            "placeholder": "分组配置"
+          },
+          "model": "groupConfig",
+          "isHidden": 0
+        },
+        {
+          "id": "havingConfig",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "having配置",
+            "placeholder": "having配置"
+          },
+          "model": "havingConfig",
+          "isHidden": 0
+        },
+        {
+          "id": "tableConfig",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "字段配置",
+            "placeholder": "字段配置"
+          },
+          "model": "tableConfig",
+          "isHidden": 0
+        },
+        {
+          "id": "ruleConfig",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "保存验证器配置",
+            "placeholder": "保存验证器配置"
+          },
+          "model": "ruleConfig",
+          "isHidden": 0
+        },
+        {
+          "id": "free",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "1-noAuth，2-no-session",
+            "placeholder": "1-noAuth，2-no-session"
+          },
+          "model": "free",
+          "isHidden": 0
+        },
+        {
+          "id": "isDefault",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "是否主数据集。1-是，0/null-否",
+            "placeholder": "是否主数据集。1-是，0/null-否"
+          },
+          "model": "isDefault",
+          "isHidden": 0
+        }
+      ]
+    }
+  ]
+}

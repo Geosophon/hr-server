@@ -1,0 +1,27 @@
+{
+    "joins": {
+        "cols": [
+            "type"
+        ],
+        "distinct": "distinct"
+    },
+    "table": {
+        "name": "zz_constant",
+        "alias": "",
+        "keyFields": [
+            "id"
+        ]
+    },
+    "conditions": {
+        "join": "and",
+        "items": [
+            {
+                "key": "applicationId",
+                "var": "application_id",
+                "join": "and",
+                "values": [],
+                "compare": 10
+            }
+        ]
+    }
+}

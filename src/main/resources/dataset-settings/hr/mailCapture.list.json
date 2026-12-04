@@ -1,0 +1,202 @@
+{
+  "table": {
+    "name": "hr_mail_message",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "INNER",
+        "table": "hr_mail_connection",
+        "alias": "c",
+        "conditions": "c.id=t1.connection_id and c.tenant_id=t1.tenant_id and c.application_id=t1.application_id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.connection_id",
+      "t1.subject",
+      "t1.sender",
+      "t1.state",
+      "t1.title_decision",
+      "t1.decision",
+      "t1.reason",
+      "t1.revision",
+      "t1.found_time",
+      "c.name as connection_name"
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "pageSize": 20
+  },
+  "order": [
+    "t1.id desc"
+  ],
+  "columns": [
+    {
+      "field": "subject",
+      "title": "邮件标题",
+      "minWidth": 260,
+      "visible": true
+    },
+    {
+      "field": "sender",
+      "title": "发件人",
+      "minWidth": 120,
+      "visible": true
+    },
+    {
+      "field": "connectionName",
+      "title": "采集邮箱",
+      "minWidth": 120,
+      "visible": true
+    },
+    {
+      "field": "state",
+      "title": "处理状态",
+      "minWidth": 120,
+      "visible": true
+    },
+    {
+      "field": "reason",
+      "title": "判断或处理说明",
+      "minWidth": 120,
+      "visible": true
+    },
+    {
+      "field": "foundTime",
+      "title": "采集时间",
+      "minWidth": 120,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "subject",
+        "var": "concat(t1.subject,' ',coalesce(t1.sender,''),' ',c.name,' ',c.email)",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "state",
+        "var": "t1.state",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "subject",
+          "type": "ZZInput",
+          "model": "subject",
+          "span": 24,
+          "attrs": {
+            "label": "关键字",
+            "placeholder": "标题、发件人或采集邮箱",
+            "clearable": true
+          }
+        },
+        {
+          "id": "state",
+          "type": "ZZSelect",
+          "model": "state",
+          "span": 24,
+          "attrs": {
+            "label": "状态",
+            "clearable": true,
+            "placeholder": "全部状态"
+          },
+          "options": [
+            {
+              "value": "pending",
+              "label": "待处理"
+            },
+            {
+              "value": "running",
+              "label": "处理中"
+            },
+            {
+              "value": "retry_wait",
+              "label": "等待重试"
+            },
+            {
+              "value": "skipped",
+              "label": "已略过"
+            },
+            {
+              "value": "needs_review",
+              "label": "待人工核对"
+            },
+            {
+              "value": "needs_supplement",
+              "label": "待补充附件"
+            },
+            {
+              "value": "blocked",
+              "label": "待配置"
+            },
+            {
+              "value": "failed",
+              "label": "失败"
+            },
+            {
+              "value": "unknown",
+              "label": "结果待核查"
+            },
+            {
+              "value": "captured",
+              "label": "待转入收录"
+            },
+            {
+              "value": "transferring",
+              "label": "转入中"
+            },
+            {
+              "value": "partial",
+              "label": "部分完成"
+            },
+            {
+              "value": "transferred",
+              "label": "已转入收录"
+            },
+            {
+              "value": "source_missing",
+              "label": "原邮件不可用"
+            },
+            {
+              "value": "resync_required",
+              "label": "需重建起点"
+            }
+          ]
+        },
+        {
+          "id": "captureTimeRange",
+          "type": "ZZDatePicker",
+          "model": "captureTimeRange",
+          "span": 24,
+          "attrs": {
+            "label": "采集时间段",
+            "type": "datetimerange",
+            "format": "YYYY-MM-DD HH:mm",
+            "valueFormat": "YYYY-MM-DDTHH:mm:ssZ",
+            "rangeSeparator": "至",
+            "startPlaceholder": "开始时间",
+            "endPlaceholder": "结束时间",
+            "clearable": true,
+            "style": {
+              "width": "100%"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

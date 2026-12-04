@@ -1,0 +1,9 @@
+# Optional LAN access; keep the base loopback ports for the backend and worker.
+services:
+  livekit:
+    ports:
+      - "${RTC_LAN_IP:?Run local.py init --advertise-ip with the LAN IPv4}:7880:7880/tcp"
+      - "${RTC_LAN_IP}:7881:7881/tcp"
+      - "${RTC_LAN_IP}:7882:7882/udp"
+      - "${RTC_LAN_IP}:3478:3478/udp"
+      - "${RTC_LAN_IP}:30000-30039:30000-30039/udp"

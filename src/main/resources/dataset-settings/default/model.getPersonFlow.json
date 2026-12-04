@@ -1,0 +1,133 @@
+{
+  "datasetId": "getPersonFlow",
+  "modelId": "model",
+  "datasetType": "sql",
+  "datasetDesc": "获取个人编排模型",
+  "model": "模型管理",
+  "table": {
+    "name": "zz_personal_flow",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "columns": [
+    {
+      "field": "flowName",
+      "title": "模型名称"
+    },
+    {
+      "field": "description",
+      "title": "模型描述"
+    },
+    {
+      "field": "updateTime",
+      "title": "更新时间"
+    }
+  ],
+  "joins": {
+    "cols": [
+      "t1.id",
+      "t2.flow_code",
+      "t1.tenant_id",
+      "t2.flow_name",
+      "t2.description",
+      "t1.update_time",
+      "t2.configs"
+    ],
+    "joins": [
+      {
+        "type": "left",
+        "alias": "t2",
+        "table": "zz_flow",
+        "conditions": "t1.flow_code = t2.flow_code and t1.flow_id=t2.id"
+      }
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "id",
+        "var": "id",
+        "compare": 10
+      },
+      {
+        "key": "modelName",
+        "var": "model_name",
+        "compare": 50
+      },
+      {
+        "key": "modelSign",
+        "var": "model_sign",
+        "compare": 50
+      },
+      {
+        "key": "modelType",
+        "var": "model_type",
+        "compare": 50
+      },
+      {
+        "key": "flowName",
+        "var": "t2.flow_name",
+        "compare": 50
+      }
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "size": 2000
+  },
+  "order": [
+    "update_time desc"
+  ],
+  "button": {
+    "btns": [
+      {
+        "btn": {
+          "buttonId": "modify"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "remove"
+        }
+      }
+    ]
+  },
+  "postProcessors": [
+    {
+      "name": "formatter",
+      "config": {
+        "dictDataType": [
+          {
+            "name": "enumFormatter",
+            "enums": {
+              "1": "矢量数据",
+              "2": "栅格数据",
+              "3": "三维数据",
+              "4": "文件数据"
+            },
+            "default": "无"
+          }
+        ],
+        "isMultiDataTime": [
+          {
+            "name": "enumFormatter",
+            "enums": {
+              "0": "否",
+              "1": "是"
+            },
+            "default": "无"
+          }
+        ]
+      }
+    }
+  ],
+  "isSys": 0,
+  "joinTableArr": [
+    [
+      "zz_personal_flow"
+    ]
+  ]
+}

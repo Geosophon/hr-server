@@ -1,0 +1,20 @@
+{
+  "table": {
+    "name": "zz_constant",
+    "alias": "c",
+    "keyFields": ["id"]
+  },
+  "columns": [
+    {
+      "field": "id",
+      "title": "ID",
+      "visible": true,
+      "sortable": true
+    },
+    {
+      "field": "name",
+      "title": "名称",
+      "visible": true
+    }
+  ]
+}

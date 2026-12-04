@@ -1,0 +1,766 @@
+{
+  "table": {
+    "name": "hr_application",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "INNER",
+        "table": "hr_candidate",
+        "alias": "c",
+        "conditions": "c.id=t1.candidate_id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_resume_version",
+        "alias": "rv",
+        "conditions": "rv.id=t1.resume_version_id and rv.tenant_id=t1.tenant_id and rv.application_id=t1.application_id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_interview_result",
+        "alias": "ir",
+        "conditions": "ir.id=t1.latest_interview_result_id and ir.tenant_id=t1.tenant_id and ir.application_id=t1.application_id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_offline_resume",
+        "alias": "offline",
+        "conditions": "offline.application_record_id=t1.id and offline.tenant_id=t1.tenant_id and offline.application_id=t1.application_id and offline.archived=false"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.state",
+      "t1.revision",
+      "t1.found_time",
+      "t1.update_time",
+      "coalesce(nullif(t1.snapshot->'profile'->>'name',''),nullif(c.name,''),'未提供姓名') as candidate_name",
+      "t1.snapshot->'job'->>'title' as title",
+      "t1.job_id",
+      "(select e.state from hr_ai_execution e where e.tenant_id=t1.tenant_id and e.application_id=t1.application_id and e.application_record_id=t1.id and e.kind='screen' order by e.found_time desc,e.id desc limit 1) as screen_state",
+      "coalesce((select case when (e.payload->>'score') ~ '^[0-9]+([.][0-9]+)?$' then (e.payload->>'score')::numeric end from hr_application_event e where e.tenant_id=t1.tenant_id and e.application_id=t1.application_id and e.application_record_id=t1.id and e.event_type='screen_score_adjusted' and coalesce(e.payload->>'screenExecutionId','')=coalesce((select s.id::text from hr_ai_execution s where s.tenant_id=t1.tenant_id and s.application_id=t1.application_id and s.application_record_id=t1.id and s.kind='screen' order by s.found_time desc,s.id desc limit 1),'') and e.id>coalesce((select max(b.id) from hr_application_event b where b.tenant_id=t1.tenant_id and b.application_id=t1.application_id and b.application_record_id=t1.id and b.event_type in ('screen_requested','recommended_job_selected','offline_withdrawn')),0) order by e.found_time desc,e.id desc limit 1),(select case when e.state in ('succeeded','needs_review') and (e.report->>'score') ~ '^[0-9]+([.][0-9]+)?$' then case when (e.report->>'score')::numeric between 0 and 100 then (e.report->>'score')::numeric end else null end from hr_ai_execution e where e.tenant_id=t1.tenant_id and e.application_id=t1.application_id and e.application_record_id=t1.id and e.kind='screen' order by e.found_time desc,e.id desc limit 1)) as screen_score",
+      "rv.gender as gender",
+      "rv.resume_phone as phone",
+      "rv.education_level as education",
+      "rv.school as school",
+      "rv.major as major",
+      "rv.work_experience as experience",
+      "rv.target_job as target_job",
+      "rv.intended_location as location",
+      "rv.salary_min as salary_min",
+      "rv.salary_max as salary_max",
+      "rv.salary_unit as salary_unit",
+      "t1.current_round_no",
+      "t1.latest_interview_result_id",
+      "ir.conclusion as latest_conclusion",
+      "coalesce(t1.current_offer_id,(select o.id from hr_offer o where o.tenant_id=t1.tenant_id and o.application_id=t1.application_id and o.application_record_id=t1.id)) as current_offer_id",
+      "offline.id as offline_resume_id",
+      "offline.revision as offline_revision",
+      "offline.state as offline_state",
+      "offline.claimed_by as offline_claimed_by",
+      "offline.expires_at as claim_expires_at",
+      "(select e.payload->>'decision' from hr_application_event e where e.tenant_id=t1.tenant_id and e.application_id=t1.application_id and e.application_record_id=t1.id and e.event_type='human_screen' order by e.found_time desc,e.id desc limit 1)='pass' as screening_passed",
+      "case when offline.state='ready' and offline.claimed_by is null and offline.claim_hash is not null and offline.expires_at>current_timestamp at time zone 'UTC' and t1.state not in ('screening_pending','screening_manual','withdrawn','closed','hired','not_hired') then offline.claim_code else null end as binding_code",
+      "(case when t1.snapshot->>'sourceType' in ('offline','email','wechat') then t1.snapshot->>'sourceType' when t1.snapshot->'intakeMetadata'->>'collectionChannel'='email' then 'email' when t1.snapshot->>'source'='offline' or t1.snapshot->>'offlineResumeId' is not null then 'offline' else 'wechat' end) as source_type",
+      "coalesce(nullif(btrim(t1.snapshot->>'sourceDescription'),''),offline.source) as source_description",
+      "case (case when t1.snapshot->>'sourceType' in ('offline','email','wechat') then t1.snapshot->>'sourceType' when t1.snapshot->'intakeMetadata'->>'collectionChannel'='email' then 'email' when t1.snapshot->>'source'='offline' or t1.snapshot->>'offlineResumeId' is not null then 'offline' else 'wechat' end) when 'email' then coalesce(nullif(btrim(t1.snapshot->'intakeMetadata'->>'mailboxName'),''),(select nullif(btrim(mc.name),'') from hr_mail_connection mc where mc.id::text=t1.snapshot->'intakeMetadata'->>'connectionId' and mc.tenant_id=t1.tenant_id and mc.application_id=t1.application_id),nullif(btrim(t1.snapshot->'intakeMetadata'->>'mailboxAddress'),''),'—') when 'offline' then coalesce(nullif(btrim(t1.snapshot->>'collectorName'),''),(select nullif(btrim(r.founder_name),'') from hr_offline_resume r where r.id::text=t1.snapshot->>'offlineResumeId' and r.tenant_id=t1.tenant_id and r.application_id=t1.application_id),nullif(btrim(offline.founder_name),''),nullif(btrim(t1.founder_name),''),'—') else '投递人' end as collector_name"
+    ]
+  },
+  "columns": [
+    {
+      "field": "candidateName",
+      "title": "应聘人",
+      "width": 100,
+      "fixed": "left",
+      "visible": true
+    },
+    {
+      "field": "title",
+      "title": "投递职位",
+      "width": 240,
+      "visible": true
+    },
+    {
+      "field": "state",
+      "title": "阶段",
+      "width": 150,
+      "visible": true,
+      "slot": "state"
+    },
+    {
+      "field": "screenScore",
+      "title": "初筛得分",
+      "width": 110,
+      "visible": true
+    },
+    {
+      "field": "interestCount",
+      "title": "面试意愿",
+      "width": 110,
+      "visible": true,
+      "slot": "interestCount"
+    },
+    {
+      "field": "revision",
+      "title": "修订",
+      "width": 70,
+      "visible": true
+    },
+    {
+      "field": "foundTime",
+      "title": "投递时间",
+      "width": 180,
+      "visible": true,
+      "slot": "foundTime"
+    },
+    {
+      "field": "gender",
+      "title": "性别",
+      "width": 70,
+      "visible": true
+    },
+    {
+      "field": "phone",
+      "title": "电话",
+      "width": 150,
+      "visible": true
+    },
+    {
+      "field": "education",
+      "title": "学历",
+      "width": 100,
+      "visible": true
+    },
+    {
+      "field": "school",
+      "title": "学校",
+      "width": 180,
+      "visible": true
+    },
+    {
+      "field": "major",
+      "title": "专业",
+      "width": 150,
+      "visible": true
+    },
+    {
+      "field": "experience",
+      "title": "工作经验",
+      "width": 220,
+      "visible": true
+    },
+    {
+      "field": "targetJob",
+      "title": "目标岗位",
+      "width": 170,
+      "visible": true
+    },
+    {
+      "field": "location",
+      "title": "意向地点",
+      "width": 150,
+      "visible": true
+    },
+    {
+      "field": "salaryMin",
+      "title": "薪资下限",
+      "width": 120,
+      "visible": true
+    },
+    {
+      "field": "salaryMax",
+      "title": "薪资上限",
+      "width": 120,
+      "visible": true
+    },
+    {
+      "field": "collectorName",
+      "title": "收录人",
+      "width": 140,
+      "visible": true
+    },
+    {
+      "field": "sourceType",
+      "title": "来源",
+      "width": 240,
+      "visible": true,
+      "slot": "sourceType"
+    },
+    {
+      "field": "bindingCode",
+      "title": "绑定码",
+      "width": 150,
+      "visible": true,
+      "slot": "bindingCode"
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "concat_ws(' ',t1.snapshot->'job'->>'title',coalesce(nullif(t1.snapshot->'profile'->>'name',''),nullif(c.name,''),'未提供姓名'),rv.education_level,rv.school,rv.major,rv.intended_location)",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "location",
+        "var": "rv.intended_location",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "state",
+        "var": "(case when t1.state='screening_manual' then case when (select e.state from hr_ai_execution e where e.tenant_id=t1.tenant_id and e.application_id=t1.application_id and e.application_record_id=t1.id and e.kind='screen' order by e.found_time desc,e.id desc limit 1) in ('pending','running','retry_wait') then 'screening_running' else 'screening_review' end when t1.state='decision_pending' and ir.conclusion='reserve' then 'reserve' else t1.state end)",
+        "compare": 40,
+        "values": []
+      },
+      {
+        "key": "scoreMin",
+        "var": "coalesce((select case when (e.payload->>'score') ~ '^[0-9]+([.][0-9]+)?$' then (e.payload->>'score')::numeric end from hr_application_event e where e.tenant_id=t1.tenant_id and e.application_id=t1.application_id and e.application_record_id=t1.id and e.event_type='screen_score_adjusted' and coalesce(e.payload->>'screenExecutionId','')=coalesce((select s.id::text from hr_ai_execution s where s.tenant_id=t1.tenant_id and s.application_id=t1.application_id and s.application_record_id=t1.id and s.kind='screen' order by s.found_time desc,s.id desc limit 1),'') and e.id>coalesce((select max(b.id) from hr_application_event b where b.tenant_id=t1.tenant_id and b.application_id=t1.application_id and b.application_record_id=t1.id and b.event_type in ('screen_requested','recommended_job_selected','offline_withdrawn')),0) order by e.found_time desc,e.id desc limit 1),(select case when e.state in ('succeeded','needs_review') and (e.report->>'score') ~ '^[0-9]+([.][0-9]+)?$' then case when (e.report->>'score')::numeric between 0 and 100 then (e.report->>'score')::numeric end else null end from hr_ai_execution e where e.tenant_id=t1.tenant_id and e.application_id=t1.application_id and e.application_record_id=t1.id and e.kind='screen' order by e.found_time desc,e.id desc limit 1))",
+        "compare": 21,
+        "values": []
+      },
+      {
+        "key": "scoreMax",
+        "var": "coalesce((select case when (e.payload->>'score') ~ '^[0-9]+([.][0-9]+)?$' then (e.payload->>'score')::numeric end from hr_application_event e where e.tenant_id=t1.tenant_id and e.application_id=t1.application_id and e.application_record_id=t1.id and e.event_type='screen_score_adjusted' and coalesce(e.payload->>'screenExecutionId','')=coalesce((select s.id::text from hr_ai_execution s where s.tenant_id=t1.tenant_id and s.application_id=t1.application_id and s.application_record_id=t1.id and s.kind='screen' order by s.found_time desc,s.id desc limit 1),'') and e.id>coalesce((select max(b.id) from hr_application_event b where b.tenant_id=t1.tenant_id and b.application_id=t1.application_id and b.application_record_id=t1.id and b.event_type in ('screen_requested','recommended_job_selected','offline_withdrawn')),0) order by e.found_time desc,e.id desc limit 1),(select case when e.state in ('succeeded','needs_review') and (e.report->>'score') ~ '^[0-9]+([.][0-9]+)?$' then case when (e.report->>'score')::numeric between 0 and 100 then (e.report->>'score')::numeric end else null end from hr_ai_execution e where e.tenant_id=t1.tenant_id and e.application_id=t1.application_id and e.application_record_id=t1.id and e.kind='screen' order by e.found_time desc,e.id desc limit 1))",
+        "compare": 31,
+        "values": []
+      },
+      {
+        "key": "roundNo",
+        "var": "t1.current_round_no",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "collectorName",
+        "var": "case (case when t1.snapshot->>'sourceType' in ('offline','email','wechat') then t1.snapshot->>'sourceType' when t1.snapshot->'intakeMetadata'->>'collectionChannel'='email' then 'email' when t1.snapshot->>'source'='offline' or t1.snapshot->>'offlineResumeId' is not null then 'offline' else 'wechat' end) when 'email' then coalesce(nullif(btrim(t1.snapshot->'intakeMetadata'->>'mailboxName'),''),(select nullif(btrim(mc.name),'') from hr_mail_connection mc where mc.id::text=t1.snapshot->'intakeMetadata'->>'connectionId' and mc.tenant_id=t1.tenant_id and mc.application_id=t1.application_id),nullif(btrim(t1.snapshot->'intakeMetadata'->>'mailboxAddress'),''),'—') when 'offline' then coalesce(nullif(btrim(t1.snapshot->>'collectorName'),''),(select nullif(btrim(r.founder_name),'') from hr_offline_resume r where r.id::text=t1.snapshot->>'offlineResumeId' and r.tenant_id=t1.tenant_id and r.application_id=t1.application_id),nullif(btrim(offline.founder_name),''),nullif(btrim(t1.founder_name),''),'—') else '投递人' end",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "sourceType",
+        "var": "(case when t1.snapshot->>'sourceType' in ('offline','email','wechat') then t1.snapshot->>'sourceType' when t1.snapshot->'intakeMetadata'->>'collectionChannel'='email' then 'email' when t1.snapshot->>'source'='offline' or t1.snapshot->>'offlineResumeId' is not null then 'offline' else 'wechat' end)",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "isReferral",
+        "var": "(case when t1.snapshot->>'isReferral'='true' then 'true' else 'false' end)",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "referrerName",
+        "var": "(case when t1.snapshot->>'isReferral'='true' then coalesce(t1.snapshot->>'referrerName','') else '' end)",
+        "compare": 50,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "搜索关键词",
+            "placeholder": "投递职位、姓名、学历、学校、专业、意向地点"
+          }
+        },
+        {
+          "id": "location",
+          "model": "location",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "意向地点",
+            "placeholder": "请输入意向地点",
+            "clearable": true,
+            "maxlength": 120
+          }
+        },
+        {
+          "id": "state",
+          "model": "state",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "阶段",
+            "placeholder": "全部阶段",
+            "filterable": true,
+            "multiple": true,
+            "clearable": true,
+            "collapseTags": true,
+            "collapseTagsTooltip": true
+          },
+          "options": [
+            {
+              "label": "简历解析中",
+              "value": "resume_pending"
+            },
+            {
+              "label": "简历待人工处理",
+              "value": "resume_manual"
+            },
+            {
+              "label": "待初筛",
+              "value": "screening_pending"
+            },
+            {
+              "label": "初筛中",
+              "value": "screening_running"
+            },
+            {
+              "label": "待初筛复核",
+              "value": "screening_review"
+            },
+            {
+              "label": "待初面安排",
+              "value": "waiting_interview:1"
+            },
+            {
+              "label": "初面待确认",
+              "value": "interview_confirming:1"
+            },
+            {
+              "label": "初面已预约",
+              "value": "interview_scheduled:1"
+            },
+            {
+              "label": "初面进行中",
+              "value": "interview_active:1"
+            },
+            {
+              "label": "初面待评价",
+              "value": "interview_evaluation:1"
+            },
+            {
+              "label": "初面通过",
+              "value": "interview_passed:1"
+            },
+            {
+              "label": "待二面安排",
+              "value": "waiting_interview:2"
+            },
+            {
+              "label": "二面待确认",
+              "value": "interview_confirming:2"
+            },
+            {
+              "label": "二面已预约",
+              "value": "interview_scheduled:2"
+            },
+            {
+              "label": "二面进行中",
+              "value": "interview_active:2"
+            },
+            {
+              "label": "二面待评价",
+              "value": "interview_evaluation:2"
+            },
+            {
+              "label": "二面通过",
+              "value": "interview_passed:2"
+            },
+            {
+              "label": "待三面安排",
+              "value": "waiting_interview:3"
+            },
+            {
+              "label": "三面待确认",
+              "value": "interview_confirming:3"
+            },
+            {
+              "label": "三面已预约",
+              "value": "interview_scheduled:3"
+            },
+            {
+              "label": "三面进行中",
+              "value": "interview_active:3"
+            },
+            {
+              "label": "三面待评价",
+              "value": "interview_evaluation:3"
+            },
+            {
+              "label": "三面通过",
+              "value": "interview_passed:3"
+            },
+            {
+              "label": "待录用确认",
+              "value": "decision_pending"
+            },
+            {
+              "label": "储备（待HR决定）",
+              "value": "reserve"
+            },
+            {
+              "value": "offer_pending",
+              "label": "待发Offer"
+            },
+            {
+              "value": "offer_sent",
+              "label": "Offer待回复"
+            },
+            {
+              "value": "offer_accepted",
+              "label": "已接受Offer（待入职）"
+            },
+            {
+              "label": "已录用",
+              "value": "hired"
+            },
+            {
+              "value": "offer_declined",
+              "label": "Offer已拒绝"
+            },
+            {
+              "value": "offer_expired",
+              "label": "Offer已过期"
+            },
+            {
+              "value": "offer_revoked",
+              "label": "Offer已撤销"
+            },
+            {
+              "label": "未录用",
+              "value": "not_hired"
+            },
+            {
+              "label": "已关闭",
+              "value": "closed"
+            },
+            {
+              "label": "已撤回",
+              "value": "withdrawn"
+            }
+          ]
+        },
+        {
+          "id": "showAll",
+          "model": "showAll",
+          "type": "ZZSwitch",
+          "span": 24,
+          "attrs": {
+            "label": "显示所有",
+            "active-value": 1,
+            "inactive-value": 0
+          }
+        },
+        {
+          "id": "scoreMin",
+          "model": "scoreMin",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "初筛最低分",
+            "placeholder": "0–100，留空不限",
+            "min": 0,
+            "max": 100,
+            "step": 0.1,
+            "precision": 1,
+            "controls": false
+          }
+        },
+        {
+          "id": "scoreMax",
+          "model": "scoreMax",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "初筛最高分",
+            "placeholder": "0–100，留空不限",
+            "min": 0,
+            "max": 100,
+            "step": 0.1,
+            "precision": 1,
+            "controls": false
+          }
+        },
+        {
+          "id": "roundNo",
+          "model": "roundNo",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "面试轮次",
+            "placeholder": "请输入轮次，留空不限",
+            "min": 1,
+            "max": 10000,
+            "step": 1,
+            "precision": 0
+          }
+        },
+        {
+          "id": "collectorName",
+          "model": "collectorName",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "收录人",
+            "placeholder": "请输入收录人或邮箱名称",
+            "clearable": true,
+            "maxlength": 120
+          }
+        },
+        {
+          "id": "sourceType",
+          "model": "sourceType",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "来源",
+            "placeholder": "全部来源",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "线下收录",
+              "value": "offline"
+            },
+            {
+              "label": "邮箱采集",
+              "value": "email"
+            },
+            {
+              "label": "公众号投递",
+              "value": "wechat"
+            }
+          ]
+        },
+        {
+          "id": "isReferral",
+          "model": "isReferral",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "是否内推",
+            "placeholder": "全部",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "是",
+              "value": "true"
+            },
+            {
+              "label": "否",
+              "value": "false"
+            }
+          ]
+        },
+        {
+          "id": "referrerName",
+          "model": "referrerName",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "推荐人",
+            "placeholder": "请输入推荐人姓名",
+            "clearable": true,
+            "maxlength": 80
+          }
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "group": "audit",
+      "formItems": [
+        {
+          "id": "decision",
+          "model": "decision",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "复核结果",
+            "placeholder": "请选择通过或拒绝"
+          },
+          "options": [
+            {
+              "label": "通过",
+              "value": "pass"
+            },
+            {
+              "label": "拒绝",
+              "value": "reject"
+            }
+          ]
+        },
+        {
+          "id": "reasonPreset",
+          "model": "reasonPreset",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "常用拒绝原因",
+            "placeholder": "选择后可在下方修改"
+          },
+          "options": [
+            {
+              "label": "与本岗位当前要求暂不匹配",
+              "value": "与本岗位当前要求暂不匹配"
+            },
+            {
+              "label": "相关项目经验与岗位需求暂不匹配",
+              "value": "相关项目经验与岗位需求暂不匹配"
+            },
+            {
+              "label": "本岗位本轮招聘名额已满",
+              "value": "本岗位本轮招聘名额已满"
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "model": "reason",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "复核说明（拒绝必填，应聘者可见）",
+            "placeholder": "拒绝时请填写原因，常用原因可修改",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 2000
+          }
+        }
+      ]
+    },
+    {
+      "group": "invite",
+      "formItems": [
+        {
+          "id": "reason",
+          "model": "reason",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "处理依据/原因",
+            "placeholder": "请填写处理依据/原因",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 2000
+          }
+        }
+      ]
+    },
+    {
+      "group": "close",
+      "formItems": [
+        {
+          "id": "reason",
+          "model": "reason",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "处理依据/原因",
+            "placeholder": "请填写处理依据/原因",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 2000
+          }
+        }
+      ]
+    },
+    {
+      "group": "decide",
+      "formItems": [
+        {
+          "id": "decision",
+          "model": "decision",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "最终人工决定",
+            "placeholder": "请填写最终人工决定"
+          },
+          "options": [
+            {
+              "label": "录用",
+              "value": "hire"
+            },
+            {
+              "label": "不录用",
+              "value": "reject"
+            },
+            {
+              "label": "待议",
+              "value": "hold"
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "model": "reason",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "处理依据/原因",
+            "placeholder": "请填写处理依据/原因",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 2000
+          }
+        },
+        {
+          "id": "published",
+          "model": "published",
+          "type": "ZZSwitch",
+          "span": 24,
+          "attrs": {
+            "label": "向候选人发布结果",
+            "placeholder": "请填写向候选人发布结果"
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "close.reason": [
+      {
+        "required": true,
+        "message": "请填写处理依据/原因",
+        "trigger": "change"
+      }
+    ],
+    "decide.decision": [
+      {
+        "required": true,
+        "message": "请填写最终人工决定",
+        "trigger": "change"
+      }
+    ],
+    "decide.reason": [
+      {
+        "required": true,
+        "message": "请填写处理依据/原因",
+        "trigger": "change"
+      }
+    ],
+    "audit.decision": [
+      {
+        "required": true,
+        "message": "请填写人工结论",
+        "trigger": "change"
+      }
+    ]
+  },
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "navi": {
+    "page": 1,
+    "size": 20
+  }
+}

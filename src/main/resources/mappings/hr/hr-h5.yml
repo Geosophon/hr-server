@@ -1,0 +1,214 @@
+portal.search:
+  datasets:
+    - "bootstrap.portal": bean.portal
+
+jobPortal.search:
+  datasets:
+    - "job.publicList": bean.publicList
+
+jobPortal.detail:
+  datasets:
+    - "job.publicDetail": bean.publicDetail
+
+candidateAuth.policy:
+  datasets:
+    - "candidateAuth.policy": bean.policy
+
+candidateAuth.session:
+  datasets:
+    - "candidateAuth.session": bean.session
+
+candidateAuth.logout:
+  datasets:
+    - "candidateAuth.logout": bean.logout
+
+candidatePortal.profile:
+  datasets:
+    - "candidatePortal.profile": bean.profile
+
+candidatePortal.saveProfile:
+  datasets:
+    - "candidatePortal.saveProfile": bean.saveProfile
+
+candidatePortal.resumes:
+  datasets:
+    - "candidatePortal.resumes": bean.resumes
+
+candidatePortal.saveResume:
+  datasets:
+    - "candidatePortal.saveResume": bean.saveResume
+
+candidatePortal.prepareUpload:
+  datasets:
+    - "candidatePortal.prepareUpload": bean.prepareUpload
+
+candidatePortal.parseResume:
+  datasets:
+    - "candidatePortal.parseResume": bean.parseResume
+
+candidatePortal.resumeParse:
+  datasets:
+    - "candidatePortal.resumeParse": bean.resumeParse
+
+candidatePortal.download:
+  datasets:
+    - "candidatePortal.download": bean.download
+
+candidatePortal.applications:
+  datasets:
+    - "candidatePortal.applications": bean.applications
+
+candidatePortal.apply:
+  datasets:
+    - "candidatePortal.apply": bean.apply
+
+candidatePortal.detail:
+  datasets:
+    - "candidatePortal.detail": bean.detail
+
+candidatePortal.withdraw:
+  datasets:
+    - "candidatePortal.withdraw": bean.withdraw
+
+candidatePortal.available:
+  datasets:
+    - "candidatePortal.available": bean.available
+
+candidatePortal.pick:
+  datasets:
+    - "candidatePortal.pick": bean.pick
+
+candidatePortal.confirm:
+  datasets:
+    - "candidatePortal.confirm": bean.confirm
+
+candidatePortal.decline:
+  datasets:
+    - "candidatePortal.decline": bean.decline
+
+candidatePortal.notices:
+  datasets:
+    - "candidatePortal.notices": bean.notices
+
+candidateInterview.prepare:
+  datasets:
+    - "candidateInterview.prepare": bean.prepare
+
+candidateInterview.start:
+  datasets:
+    - "candidateInterview.start": bean.start
+
+candidateInterview.heartbeat:
+  datasets:
+    - "candidateInterview.heartbeat": bean.heartbeat
+
+candidateInterview.transcript:
+  datasets:
+    - "candidateInterview.transcript": bean.transcript
+
+candidateInterview.finish:
+  datasets:
+    - "candidateInterview.finish": bean.finish
+
+candidateInterview.recover:
+  datasets:
+    - "candidateInterview.recover": bean.recover
+
+candidatePortal.privacyHistory:
+  datasets:
+    - "candidatePortal.privacyHistory": bean.privacyHistory
+
+candidatePortal.privacyRequest:
+  datasets:
+    - "candidatePortal.privacyRequest": bean.privacyRequest
+
+
+candidatePortal.markNoticeRead:
+  datasets:
+    - "candidatePortal.markNoticeRead": bean.markNoticeRead
+
+candidatePortal.timeOptions:
+  datasets:
+    - "candidatePortal.timeOptions": bean.timeOptions
+
+candidatePortal.chooseTime:
+  datasets:
+    - "candidatePortal.chooseTime": bean.chooseTime
+
+candidateAuth.wechatUrl:
+  datasets:
+    - "candidateAuth.wechatUrl": bean.wechatUrl
+
+candidateAuth.acceptPolicy:
+  datasets:
+    - "candidateAuth.acceptPolicy": bean.acceptPolicy
+
+candidatePortal.confirmResume:
+  datasets:
+    - "candidatePortal.confirmResume": bean.confirmResume
+
+candidatePortal.claimOffline:
+  datasets:
+    - "candidatePortal.claimOffline": bean.claimOffline
+
+companyPortal.detail:
+  datasets:
+    - "company.current": bean.current
+
+candidatePortal.offerDetail:
+  datasets:
+    - "candidatePortal.offerDetail": bean.offerDetail
+
+candidatePortal.offerRespond:
+  datasets:
+    - "candidatePortal.offerRespond": bean.offerRespond
+
+candidatePortal.offerDownload:
+  datasets:
+    - "candidatePortal.offerDownload": bean.offerDownload
+
+candidatePortal.offerDocumentExport:
+  datasets:
+    - "candidatePortal.offerDocumentExport": bean.offerDocumentExport
+candidatePortal.offerDocumentStatus:
+  datasets:
+    - "candidatePortal.offerDocumentStatus": bean.offerDocumentStatus
+
+candidateAuth.methods:
+  datasets:
+    - "candidateAuth.methods": bean.methods
+
+candidateAuth.captcha:
+  datasets:
+    - "candidateAuth.captcha": bean.captcha
+
+candidateAuth.send:
+  datasets:
+    - "candidateAuth.send": bean.send
+
+candidateAuth.login:
+  datasets:
+    - "candidateAuth.login": bean.login
+
+# LiveKit candidate APIs retain independent candidate authentication.
+candidateRtc.prepare:
+  datasets:
+    - "candidateRtc.prepare": bean.prepare
+candidateRtc.status:
+  datasets:
+    - "candidateRtc.status": bean.status
+candidateRtc.wait:
+  datasets:
+    - "candidateRtc.wait": bean.wait
+candidateRtc.joinToken:
+  datasets:
+    - "candidateRtc.joinToken": bean.joinToken
+candidateRtc.leave:
+  datasets:
+    - "candidateRtc.leave": bean.leave
+candidateRtc.captureTasks:
+  datasets:
+    - "candidateRtc.captureTasks": bean.captureTasks
+candidateRtc.prepareCapture:
+  datasets:
+    - "candidateRtc.prepareCapture": bean.prepareCapture

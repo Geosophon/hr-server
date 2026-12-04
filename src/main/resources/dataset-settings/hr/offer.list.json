@@ -1,0 +1,480 @@
+{
+  "table": {
+    "name": "hr_offer",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "INNER",
+        "table": "hr_application",
+        "alias": "a",
+        "conditions": "a.id=t1.application_record_id and a.tenant_id=t1.tenant_id and a.application_id=t1.application_id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_offer_version",
+        "alias": "v",
+        "conditions": "v.id=t1.current_version_id and v.offer_id=t1.id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_offer_approval_round",
+        "alias": "ar",
+        "conditions": "ar.id=t1.approval_round_id and ar.offer_id=t1.id and ar.tenant_id=t1.tenant_id and ar.application_id=t1.application_id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.application_record_id",
+      "t1.state",
+      "t1.revision",
+      "t1.approved_revision",
+      "t1.owner_id",
+      "t1.owner_name",
+      "t1.current_version_id",
+      "t1.update_time",
+      "a.snapshot->'profile'->>'name' as candidate_name",
+      "a.snapshot->'job'->>'title' as job_title",
+      "t1.draft_data->>'position' as position",
+      "t1.draft_data->>'startDate' as start_date",
+      "v.sent_at",
+      "v.expires_at",
+      "v.response_source",
+      "a.revision as application_revision",
+      "coalesce(ar.status,'unsubmitted') as approval_status",
+      "case when ar.status='pending' then ar.role_chain->>ar.current_node else null end as approval_role",
+      "case a.snapshot->>'isReferral' when 'true' then true when 'false' then false else null end as is_referral",
+      "case when a.snapshot->>'isReferral'='true' then nullif(btrim(a.snapshot->>'referrerName'),'') else null end as referrer_name"
+    ]
+  },
+  "columns": [
+    {
+      "field": "candidateName",
+      "title": "候选人",
+      "width": 130,
+      "visible": true,
+      "slot": "candidateName"
+    },
+    {
+      "field": "jobTitle",
+      "title": "应聘职位",
+      "width": 180,
+      "visible": true,
+      "slot": "jobTitle"
+    },
+    {
+      "field": "position",
+      "title": "录用岗位",
+      "width": 160,
+      "visible": true,
+      "slot": "position"
+    },
+    {
+      "field": "isReferral",
+      "title": "是否内推",
+      "width": 100,
+      "visible": true,
+      "slot": "isReferral"
+    },
+    {
+      "field": "referrerName",
+      "title": "推荐人",
+      "width": 130,
+      "visible": true,
+      "slot": "referrerName"
+    },
+    {
+      "field": "ownerName",
+      "title": "负责人",
+      "width": 110,
+      "visible": true,
+      "slot": "ownerName"
+    },
+    {
+      "field": "state",
+      "title": "Offer状态",
+      "width": 130,
+      "visible": true,
+      "slot": "state"
+    },
+    {
+      "field": "approvalStatus",
+      "title": "审批状态",
+      "width": 140,
+      "visible": true,
+      "slot": "approvalStatus"
+    },
+    {
+      "field": "approvalRole",
+      "title": "当前审批角色",
+      "width": 150,
+      "visible": true,
+      "slot": "approvalRole"
+    },
+    {
+      "field": "sentAt",
+      "title": "发出时间",
+      "width": 180,
+      "visible": true,
+      "slot": "sentAt"
+    },
+    {
+      "field": "expiresAt",
+      "title": "回复截止",
+      "width": 180,
+      "visible": true,
+      "slot": "expiresAt"
+    },
+    {
+      "field": "startDate",
+      "title": "预计入职",
+      "width": 130,
+      "visible": true,
+      "slot": "startDate"
+    },
+    {
+      "field": "responseSource",
+      "title": "回复来源",
+      "width": 130,
+      "visible": true,
+      "slot": "responseSource"
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "concat(a.snapshot->'profile'->>'name',' ',a.snapshot->'job'->>'title')",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "state",
+        "var": "case when t1.state='sent' and v.expires_at<=(current_timestamp at time zone 'UTC') then 'expired' else t1.state end",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "jobId",
+        "var": "t1.job_id",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "ownerId",
+        "var": "t1.owner_id",
+        "compare": 10,
+        "values": []
+      },
+      {
+        "key": "sentFrom",
+        "var": "v.sent_at",
+        "compare": 21,
+        "values": []
+      },
+      {
+        "key": "sentTo",
+        "var": "v.sent_at",
+        "compare": 23,
+        "values": []
+      },
+      {
+        "key": "approvalStatus",
+        "var": "coalesce(ar.status,'unsubmitted')",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "姓名或职位",
+            "placeholder": "姓名或职位"
+          }
+        },
+        {
+          "id": "state",
+          "model": "state",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "Offer 状态",
+            "placeholder": "全部"
+          },
+          "options": [
+            {
+              "label": "草稿",
+              "value": "draft"
+            },
+            {
+              "label": "待回复",
+              "value": "sent"
+            },
+            {
+              "label": "已接受",
+              "value": "accepted"
+            },
+            {
+              "label": "已拒绝",
+              "value": "declined"
+            },
+            {
+              "label": "已过期",
+              "value": "expired"
+            },
+            {
+              "label": "已撤销",
+              "value": "revoked"
+            }
+          ]
+        },
+        {
+          "id": "jobId",
+          "model": "jobId",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "应聘职位",
+            "placeholder": "全部"
+          },
+          "options": []
+        },
+        {
+          "id": "ownerId",
+          "model": "ownerId",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "负责人",
+            "placeholder": "全部"
+          },
+          "options": []
+        },
+        {
+          "id": "sentFrom",
+          "model": "sentFrom",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "发出开始时间",
+            "placeholder": "发出开始时间",
+            "type": "datetime",
+            "valueFormat": "YYYY-MM-DDTHH:mm:ssZ"
+          }
+        },
+        {
+          "id": "sentTo",
+          "model": "sentTo",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "发出结束时间",
+            "placeholder": "发出结束时间",
+            "type": "datetime",
+            "valueFormat": "YYYY-MM-DDTHH:mm:ssZ"
+          }
+        },
+        {
+          "id": "approvalStatus",
+          "model": "approvalStatus",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "审批状态",
+            "placeholder": "全部"
+          },
+          "options": [
+            {
+              "value": "unsubmitted",
+              "label": "未提交审批"
+            },
+            {
+              "value": "pending",
+              "label": "审批中"
+            },
+            {
+              "value": "returned",
+              "label": "退回发起人"
+            },
+            {
+              "value": "rejected",
+              "label": "驳回发起人"
+            },
+            {
+              "value": "approved",
+              "label": "审批通过"
+            },
+            {
+              "value": "invalidated",
+              "label": "审批已失效"
+            },
+            {
+              "value": "cancelled",
+              "label": "审批已取消"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "navi": {
+    "page": 1,
+    "size": 20
+  },
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "company",
+          "model": "company",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "录用主体",
+            "placeholder": "录用主体"
+          }
+        },
+        {
+          "id": "department",
+          "model": "department",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "部门",
+            "placeholder": "部门"
+          }
+        },
+        {
+          "id": "position",
+          "model": "position",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "录用岗位",
+            "placeholder": "录用岗位"
+          }
+        },
+        {
+          "id": "location",
+          "model": "location",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "工作地点",
+            "placeholder": "工作地点"
+          }
+        },
+        {
+          "id": "salary",
+          "model": "salary",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "薪资金额",
+            "placeholder": "薪资金额"
+          }
+        },
+        {
+          "id": "currency",
+          "model": "currency",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "币种",
+            "placeholder": "币种"
+          }
+        },
+        {
+          "id": "salaryPeriod",
+          "model": "salaryPeriod",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "薪资周期",
+            "placeholder": "全部"
+          },
+          "options": [
+            {
+              "label": "月薪",
+              "value": "monthly"
+            },
+            {
+              "label": "年薪",
+              "value": "yearly"
+            }
+          ]
+        },
+        {
+          "id": "salaryNote",
+          "model": "salaryNote",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "薪资说明",
+            "placeholder": "薪资说明"
+          }
+        },
+        {
+          "id": "startDate",
+          "model": "startDate",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "预计入职日期",
+            "placeholder": "预计入职日期",
+            "type": "date",
+            "valueFormat": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "expiresAt",
+          "model": "expiresAt",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "回复截止时间",
+            "placeholder": "回复截止时间",
+            "type": "datetime",
+            "valueFormat": "YYYY-MM-DDTHH:mm:ssZ"
+          }
+        },
+        {
+          "id": "contactName",
+          "model": "contactName",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "联系人",
+            "placeholder": "联系人"
+          }
+        },
+        {
+          "id": "contactPhone",
+          "model": "contactPhone",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "联系电话",
+            "placeholder": "联系电话"
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {}
+}

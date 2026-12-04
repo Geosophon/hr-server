@@ -1,0 +1,282 @@
+{
+    "form": [
+        {
+            "formItems": [
+                {
+                    "id": "type",
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "常量类型",
+                        "clearable": true,
+                        "filterable": true,
+                        "placeholder": "常量类型",
+                        "allow-create": true
+                    },
+                    "model": "type",
+                    "options": []
+                },
+                {
+                    "id": "label",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "常量名称",
+                        "clearable": true,
+                        "placeholder": "常量名称"
+                    },
+                    "model": "label"
+                },
+                {
+                    "id": "value",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "常量值",
+                        "clearable": true,
+                        "placeholder": "常量值"
+                    },
+                    "model": "value"
+                },
+                {
+                    "id": "parentValue",
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "父级",
+                        "clearable": true,
+                        "placeholder": "父级"
+                    },
+                    "model": "parentValue",
+                    "options": []
+                },
+                {
+                    "id": "color",
+                    "type": "ZZColor",
+                    "attrs": {
+                        "label": "颜色",
+                        "clearable": true,
+                        "placeholder": "颜色"
+                    },
+                    "model": "color"
+                },
+                {
+                    "id": "isSys",
+                    "type": "ZZSwitch",
+                    "attrs": {
+                        "label": "系统保留",
+                        "clearable": true,
+                        "placeholder": "系统保留",
+                        "active-value": 1,
+                        "inactive-value": 0
+                    },
+                    "model": "isSys"
+                },
+                {
+                    "id": "memo",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "type": "textarea",
+                        "label": "备注",
+                        "clearable": true,
+                        "placeholder": "备注"
+                    },
+                    "model": "memo"
+                }
+            ]
+        }
+    ],
+    "joins": {
+        "cols": [
+            "t1.id",
+            "t1.value",
+            "t1.label",
+            "t1.type",
+            "t1.parent_value",
+            "t1.memo",
+            "t1.is_sys"
+        ],
+        "joins": [
+            {
+                "type": "left",
+                "alias": "t2",
+                "table": "zz_constant",
+                "conditions": "t1.parent_value = t2.value"
+            }
+        ]
+    },
+    "order": [
+        "t1.update_time desc"
+    ],
+    "table": {
+        "name": "zz_constant",
+        "alias": "t1",
+        "keyFields": [
+            "id"
+        ]
+    },
+    "button": {
+        "btns": [
+            {
+                "btn": {
+                    "buttonId": "detail"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "modify"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "remove"
+                }
+            }
+        ]
+    },
+    "columns": [
+        {
+            "align": "center",
+            "field": "id",
+            "fixed": "left",
+            "title": "ID",
+            "width": 70,
+            "visible": false,
+            "sortable": true,
+            "min-width": 70,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "align": "center",
+            "field": "type",
+            "title": "常量类型",
+            "width": 200,
+            "visible": true,
+            "sortable": true,
+            "min-width": 200,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "align": "center",
+            "field": "label",
+            "title": "常量名",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "align": "center",
+            "field": "value",
+            "title": "常量值",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "align": "center",
+            "field": "parentValue",
+            "title": "父级",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "align": "center",
+            "field": "memo",
+            "title": "备注",
+            "width": 200,
+            "visible": true,
+            "sortable": true,
+            "min-width": 70,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "slot": "isSys",
+            "align": "center",
+            "field": "isSys",
+            "title": "系统默认",
+            "width": 120,
+            "visible": true,
+            "sortable": true,
+            "min-width": 50,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        }
+    ],
+    "conditions": {
+        "join": "and",
+        "items": [
+            {
+                "key": "applicationId",
+                "var": "t1.application_id",
+                "values": [],
+                "compare": 10
+            },
+            {
+                "key": "id",
+                "var": "t1.id",
+                "values": [],
+                "compare": 10
+            },
+            {
+                "key": "type",
+                "var": "t1.type",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "label",
+                "var": "t1.label",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "value",
+                "var": "t1.value",
+                "values": [],
+                "compare": 50
+            }
+        ]
+    },
+    "condition-form": [
+        {
+            "formItems": [
+                {
+                    "id": "type",
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "类型",
+                        "clearable": true,
+                        "placeholder": "类型"
+                    },
+                    "model": "type",
+                    "datasetId": "constant.type",
+                    "labelField": "type",
+                    "valueField": "type"
+                },
+                {
+                    "id": "label",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "常量名",
+                        "clearable": true,
+                        "placeholder": "常量名"
+                    },
+                    "model": "label"
+                },
+                {
+                    "id": "value",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "常量值",
+                        "clearable": true,
+                        "placeholder": "常量值"
+                    },
+                    "model": "value"
+                }
+            ]
+        }
+    ]
+}

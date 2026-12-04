@@ -1,0 +1,1257 @@
+# Platform system components; source application/tenant remains HR/zz.
+userProfile.detail:
+  datasets:
+    - "userProfile.detail": bean.detail
+
+dashboard.search:
+  datasets:
+    - "bootstrap.status": bean.status
+    - "recruitment.dashboard": bean.dashboard
+
+constantList.search:
+  transfer:
+    to: default.pc.constantList.search
+    bean: hrSystemTransferRouter
+
+constantList.detail:
+  transfer:
+    to: default.pc.constantList.detail
+    bean: hrSystemTransferRouter
+
+constantList.increase:
+  transfer:
+    to: default.pc.constantList.increase
+    bean: hrSystemTransferRouter
+
+constantList.modify:
+  transfer:
+    to: default.pc.constantList.modify
+    bean: hrSystemTransferRouter
+
+constantList.remove:
+  transfer:
+    to: default.pc.constantList.remove
+    bean: hrSystemTransferRouter
+
+constantIncrease.search:
+  transfer:
+    to: default.pc.constantIncrease.search
+    bean: hrSystemTransferRouter
+
+constantIncrease.increase:
+  transfer:
+    to: default.pc.constantIncrease.increase
+    bean: hrSystemTransferRouter
+
+constantIncrease.modify:
+  transfer:
+    to: default.pc.constantIncrease.modify
+    bean: hrSystemTransferRouter
+
+menuList.search:
+  transfer:
+    to: default.pc.menuList.search
+    bean: hrSystemTransferRouter
+
+menuList.detail:
+  transfer:
+    to: default.pc.menuList.detail
+    bean: hrSystemTransferRouter
+
+menuList.increase:
+  transfer:
+    to: default.pc.menuList.increase
+    bean: hrSystemTransferRouter
+
+menuList.modify:
+  transfer:
+    to: default.pc.menuList.modify
+    bean: hrSystemTransferRouter
+
+menuList.remove:
+  transfer:
+    to: default.pc.menuList.remove
+    bean: hrSystemTransferRouter
+
+menuIncrease.search:
+  transfer:
+    to: default.pc.menuIncrease.search
+    bean: hrSystemTransferRouter
+
+menuIncrease.increase:
+  transfer:
+    to: default.pc.menuIncrease.increase
+    bean: hrSystemTransferRouter
+
+menuIncrease.modify:
+  transfer:
+    to: default.pc.menuIncrease.modify
+    bean: hrSystemTransferRouter
+
+menuIncrease.remove:
+  transfer:
+    to: default.pc.menuIncrease.remove
+    bean: hrSystemTransferRouter
+
+menuDetail.search:
+  transfer:
+    to: default.pc.menuDetail.search
+    bean: hrSystemTransferRouter
+
+menuDetail.increase:
+  transfer:
+    to: default.pc.menuDetail.increase
+    bean: hrSystemTransferRouter
+
+menuDetail.modify:
+  transfer:
+    to: default.pc.menuDetail.modify
+    bean: hrSystemTransferRouter
+
+menuDetail.remove:
+  transfer:
+    to: default.pc.menuDetail.remove
+    bean: hrSystemTransferRouter
+
+buttonList.search:
+  transfer:
+    to: default.pc.buttonList.search
+    bean: hrSystemTransferRouter
+
+buttonList.detail:
+  transfer:
+    to: default.pc.buttonList.detail
+    bean: hrSystemTransferRouter
+
+buttonList.increase:
+  transfer:
+    to: default.pc.buttonList.increase
+    bean: hrSystemTransferRouter
+
+buttonList.modify:
+  transfer:
+    to: default.pc.buttonList.modify
+    bean: hrSystemTransferRouter
+
+buttonList.remove:
+  transfer:
+    to: default.pc.buttonList.remove
+    bean: hrSystemTransferRouter
+
+permission.search:
+  transfer:
+    to: default.pc.permission.search
+    bean: hrSystemTransferRouter
+
+permission.modify:
+  transfer:
+    to: default.pc.permission.modify
+    bean: hrSystemTransferRouter
+
+permission.oper001:
+  transfer:
+    to: default.pc.permission.oper001
+    bean: hrSystemTransferRouter
+
+roleList.search:
+  transfer:
+    to: default.pc.roleList.search
+    bean: hrSystemTransferRouter
+
+roleList.modify:
+  transfer:
+    to: default.pc.roleList.modify
+    bean: hrSystemTransferRouter
+
+roleList.remove:
+  transfer:
+    to: default.pc.roleList.remove
+    bean: hrSystemTransferRouter
+
+roleIncrease.search:
+  transfer:
+    to: default.pc.roleIncrease.search
+    bean: hrSystemTransferRouter
+
+roleIncrease.increase:
+  transfer:
+    to: default.pc.roleIncrease.increase
+    bean: hrSystemTransferRouter
+
+roleIncrease.modify:
+  transfer:
+    to: default.pc.roleIncrease.modify
+    bean: hrSystemTransferRouter
+
+userIncrease.increase:
+  transfer:
+    to: default.pc.userIncrease.increase
+    bean: hrSystemTransferRouter
+
+userIncrease.modify:
+  transfer:
+    to: default.pc.userIncrease.modify
+    bean: hrSystemTransferRouter
+
+userIncrease.search:
+  transfer:
+    to: default.pc.userIncrease.search
+    bean: hrSystemTransferRouter
+
+userIncrease.oper001:
+  transfer:
+    to: default.pc.userIncrease.oper001
+    bean: hrSystemTransferRouter
+
+userIncrease.remove:
+  transfer:
+    to: default.pc.userIncrease.remove
+    bean: hrSystemTransferRouter
+
+userList.search:
+  transfer:
+    to: default.pc.userList.search
+    bean: hrSystemTransferRouter
+
+userList.oper001:
+  transfer:
+    to: default.pc.userList.oper001
+    bean: hrSystemTransferRouter
+
+userList.audit:
+  transfer:
+    to: default.pc.userList.audit
+    bean: hrSystemTransferRouter
+
+userList.remove:
+  transfer:
+    to: default.pc.userList.remove
+    bean: hrSystemTransferRouter
+
+organization.search:
+  transfer:
+    to: default.pc.organization.search
+    bean: hrSystemTransferRouter
+
+organization.increase:
+  transfer:
+    to: default.pc.organization.increase
+    bean: hrSystemTransferRouter
+
+organization.modify:
+  transfer:
+    to: default.pc.organization.modify
+    bean: hrSystemTransferRouter
+
+organization.remove:
+  transfer:
+    to: default.pc.organization.remove
+    bean: hrSystemTransferRouter
+
+positionList.search:
+  transfer:
+    to: default.pc.positionList.search
+    bean: hrSystemTransferRouter
+
+positionList.increase:
+  transfer:
+    to: default.pc.positionList.increase
+    bean: hrSystemTransferRouter
+
+positionList.modify:
+  transfer:
+    to: default.pc.positionList.modify
+    bean: hrSystemTransferRouter
+
+positionList.remove:
+  transfer:
+    to: default.pc.positionList.remove
+    bean: hrSystemTransferRouter
+
+rankList.search:
+  transfer:
+    to: default.pc.rankList.search
+    bean: hrSystemTransferRouter
+
+rankList.increase:
+  transfer:
+    to: default.pc.rankList.increase
+    bean: hrSystemTransferRouter
+
+rankList.modify:
+  transfer:
+    to: default.pc.rankList.modify
+    bean: hrSystemTransferRouter
+
+rankList.remove:
+  transfer:
+    to: default.pc.rankList.remove
+    bean: hrSystemTransferRouter
+
+
+
+jobList.search:
+  datasets:
+    - "job.list": sql
+    - "job.departments": bean.departments
+    - "job.categories": bean.categories
+    - "job.regions": bean.regions
+
+jobList.detail:
+  datasets:
+    - "job.detail": bean.detail
+
+jobList.save:
+  datasets:
+    - "job.save": bean.save
+
+jobList.publish:
+  datasets:
+    - "job.publish": bean.publish
+
+jobList.close:
+  datasets:
+    - "job.close": bean.close
+
+jobList.history:
+  datasets:
+    - "job.history": bean.history
+
+jobList.configureInterviewers:
+  datasets:
+    - "job.interviewers": bean.interviewers
+    - "job.saveInterviewers": bean.saveInterviewers
+
+jobCategoryList.search:
+  datasets:
+    - "jobCategory.list": sql
+    - "jobCategory.options": bean.options
+jobCategoryList.detail:
+  datasets:
+    - "jobCategory.detail": bean.detail
+jobCategoryList.save:
+  datasets:
+    - "jobCategory.save": bean.save
+
+jobCategoryList.delete:
+  datasets:
+    - "jobCategory.delete": bean.delete
+
+llmModelList.search:
+  datasets:
+    - "llmModel.list": sql
+    - "llmModel.defaults": bean.defaults
+llmModelList.detail:
+  datasets:
+    - "llmModel.detail": bean.detail
+llmModelList.save:
+  datasets:
+    - "llmModel.save": bean.save
+llmModelList.test:
+  datasets:
+    - "llmModel.test": bean.test
+
+agentList.search:
+  datasets:
+    - "agent.list": sql
+    - "agent.defaults": bean.defaults
+    - "llmModel.options": bean.options
+agentList.detail:
+  datasets:
+    - "agent.detail": bean.detail
+agentList.save:
+  datasets:
+    - "agent.save": bean.save
+agentList.test:
+  datasets:
+    - "agent.test": bean.test
+    - "agent.preview": bean.preview
+agentList.publish:
+  datasets:
+    - "agent.publish": bean.publish
+agentList.disable:
+  datasets:
+    - "agent.disable": bean.disable
+agentList.enable:
+  datasets:
+    - "agent.enable": bean.enable
+agentList.history:
+  datasets:
+    - "agent.history": bean.history
+
+applicationList.search:
+  datasets:
+    - "recruitment.applications": sql
+    - "recruitment.options": bean.options
+
+applicationList.detail:
+  datasets:
+    - "recruitment.detail": bean.detail
+
+applicationList.screen:
+  datasets:
+    - "recruitment.runScreen": bean.runScreen
+
+applicationList.audit:
+  datasets:
+    - "recruitment.saveReferral": bean.saveReferral
+    - "recruitment.screen": bean.screen
+    - "recruitment.recommendJobs": bean.recommendJobs
+    - "recruitment.selectRecommendedJob": bean.selectRecommendedJob
+
+applicationList.recommend:
+  datasets:
+    - "recruitment.recommendJobs": bean.recommendJobs
+    - "recruitment.selectRecommendedJob": bean.selectRecommendedJob
+
+applicationList.invite:
+  datasets:
+    - "recruitment.invite": bean.invite
+
+applicationList.retry:
+  datasets:
+    - "recruitment.retry": bean.retry
+
+applicationList.close:
+  datasets:
+    - "recruitment.close": bean.close
+
+applicationList.download:
+  datasets:
+    - "recruitment.download": bean.download
+
+applicationList.decide:
+  datasets:
+    - "recruitment.decide": bean.decide
+
+interviewList.search:
+  datasets:
+    - "recruitment.interviews": sql
+    - "recruitment.options": bean.options
+
+interviewList.detail:
+  datasets:
+    - "recruitment.interviewDetail": bean.interviewDetail
+
+interviewList.review:
+  datasets:
+    - "recruitment.review": bean.review
+
+interviewList.retry:
+  datasets:
+    - "recruitment.retry": bean.retry
+
+interviewList.prepareQuestions:
+  datasets:
+    - "recruitment.prepareQuestions": bean.prepareQuestions
+
+interviewList.download:
+  datasets:
+    - "recruitment.download": bean.download
+
+appointmentList.search:
+  datasets:
+    - "recruitment.appointments": sql
+    - "recruitment.options": bean.options
+
+appointmentList.plan:
+  datasets:
+    - "schedule.entryContext": bean.entryContext
+    - "recruitment.plan": bean.plan
+
+appointmentList.detail:
+  datasets:
+    - "meetingArrangement.recipients": bean.recipients
+    - "meetingArrangement.history": bean.history
+    - "recruitment.appointmentDetail": bean.appointmentDetail
+    - "recruitment.download": bean.download
+
+appointmentList.confirm:
+  datasets:
+    - "recruitment.confirm": bean.confirm
+
+appointmentList.remind:
+  datasets:
+    - "appointmentReminder.preview": bean.preview
+    - "appointmentReminder.send": bean.send
+
+appointmentList.cancel:
+  datasets:
+    - "recruitment.cancel": bean.cancel
+
+appointmentList.reschedule:
+  datasets:
+    - "recruitment.reschedule": bean.reschedule
+
+appointmentList.meeting:
+  datasets:
+    - "meetingArrangement.resend": bean.resend
+    - "recruitment.meeting": bean.meeting
+
+appointmentList.complete:
+  datasets:
+    - "recruitment.complete": bean.complete
+
+appointmentList.availability:
+  datasets:
+    - "recruitment.availability": bean.availability
+
+evaluationList.search:
+  datasets:
+    - "recruitment.evaluations": sql
+    - "recruitment.options": bean.options
+
+evaluationList.detail:
+  datasets:
+    - "evaluationCopy.recipients": bean.recipients
+    - "evaluationCopy.sent": bean.sent
+    - "recruitment.evaluationDetail": bean.evaluationDetail
+    - "recruitment.download": bean.download
+    - "recruitment.generateEvaluation": bean.generateEvaluation
+
+evaluationList.save:
+  datasets:
+    - "recruitment.evaluate": bean.evaluate
+
+evaluationList.submit:
+  datasets:
+    - "evaluationCopy.append": bean.append
+    - "recruitment.submitEvaluation": bean.submitEvaluation
+
+recruitmentConfig.search:
+  datasets:
+    - "recruitment.policies": sql
+    - "recruitment.options": bean.options
+
+recruitmentConfig.savePolicy:
+  datasets:
+    - "recruitment.savePolicy": bean.savePolicy
+
+recruitmentConfig.publishPolicy:
+  datasets:
+    - "recruitment.publishPolicy": bean.publishPolicy
+
+recruitmentConfig.detail:
+  datasets:
+    - "recruitment.policyDetail": bean.policyDetail
+
+recruitmentConfig.status:
+  datasets:
+    - "recruitment.status": bean.status
+
+notificationList.search:
+  datasets:
+    - "recruitment.notifications": sql
+    - "recruitment.options": bean.options
+
+notificationList.detail:
+  datasets:
+    - "recruitment.taskDetail": bean.taskDetail
+
+notificationList.retry:
+  datasets:
+    - "recruitment.retryTask": bean.retryTask
+
+interviewList.generateQuestions:
+  datasets:
+    - "recruitment.generateQuestions": bean.generateQuestions
+
+recruitmentConfig.saveNotice:
+  datasets:
+    - "recruitment.saveNotice": bean.saveNotice
+
+recruitmentConfig.publishNotice:
+  datasets:
+    - "recruitment.publishNotice": bean.publishNotice
+
+recruitmentConfig.privacyRequests:
+  datasets:
+    - "recruitment.privacyRequests": bean.privacyRequests
+
+recruitmentConfig.respondPrivacy:
+  datasets:
+    - "recruitment.respondPrivacy": bean.respondPrivacy
+
+
+notificationList.reconcile:
+  datasets:
+    - "recruitment.reconcileTask": bean.reconcileTask
+
+appointmentList.noShow:
+  datasets:
+    - "recruitment.noShow": bean.noShow
+
+interviewerList.search:
+  datasets:
+    - "interviewer.list": sql
+    - "interviewer.options": bean.options
+
+interviewerList.detail:
+  datasets:
+    - "interviewer.detail": bean.detail
+
+interviewerList.save:
+  datasets:
+    - "interviewer.save": bean.save
+
+interviewerList.remove:
+  datasets:
+    - "interviewer.remove": bean.remove
+
+myAvailability.search:
+  datasets:
+    - "interviewer.mine": bean.mine
+
+myAvailability.save:
+  datasets:
+    - "interviewer.saveMine": bean.saveMine
+
+appointmentList.calendarRetry:
+  datasets:
+    - "schedule.calendarRetry": bean.calendarRetry
+
+appointmentList.calendarReconcile:
+  datasets:
+    - "schedule.calendarReconcile": bean.calendarReconcile
+
+appointmentList.preview:
+  datasets:
+    - "schedule.preview": bean.preview
+
+appointmentList.offer:
+  datasets:
+    - "schedule.offer": bean.offer
+
+appointmentList.proposals:
+  datasets:
+    - "schedule.adminList": bean.adminList
+
+appointmentList.proposalDetail:
+  datasets:
+    - "schedule.detail": bean.detail
+
+appointmentList.cancelProposal:
+  datasets:
+    - "schedule.cancel": bean.cancel
+
+interviewTaskList.search:
+  datasets:
+    - "schedule.tasks": bean.tasks
+
+interviewTaskList.detail:
+  datasets:
+    - "evaluationCopy.recipients": bean.recipients
+    - "evaluationCopy.sent": bean.sent
+    - "schedule.staffDetail": bean.staffDetail
+    - "schedule.generateEvaluation": bean.generateEvaluation
+
+interviewTaskList.confirmSlots:
+  datasets:
+    - "schedule.confirmSlots": bean.confirmSlots
+
+interviewTaskList.decline:
+  datasets:
+    - "schedule.decline": bean.decline
+
+interviewTaskList.download:
+  datasets:
+    - "schedule.download": bean.download
+
+interviewTaskList.complete:
+  datasets:
+    - "schedule.complete": bean.complete
+
+interviewTaskList.save:
+  datasets:
+    - "schedule.evaluate": bean.evaluate
+
+interviewTaskList.submit:
+  datasets:
+    - "evaluationCopy.append": bean.append
+    - "schedule.submitEvaluation": bean.submitEvaluation
+
+applicationList.offlineList:
+  datasets:
+    - "offline.list": bean.list
+
+applicationList.offlinePrepare:
+  datasets:
+    - "offline.prepare": bean.prepare
+
+applicationList.offlineDetail:
+  datasets:
+    - "offline.detail": bean.detail
+
+applicationList.offlineParse:
+  datasets:
+    - "offline.parse": bean.parse
+
+applicationList.offlineConfirm:
+  datasets:
+    - "offline.confirm": bean.confirm
+
+applicationList.offlineCode:
+  datasets:
+    - "offline.code": bean.code
+
+applicationList.offlineRevoke:
+  datasets:
+    - "offline.revoke": bean.revoke
+
+applicationList.offlineDelete:
+  datasets:
+    - "offline.delete": bean.delete
+
+companyProfile.search:
+  datasets:
+    - "company.list": bean.list
+
+companyProfile.increase:
+  datasets:
+    - "company.list": bean.list
+
+companyProfile.detail:
+  datasets:
+    - "company.detail": bean.detail
+
+companyProfile.save:
+  datasets:
+    - "company.save": bean.save
+
+companyProfile.publish:
+  datasets:
+    - "company.publish": bean.publish
+
+companyProfile.withdraw:
+  datasets:
+    - "company.withdraw": bean.withdraw
+
+companyProfile.delete:
+  datasets:
+    - "company.delete": bean.delete
+
+integrationSettings.search:
+  datasets:
+    - "integration.status": bean.status
+
+privacyRequestList.search:
+  datasets:
+    - "recruitment.privacyRequests": bean.privacyRequests
+
+privacyRequestList.respondPrivacy:
+  datasets:
+    - "recruitment.respondPrivacy": bean.respondPrivacy
+
+appointmentList.applications:
+  datasets:
+    - "schedule.applications": bean.applications
+appointmentList.digitalOffer:
+  datasets:
+    - "schedule.digitalOffer": bean.digitalOffer
+appointmentList.autoMeeting:
+  datasets:
+    - "recruitment.autoMeeting": bean.autoMeeting
+appointmentList.meetingPreview:
+  datasets:
+    - "recruitment.meetingPreview": bean.meetingPreview
+appointmentList.confirmMeetingSend:
+  datasets:
+    - "meetingArrangement.resend": bean.resend
+    - "recruitment.confirmMeetingSend": bean.confirmMeetingSend
+appointmentList.meetingReconcile:
+  datasets:
+    - "recruitment.meetingReconcile": bean.meetingReconcile
+appointmentList.recordDetail:
+  datasets:
+    - "recruitment.recordDetail": bean.recordDetail
+applicationList.recordDetail:
+  datasets:
+    - "recruitment.recordDetail": bean.recordDetail
+
+# Offer lifecycle; all JSON operations remain Dataset-backed.
+offerList.search:
+  datasets:
+    - "offer.list": sql
+    - "offer.options": bean.options
+
+offerList.templates:
+  datasets:
+    - "offer.templates": sql
+
+offerList.options:
+  datasets:
+    - "offer.options": bean.options
+
+offerList.applications:
+  datasets:
+    - "offer.applications": bean.applications
+
+offerList.detail:
+  datasets:
+    - "offer.detail": bean.detail
+    - "offer.interviewRecord": bean.interviewRecord
+
+offerList.save:
+  datasets:
+    - "offer.save": bean.save
+
+offerList.preview:
+  datasets:
+    - "offer.documentExport": bean.documentExport
+    - "offer.documentStatus": bean.documentStatus
+    - "offer.preview": bean.preview
+
+offerList.approve:
+  datasets:
+    - "offer.approve": bean.approve
+
+offerList.send:
+  datasets:
+    - "offer.send": bean.send
+
+offerList.recordResponse:
+  datasets:
+    - "offer.recordResponse": bean.recordResponse
+
+offerList.revoke:
+  datasets:
+    - "offer.revoke": bean.revoke
+
+offerList.reopen:
+  datasets:
+    - "offer.reopen": bean.reopen
+
+offerList.cancelAcceptance:
+  datasets:
+    - "offer.cancelAcceptance": bean.cancelAcceptance
+
+offerList.exitToInterview:
+  datasets:
+    - "offer.exitToInterview": bean.exitToInterview
+
+offerList.templateDetail:
+  datasets:
+    - "offer.documentExport": bean.documentExport
+    - "offer.documentStatus": bean.documentStatus
+    - "offer.templateDetail": bean.templateDetail
+
+offerList.saveTemplate:
+  datasets:
+    - "offer.saveTemplate": bean.saveTemplate
+
+offerList.setTemplateStatus:
+  datasets:
+    - "offer.setTemplateStatus": bean.setTemplateStatus
+
+offerList.prepareAttachment:
+  datasets:
+    - "offer.prepareAttachment": bean.prepareAttachment
+
+offerList.download:
+  datasets:
+    - "offer.download": bean.download
+    - "offer.resumeDownload": bean.resumeDownload
+
+offerList.increase:
+  datasets:
+    - "offer.applications": bean.applications
+
+applicationList.createOffer:
+  datasets:
+    - "offer.save": bean.save
+
+applicationList.offerDetail:
+  datasets:
+    - "offer.detail": bean.detail
+
+agentList.capacitySave:
+  datasets:
+    - "agent.capacitySave": bean.capacitySave
+
+agentList.queue:
+  datasets:
+    - "agent.queue": bean.queue
+
+agentList.taskCancel:
+  datasets:
+    - "agent.taskCancel": bean.taskCancel
+
+agentList.taskRetry:
+  datasets:
+    - "agent.taskRetry": bean.taskRetry
+
+agentList.taskReconcile:
+  datasets:
+    - "agent.taskReconcile": bean.taskReconcile
+
+appointmentList.registerConfirmation:
+  datasets:
+    - "schedule.registerConfirmation": bean.registerConfirmation
+
+# Fixed role Offer approval actions.
+offerList.submitApproval:
+  datasets:
+    - "offer.submitApproval": bean.submitApproval
+
+offerList.returnApproval:
+  datasets:
+    - "offer.returnApproval": bean.returnApproval
+
+offerList.rejectApproval:
+  datasets:
+    - "offer.rejectApproval": bean.rejectApproval
+
+# Read-only mailbox capture and controlled resume intake.
+mailConnectionList.search:
+  datasets:
+    - "mailConnection.list": sql
+mailConnectionList.detail:
+  datasets:
+    - "mailConnection.detail": bean.detail
+mailConnectionList.save:
+  datasets:
+    - "mailConnection.save": bean.save
+mailConnectionList.test:
+  datasets:
+    - "mailConnection.test": bean.test
+mailConnectionList.folders:
+  datasets:
+    - "mailConnection.folders": bean.folders
+mailConnectionList.enable:
+  datasets:
+    - "mailConnection.enable": bean.enable
+mailConnectionList.disable:
+  datasets:
+    - "mailConnection.disable": bean.disable
+mailConnectionList.sync:
+  datasets:
+    - "mailConnection.sync": bean.sync
+mailConnectionList.resync:
+  datasets:
+    - "mailConnection.resync": bean.resync
+mailConnectionList.owners:
+  datasets:
+    - "mailConnection.owners": bean.owners
+mailCaptureList.search:
+  datasets:
+    - "mailCapture.list": sql
+    - "mailCapture.connections": bean.connections
+mailCaptureList.detail:
+  datasets:
+    - "mailCapture.detail": bean.detail
+mailCaptureList.retry:
+  datasets:
+    - "mailCapture.retry": bean.retry
+mailCaptureList.judge:
+  datasets:
+    - "mailCapture.judge": bean.judge
+mailCaptureList.transfer:
+  datasets:
+    - "mailCapture.transfer": bean.transfer
+mailCaptureList.download:
+  datasets:
+    - "mailCapture.download": bean.download
+mailCaptureList.jobs:
+  datasets:
+    - "mailCapture.jobs": bean.jobs
+
+smsSettings.search:
+  datasets:
+    - "smsSettings.detail": bean.detail
+
+smsSettings.save:
+  datasets:
+    - "smsSettings.save": bean.save
+
+# Explicit RTC capabilities; menu/button grants are registered by livekit migration.
+appointmentList.rtcCreate:
+  datasets:
+    - "rtcMeeting.create": bean.create
+appointmentList.rtcSwitchProvider:
+  datasets:
+    - "rtcMeeting.switchProvider": bean.switchProvider
+appointmentList.rtcPrepare:
+  datasets:
+    - "rtcMeeting.prepare": bean.prepare
+appointmentList.rtcStatus:
+  datasets:
+    - "rtcMeeting.status": bean.status
+appointmentList.rtcJoinToken:
+  datasets:
+    - "rtcMeeting.joinToken": bean.joinToken
+appointmentList.rtcLeave:
+  datasets:
+    - "rtcMeeting.leave": bean.leave
+appointmentList.rtcTranscripts:
+  datasets:
+    - "rtcMeeting.transcripts": bean.transcripts
+appointmentList.rtcReviseTranscript:
+  datasets:
+    - "rtcMeeting.reviseTranscript": bean.reviseTranscript
+appointmentList.rtcPhotos:
+  datasets:
+    - "rtcMeeting.photos": bean.photos
+appointmentList.rtcPhotoTicket:
+  datasets:
+    - "rtcMeeting.photoTicket": bean.photoTicket
+appointmentList.rtcAdmit:
+  datasets:
+    - "rtcMeeting.admit": bean.admit
+appointmentList.rtcRemove:
+  datasets:
+    - "rtcMeeting.remove": bean.remove
+appointmentList.rtcEnd:
+  datasets:
+    - "rtcMeeting.end": bean.end
+interviewTaskList.rtcCreate:
+  datasets:
+    - "rtcMeeting.create": bean.create
+interviewTaskList.rtcSwitchProvider:
+  datasets:
+    - "rtcMeeting.switchProvider": bean.switchProvider
+interviewTaskList.rtcPrepare:
+  datasets:
+    - "rtcMeeting.prepare": bean.prepare
+interviewTaskList.rtcStatus:
+  datasets:
+    - "rtcMeeting.status": bean.status
+interviewTaskList.rtcJoinToken:
+  datasets:
+    - "rtcMeeting.joinToken": bean.joinToken
+interviewTaskList.rtcLeave:
+  datasets:
+    - "rtcMeeting.leave": bean.leave
+interviewTaskList.rtcTranscripts:
+  datasets:
+    - "rtcMeeting.transcripts": bean.transcripts
+interviewTaskList.rtcReviseTranscript:
+  datasets:
+    - "rtcMeeting.reviseTranscript": bean.reviseTranscript
+interviewTaskList.rtcPhotos:
+  datasets:
+    - "rtcMeeting.photos": bean.photos
+interviewTaskList.rtcPhotoTicket:
+  datasets:
+    - "rtcMeeting.photoTicket": bean.photoTicket
+interviewTaskList.rtcAdmit:
+  datasets:
+    - "rtcMeeting.admit": bean.admit
+interviewTaskList.rtcRemove:
+  datasets:
+    - "rtcMeeting.remove": bean.remove
+interviewTaskList.rtcEnd:
+  datasets:
+    - "rtcMeeting.end": bean.end
+meetingList.rtcCreate:
+  datasets:
+    - "rtcMeeting.create": bean.create
+meetingList.rtcSwitchProvider:
+  datasets:
+    - "rtcMeeting.switchProvider": bean.switchProvider
+meetingList.rtcPrepare:
+  datasets:
+    - "rtcMeeting.prepare": bean.prepare
+meetingList.rtcStatus:
+  datasets:
+    - "rtcMeeting.status": bean.status
+meetingList.rtcJoinToken:
+  datasets:
+    - "rtcMeeting.joinToken": bean.joinToken
+meetingList.rtcLeave:
+  datasets:
+    - "rtcMeeting.leave": bean.leave
+meetingList.rtcSearch:
+  datasets:
+    - "rtcMeeting.search": bean.search
+meetingList.rtcTranscripts:
+  datasets:
+    - "rtcMeeting.transcripts": bean.transcripts
+meetingList.rtcReviseTranscript:
+  datasets:
+    - "rtcMeeting.reviseTranscript": bean.reviseTranscript
+meetingList.rtcPhotos:
+  datasets:
+    - "rtcMeeting.photos": bean.photos
+meetingList.rtcPhotoTicket:
+  datasets:
+    - "rtcMeeting.photoTicket": bean.photoTicket
+meetingList.rtcAdmit:
+  datasets:
+    - "rtcMeeting.admit": bean.admit
+meetingList.rtcRemove:
+  datasets:
+    - "rtcMeeting.remove": bean.remove
+meetingList.rtcEnd:
+  datasets:
+    - "rtcMeeting.end": bean.end
+
+meetingList.search:
+  datasets:
+    - "rtcMeeting.search": bean.search
+
+appointmentList.rtcSaveNotes:
+  datasets:
+    - "rtcMeeting.saveNotes": bean.saveNotes
+
+interviewTaskList.rtcSaveNotes:
+  datasets:
+    - "rtcMeeting.saveNotes": bean.saveNotes
+
+meetingList.rtcSaveNotes:
+  datasets:
+    - "rtcMeeting.saveNotes": bean.saveNotes
+
+evaluationCopyView.detail:
+  datasets:
+    - "evaluationCopy.detail": bean.detail
+
+evaluationCopyView.download:
+  datasets:
+    - "evaluationCopy.download": bean.download
+
+# Interviewer-only passed resumes; wishes do not create appointments.
+resumePool.search:
+  datasets:
+    - "interviewInterest.list": sql
+resumePool.detail:
+  datasets:
+    - "interviewInterest.detail": bean.detail
+resumePool.download:
+  datasets:
+    - "interviewInterest.download": bean.download
+resumePool.express:
+  datasets:
+    - "interviewInterest.express": bean.express
+resumePool.withdraw:
+  datasets:
+    - "interviewInterest.withdraw": bean.withdraw
+applicationList.interests:
+  datasets:
+    - "interviewInterest.people": bean.people
+applicationList.arrangeInterview:
+  datasets:
+    - "interviewInterest.prepare": bean.prepare
+
+# Personal interview preparation; every mutation validates task assignment and revisions.
+interviewTaskList.questions:
+  datasets:
+    - "interviewQuestion.workspace": bean.workspace
+    - "interviewQuestion.saveDraft": bean.saveDraft
+    - "interviewQuestion.generate": bean.generate
+    - "interviewQuestion.status": bean.status
+    - "interviewQuestion.confirm": bean.confirm
+
+recruitmentSummary.search:
+  datasets:
+    - "recruitmentSummary.list": bean.list
+
+interviewQuestionBank.search:
+  datasets:
+    - "interviewQuestionBank.list": bean.list
+    - "interviewQuestionBank.jobs": bean.jobs
+
+interviewQuestionBank.detail:
+  datasets:
+    - "interviewQuestionBank.detail": bean.detail
+
+interviewTaskList.transfer:
+  datasets:
+    - "schedule.participantOptions": bean.participantOptions
+    - "schedule.transferInterview": bean.transferInterview
+interviewTaskList.addInterviewers:
+  datasets:
+    - "schedule.participantOptions": bean.participantOptions
+    - "schedule.addInterviewers": bean.addInterviewers
+interviewTaskList.respondInvitation:
+  datasets:
+    - "schedule.respondParticipantInvitation": bean.respondParticipantInvitation
+interviewTaskList.withdrawInvitation:
+  datasets:
+    - "schedule.withdrawParticipantInvitation": bean.withdrawParticipantInvitation
+appointmentList.confirmTeamConclusion:
+  datasets:
+    - "recruitment.confirmTeamConclusion": bean.confirmTeamConclusion
+
+# Resume sharing: authenticated creation/management, isolated anonymous HTML content.
+applicationList.shareResume:
+  datasets:
+    - "resumeShare.preview": bean.preview
+    - "resumeShare.recipients": bean.recipients
+    - "resumeShare.create": bean.create
+    - "resumeShare.resend": bean.resend
+resumePool.shareResume:
+  datasets:
+    - "resumeShare.preview": bean.preview
+    - "resumeShare.recipients": bean.recipients
+    - "resumeShare.create": bean.create
+    - "resumeShare.resend": bean.resend
+interviewTaskList.shareResume:
+  datasets:
+    - "resumeShare.preview": bean.preview
+    - "resumeShare.recipients": bean.recipients
+    - "resumeShare.create": bean.create
+    - "resumeShare.resend": bean.resend
+resumeShareView.mine:
+  datasets:
+    - "resumeShare.mine": bean.mine
+resumeShareView.revoke:
+  datasets:
+    - "resumeShare.revoke": bean.revoke
+
+meetingCopyView.detail:
+  datasets:
+    - "meetingArrangement.copyDetail": bean.copyDetail
+
+# AI frontier digest
+aiDigestList.search:
+  datasets:
+    - "aiDigest.list": sql
+aiDigestList.settings:
+  datasets:
+    - "aiDigest.settings": bean.settings
+aiDigestList.recipients:
+  datasets:
+    - "aiDigest.recipients": bean.recipients
+aiDigestList.saveSettings:
+  datasets:
+    - "aiDigest.saveSettings": bean.saveSettings
+aiDigestList.sendNow:
+  datasets:
+    - "aiDigest.sendNow": bean.sendNow
+aiDigestList.detail:
+  datasets:
+    - "aiDigest.detail": bean.detail
+aiDigestView.detail:
+  datasets:
+    - "aiDigest.receivedDetail": bean.receivedDetail
+
+aiDigestList.collect:
+  datasets:
+    - "aiDigest.collect": bean.collect
+aiDigestList.progress:
+  datasets:
+    - "aiDigest.progress": bean.progress
+
+agentList.evolutionDetail:
+  datasets:
+    - "agent.evolutionDetail": bean.evolutionDetail
+
+agentList.evolutionSave:
+  datasets:
+    - "agent.evolutionSave": bean.evolutionSave
+
+agentList.evolutionRuns:
+  datasets:
+    - "agent.evolutionRuns": bean.evolutionRuns
+
+agentList.evolutionRunDetail:
+  datasets:
+    - "agent.evolutionRunDetail": bean.evolutionRunDetail
+
+agentList.evolutionTrigger:
+  datasets:
+    - "agent.evolutionTrigger": bean.evolutionTrigger
+
+agentList.evolutionRestore:
+  datasets:
+    - "agent.evolutionRestore": bean.evolutionRestore

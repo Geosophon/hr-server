@@ -1,0 +1,98 @@
+{
+  "table": {
+    "name": "hr_offer_template",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "LEFT",
+        "table": "hr_offer_template_version",
+        "alias": "v",
+        "conditions": "v.id=t1.current_version_id and v.template_id=t1.id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.name",
+      "t1.status",
+      "t1.revision",
+      "t1.is_default",
+      "t1.update_time",
+      "v.version_no"
+    ]
+  },
+  "columns": [
+    {
+      "field": "name",
+      "title": "模板名称",
+      "visible": true,
+      "width": 230,
+      "slot": "name"
+    },
+    {
+      "field": "status",
+      "title": "启用状态",
+      "visible": true,
+      "width": 120,
+      "slot": "status"
+    },
+    {
+      "field": "isDefault",
+      "title": "默认模板",
+      "visible": true,
+      "width": 120,
+      "slot": "isDefault"
+    },
+    {
+      "field": "versionNo",
+      "title": "当前版本",
+      "visible": true,
+      "width": 100,
+      "slot": "versionNo"
+    },
+    {
+      "field": "updateTime",
+      "title": "更新时间",
+      "visible": true,
+      "width": 180,
+      "slot": "updateTime"
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "t1.name",
+        "compare": 50,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "模板名称",
+            "placeholder": "模板名称"
+          }
+        }
+      ]
+    }
+  ],
+  "order": [
+    "t1.update_time desc"
+  ],
+  "navi": {
+    "page": 1,
+    "size": 20
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "datasetId": "thirdApplicationOps",
+  "modelId": "thirdApplication",
+  "datasetType": "sql",
+  "datasetDesc": "第三方应用增删改查",
+  "table": {
+    "name": "zz_3rd_app"
+  },
+  "columns": [
+    {
+      "align": "center",
+      "field": "ID",
+      "fixed": "left",
+      "title": "ID",
+      "width": 70,
+      "visible": false,
+      "sortable": true,
+      "min-width": 70,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "align": "center",
+      "field": "appKey",
+      "title": "应用名称",
+      "visible": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "align": "center",
+      "field": "appSecret",
+      "title": "应用编号",
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "align": "center",
+      "field": "founderName",
+      "title": "创建人",
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "align": "center",
+      "field": "foundTime",
+      "title": "创建时间",
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    }
+  ],
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "appKey",
+        "var": "app_key",
+        "compare": 50
+      },
+      {
+        "key": "appSecret",
+        "var": "app_secret",
+        "compare": 50
+      }
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "size": 20
+  },
+  "order": [
+    "update_time desc"
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "appKey",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "应用名称",
+            "clearable": true
+          },
+          "model": "appKey"
+        },
+        {
+          "id": "appSecret",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "应用代码",
+            "clearable": true
+          },
+          "model": "appSecret"
+        },
+        {
+          "id": "tenantId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "租户",
+            "clearable": true
+          },
+          "model": "tenantId"
+        },
+        {
+          "id": "applicationId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "应用",
+            "clearable": true
+          },
+          "model": "applicationId"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "applicationId": [
+      {
+        "ruleId": "requireRule",
+        "message": "所属应用不能为空"
+      }
+    ]
+  },
+  "button": {
+    "btns": [
+      {
+        "btn": {
+          "buttonId": "auth"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "detail"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "modify"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "remove"
+        }
+      }
+    ]
+  },
+  "isShare": 1
+}

@@ -1,0 +1,49 @@
+{
+  "table": {
+    "name": "zz_constant",
+    "alias": "c",
+    "keyFields": ["id"]
+  },
+  "form": [
+    {
+      "group": "default",
+      "formItems": [
+        {
+          "id": "id",
+          "type": "hidden",
+          "model": "id",
+          "span": 24,
+          "isHidden": 1
+        },
+        {
+          "id": "value",
+          "type": "input",
+          "model": "value",
+          "span": 12,
+          "isHidden": 0
+        },
+        {
+          "id": "label",
+          "type": "input",
+          "model": "label",
+          "span": 12,
+          "isHidden": 0
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "value": [
+      {
+        "ruleId": "required",
+        "message": "常量值不能为空"
+      }
+    ],
+    "label": [
+      {
+        "ruleId": "required",
+        "message": "常量名称不能为空"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "datasetId": "listTenantUserRole",
+  "modelId": "tenant",
+  "datasetType": "sql",
+  "datasetDesc": "租户用户角色关联",
+  "model": "租户管理",
+  "table": {
+    "name": "zz_user_role",
+    "alias": "",
+    "keyFields": [
+      "application_id",
+      "tenant_id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  }
+}

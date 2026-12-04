@@ -1,0 +1,109 @@
+# 仅用于配置契约回归测试，不含真实凭据，不作为运行环境配置。
+# This switch also pauses WeCom login, directory sync and manual platform API calls.
+hr.wecom.api-enabled: ${HR_WECOM_API_ENABLED:false}
+hr:
+  candidate:
+    origins:
+      - http://127.0.0.1:1239
+      - http://localhost:1239
+      - https://www.example.invalid
+  web:
+    allowed-origins: http://127.0.0.1:1238,http://127.0.0.1:1239,http://localhost:1238,http://localhost:1239,https://www.example.invalid
+
+zz.platform.sd:
+  auth:
+    sso-config:
+      excludes:
+        - /hr/h5/candidateRtc/prepareCapture
+        - /hr/h5/candidateRtc/captureTasks
+        - /hr/h5/candidateRtc/leave
+        - /hr/h5/candidateRtc/joinToken
+        - /hr/h5/candidateRtc/wait
+        - /hr/h5/candidateRtc/status
+        - /hr/h5/candidateRtc/prepare
+        - /rtc/webhook
+        - /rtc/internal/event
+        - /rtc/internal/claim
+        - /hr/h5/candidateAuth/methods
+        - /hr/h5/candidateAuth/captcha
+        - /hr/h5/candidateAuth/send
+        - /hr/h5/candidateAuth/login
+        - '**/captcha/get'
+        - '**/sso/login'
+        - '**/sso/listTenants'
+        - '**/sso/checkCode'
+        - '**/sso/extLoginPrepare'
+        - '**/sso/extLoginCallback'
+        - '**/sso/extLoginPoll'
+        - '**/sso/extLoginMethods'
+        - /hr/h5/portal/search
+        - /hr/h5/jobPortal/search
+        - /hr/h5/jobPortal/detail
+        - /wechat/callback
+        - /hr/h5/candidateAuth/wechatUrl
+        - /hr/h5/candidateAuth/acceptPolicy
+        - /hr/h5/candidatePortal/confirmResume
+        - /hr/h5/candidatePortal/parseResume
+        - /hr/h5/candidatePortal/resumeParse
+        - /hr/h5/candidatePortal/timeOptions
+        - /hr/h5/candidatePortal/chooseTime
+        - /hr/h5/candidateAuth/policy
+        - /hr/h5/candidateAuth/session
+        - /hr/h5/candidateAuth/logout
+        - /hr/h5/candidatePortal/profile
+        - /hr/h5/candidatePortal/saveProfile
+        - /hr/h5/candidatePortal/resumes
+        - /hr/h5/candidatePortal/saveResume
+        - /hr/h5/candidatePortal/prepareUpload
+        - /hr/h5/candidatePortal/download
+        - /hr/h5/candidatePortal/applications
+        - /hr/h5/candidatePortal/apply
+        - /hr/h5/candidatePortal/detail
+        - /hr/h5/candidatePortal/withdraw
+        - /hr/h5/candidatePortal/available
+        - /hr/h5/candidatePortal/pick
+        - /hr/h5/candidatePortal/confirm
+        - /hr/h5/candidatePortal/decline
+        - /hr/h5/candidatePortal/notices
+        - /hr/h5/candidateInterview/prepare
+        - /hr/h5/candidateInterview/start
+        - /hr/h5/candidateInterview/heartbeat
+        - /hr/h5/candidateInterview/transcript
+        - /hr/h5/candidateInterview/finish
+        - /hr/h5/candidateInterview/recover
+        - /candidate-assets/upload
+        - /candidate-assets/content
+        - /hr/h5/candidatePortal/offerDownload
+        - /hr/h5/candidatePortal/offerRespond
+        - /hr/h5/candidatePortal/offerDetail
+        - /hr/h5/candidatePortal/offerDocumentStatus
+        - /hr/h5/candidatePortal/offerDocumentExport
+        - /candidate-assets/offer-document
+        - /hr/service/interviewProvider/events
+        - /hr/h5/candidatePortal/privacyHistory
+        - /hr/h5/candidatePortal/privacyRequest
+        - /hr/h5/candidatePortal/markNoticeRead
+        - /hr/h5/candidatePortal/claimOffline
+        - /hr/h5/companyPortal/detail
+    auth-config:
+      excludes:
+        - resumeShareView/mine
+        - resumeShareView/revoke
+        - sso/listApplicationsWithTenants
+        - sso/switch
+        - sso/logout
+        - sso/genCode
+        - sso/checkSession
+        - sso/extBind
+        - sso/extUnbind
+        - sso/modify
+        - auth/init
+        - userProfile/detail
+        - evaluationCopyView/detail
+        - evaluationCopyView/download
+
+# Notifications open this HR environment; API credentials still use the platform HR application.
+hr.notify.employee-base-url: ${HR_EMPLOYEE_BASE_URL:https://www.example.invalid/hr/hr-qw/}
+
+# Public snapshot origin must match this environment backend prefix.
+hr.resume-share.public-base-url: ${HR_RESUME_SHARE_PUBLIC_BASE_URL:https://www.example.invalid/hr/hr-server}

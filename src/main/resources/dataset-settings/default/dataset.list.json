@@ -1,0 +1,509 @@
+{
+    "form": [
+        {
+            "formItems": [
+                {
+                    "id": "datasetId",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "数据集编号",
+                        "clearable": true,
+                        "placeholder": "数据集编号"
+                    },
+                    "model": "datasetId"
+                },
+                {
+                    "id": "modelObj",
+                    "span": 8,
+                    "type": "ZZOpenSelect",
+                    "attrs": {
+                        "label": "数据模型",
+                        "clearable": true,
+                        "placeholder": "数据模型"
+                    },
+                    "model": "modelObj",
+                    "datasetId": "dataModel.list",
+                    "labelField": "modelName",
+                    "modalWidth": "80%",
+                    "valueField": "modelId"
+                },
+                {
+                    "id": "datasetType",
+                    "span": 8,
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "数据集类型",
+                        "clearable": true,
+                        "placeholder": "数据集类型"
+                    },
+                    "model": "datasetType",
+                    "options": [
+                    ],
+                    "condition": {
+                        "type": "数据集类型"
+                    },
+                    "datasetId": "constant.list",
+                    "fetchType": 2,
+                    "labelField": "label",
+                    "valueField": "value"
+                },
+                {
+                    "id": "mainTable",
+                    "span": 8,
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "主表",
+                        "clearable": true,
+                        "placeholder": "主表"
+                    },
+                    "model": "mainTable",
+                    "options": [
+                    ],
+                    "isHidden": true
+                },
+                {
+                    "id": "mainTableAlias",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "主表别名",
+                        "clearable": true,
+                        "placeholder": "主表别名"
+                    },
+                    "model": "mainTableAlias",
+                    "isHidden": true
+                },
+                {
+                    "id": "keyFields",
+                    "span": 8,
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "主键",
+                        "multiple": true,
+                        "clearable": true,
+                        "placeholder": "主键"
+                    },
+                    "model": "keyFields",
+                    "options": [
+                    ],
+                    "isHidden": true
+                },
+                {
+                    "id": "scripts",
+                    "slot": "scripts",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "脚本",
+                        "clearable": true,
+                        "placeholder": "脚本"
+                    },
+                    "model": "scripts",
+                    "isHidden": true
+                },
+                {
+                    "id": "joinConfig",
+                    "slot": "joinConfig",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "查询配置",
+                        "clearable": true,
+                        "placeholder": "查询配置"
+                    },
+                    "model": "joinConfig",
+                    "isHidden": true
+                },
+                {
+                    "id": "whereConfig",
+                    "slot": "whereConfig",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "条件配置",
+                        "clearable": true,
+                        "placeholder": "条件配置"
+                    },
+                    "model": "whereConfig",
+                    "isHidden": true
+                },
+                {
+                    "id": "orderConfig",
+                    "slot": "orderConfig",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "排序配置",
+                        "clearable": true,
+                        "placeholder": "排序配置"
+                    },
+                    "model": "orderConfig",
+                    "isHidden": true
+                },
+                {
+                    "id": "groupConfig",
+                    "slot": "groupConfig",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "分组配置",
+                        "clearable": true,
+                        "placeholder": "分组配置"
+                    },
+                    "model": "groupConfig",
+                    "isHidden": true
+                },
+                {
+                    "id": "havingConfig",
+                    "slot": "havingConfig",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "having配置",
+                        "clearable": true,
+                        "placeholder": "having配置"
+                    },
+                    "model": "havingConfig",
+                    "isHidden": true
+                },
+                {
+                    "id": "ruleConfig",
+                    "slot": "ruleConfig",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "字段验证规则",
+                        "clearable": true,
+                        "placeholder": "字段验证规则"
+                    },
+                    "model": "ruleConfig",
+                    "isHidden": true
+                },
+                {
+                    "id": "columnConfig",
+                    "slot": "columnConfig",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "列表字段配置",
+                        "clearable": true,
+                        "placeholder": "列表字段配置"
+                    },
+                    "model": "columnConfig",
+                    "isHidden": true
+                },
+                {
+                    "id": "conditionFormConfig",
+                    "slot": "conditionFormConfig",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "条件表单配置",
+                        "clearable": true,
+                        "placeholder": "条件表单配置"
+                    },
+                    "model": "conditionFormConfig",
+                    "isHidden": true
+                },
+                {
+                    "id": "formConfig",
+                    "slot": "formConfig",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "表单配置",
+                        "clearable": true,
+                        "placeholder": "表单配置"
+                    },
+                    "model": "formConfig",
+                    "isHidden": true
+                },
+                {
+                    "id": "postProcessors",
+                    "slot": "postProcessors",
+                    "type": "ZZCodeMirror",
+                    "attrs": {
+                        "label": "后处理配置",
+                        "clearable": true,
+                        "placeholder": "后处理配置"
+                    },
+                    "model": "postProcessors",
+                    "isHidden": true
+                },
+                {
+                    "id": "applicationId",
+                    "span": 12,
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "所属应用",
+                        "clearable": true,
+                        "placeholder": "所属应用"
+                    },
+                    "model": "applicationId",
+                    "lableField": "applicationName",
+                    "valueField": "applicationId"
+                },
+                {
+                    "id": "isSys",
+                    "span": 12,
+                    "type": "ZZSwitch",
+                    "attrs": {
+                        "label": "系统保留",
+                        "clearable": true,
+                        "placeholder": "系统保留",
+                        "active-value": 1,
+                        "inactive-value": 0
+                    },
+                    "model": "isSys"
+                },
+                {
+                    "id": "datasetDesc",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "type": "textarea",
+                        "label": "数据集描述",
+                        "clearable": true,
+                        "placeholder": "数据集描述"
+                    },
+                    "model": "datasetDesc"
+                }
+            ]
+        }
+    ],
+    "joins": {
+        "cols": [
+            "t1.*",
+            "t2.model_name"
+        ],
+        "joins": [
+            {
+                "type": "LEFT",
+                "alias": "t2",
+                "table": "zz_model",
+                "conditions": [
+                    "t1.model_id = t2.model_id",
+                    "t1.application_id=t2.application_id"
+                ]
+            }
+        ]
+    },
+    "order": [
+        "t1.update_time desc"
+    ],
+    "rules": {
+        "modelId": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            }
+        ],
+        "datasetId": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            },
+            {
+                "max": 30,
+                "min": 3,
+                "ruleId": "lengthRule",
+                "message": "{key}长度必须在 {min} 到 {max} 之间"
+            }
+        ],
+        "datasetDesc": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            },
+            {
+                "max": 30,
+                "min": 3,
+                "ruleId": "lengthRule",
+                "message": "{key}长度必须在 {min} 到 {max} 之间"
+            }
+        ],
+        "applicationId,modelId,datasetId": [
+            {
+                "ruleId": "uniqueRule",
+                "message": "{key}不能重复"
+            }
+        ]
+    },
+    "table": {
+        "name": "zz_dataset",
+        "alias": "t1",
+        "keyFields": [
+            "id"
+        ]
+    },
+    "button": {
+        "btns": [
+            {
+                "btn": {
+                    "buttonId": "detail"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "modify"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "remove"
+                }
+            }
+        ]
+    },
+    "columns": [
+        {
+            "field": "id",
+            "fixed": "left",
+            "title": "ID",
+            "width": 70,
+            "visible": false,
+            "resizable": true
+        },
+        {
+            "field": "datasetId",
+            "title": "数据集编号",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "datasetDesc",
+            "title": "数据集名称",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "datasetType",
+            "title": "类型",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "mainTable",
+            "title": "主表",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "modelId",
+            "title": "数据模型",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "modelName",
+            "title": "模型名称",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "applicationId",
+            "title": "所属应用",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "slot": "isSys",
+            "field": "isSys",
+            "title": "系统保留",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        }
+    ],
+    "conditions": {
+        "join": "and",
+        "items": [
+            {
+                "key": "applicationId",
+                "var": "t1.application_id",
+                "values": [
+                ],
+                "compare": 10
+            },
+            {
+                "key": "id",
+                "var": "t1.id",
+                "values": [
+                ],
+                "compare": 10
+            },
+            {
+                "key": "modelId",
+                "var": "t1.model_id",
+                "values": [
+                ],
+                "compare": 50
+            },
+            {
+                "key": "modelName",
+                "var": "t2.model_name",
+                "values": [
+                ],
+                "compare": 50
+            },
+            {
+                "key": "datasetId",
+                "var": "t1.dataset_id",
+                "values": [
+                ],
+                "compare": 50
+            },
+            {
+                "key": "datasetName",
+                "var": "t1.dataset_desc",
+                "values": [
+                ],
+                "compare": 50
+            }
+        ]
+    },
+    "condition-form": [
+        {
+            "formItems": [
+                {
+                    "id": "modelId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "数据模型编号",
+                        "clearable": true,
+                        "placeholder": "数据模型编号"
+                    },
+                    "model": "modelId"
+                },
+                {
+                    "id": "modelName",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "模型名称",
+                        "clearable": true,
+                        "placeholder": "名称"
+                    },
+                    "model": "modelName"
+                },
+                {
+                    "id": "datasetId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "数据集编号",
+                        "clearable": true,
+                        "placeholder": "数据集编号"
+                    },
+                    "model": "datasetId"
+                },
+                {
+                    "id": "datasetName",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "数据集名称",
+                        "clearable": true,
+                        "placeholder": "数据集名称"
+                    },
+                    "model": "datasetName"
+                }
+            ]
+        }
+    ]
+}

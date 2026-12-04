@@ -1,0 +1,62 @@
+{
+  "datasetId": "listTenantApplication",
+  "modelId": "application",
+  "datasetType": "sql",
+  "datasetDesc": "查询租户关联的应用",
+  "model": "应用数据模型",
+  "table": {
+    "name": "zz_tenant_application",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "t1.tenant_id",
+      "t2.*"
+    ],
+    "joins": [
+      {
+        "type": "inner",
+        "alias": "t2",
+        "table": "zz_application",
+        "conditions": [
+          "t1.application_id=t2.application_id"
+        ]
+      }
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "tenantId",
+        "var": "t1.tenant_id",
+        "join": "and",
+        "values": [],
+        "compare": 10
+      }
+    ]
+  },
+  "rules": {
+    "tenantId": [
+      {
+        "ruleId": "requireRule",
+        "message": "{key}不能为空"
+      }
+    ],
+    "databaseId": [
+      {
+        "ruleId": "requireRule",
+        "message": "{key}不能为空"
+      }
+    ],
+    "applicationId": [
+      {
+        "ruleId": "requireRule",
+        "message": "{key}不能为空"
+      }
+    ]
+  }
+}

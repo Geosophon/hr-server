@@ -1,0 +1,230 @@
+{
+  "table": {
+    "name": "hr_notification_task",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [],
+    "cols": [
+      "t1.id",
+      "t1.event_type",
+      "t1.state",
+      "t1.channel",
+      "t1.recipient_kind",
+      "t1.available_at",
+      "t1.attempts",
+      "t1.error_message",
+      "t1.accepted_at",
+      "t1.delivered_at",
+      "t1.read_at",
+      "t1.event_type as title"
+    ]
+  },
+  "columns": [
+    {
+      "field": "title",
+      "title": "通知事件",
+      "width": 180,
+      "visible": true
+    },
+    {
+      "field": "channel",
+      "title": "渠道",
+      "width": 100,
+      "visible": true,
+      "slot": "channel"
+    },
+    {
+      "field": "state",
+      "title": "执行状态",
+      "width": 130,
+      "visible": true,
+      "slot": "state"
+    },
+    {
+      "field": "recipientKind",
+      "title": "接收方",
+      "width": 100,
+      "visible": true,
+      "slot": "recipientKind"
+    },
+    {
+      "field": "availableAt",
+      "title": "计划时间",
+      "width": 180,
+      "visible": true,
+      "slot": "availableAt"
+    },
+    {
+      "field": "errorMessage",
+      "title": "待处理说明",
+      "width": 260,
+      "visible": true
+    },
+    {
+      "field": "attempts",
+      "title": "尝试",
+      "width": 80,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "t1.event_type",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "state",
+        "var": "t1.state",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "搜索关键词",
+            "placeholder": "请填写搜索关键词"
+          }
+        },
+        {
+          "id": "state",
+          "model": "state",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "状态",
+            "placeholder": "全部状态"
+          },
+          "options": [
+            {
+              "label": "等待执行",
+              "value": "pending"
+            },
+            {
+              "label": "执行中",
+              "value": "running"
+            },
+            {
+              "label": "渠道已受理",
+              "value": "accepted"
+            },
+            {
+              "label": "成功",
+              "value": "succeeded"
+            },
+            {
+              "label": "未就绪",
+              "value": "blocked"
+            },
+            {
+              "label": "失败",
+              "value": "failed"
+            },
+            {
+              "label": "等待重试",
+              "value": "retry_wait"
+            },
+            {
+              "label": "结果未知",
+              "value": "unknown"
+            },
+            {
+              "label": "已取消",
+              "value": "cancelled"
+            },
+            {
+              "label": "业务变化后渠道受理",
+              "value": "accepted_after_cancel"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "group": "reconcile",
+      "formItems": [
+        {
+          "id": "outcome",
+          "model": "outcome",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "核查受理结论"
+          },
+          "options": [
+            {
+              "label": "外部明确已受理（不等于送达）",
+              "value": "accepted"
+            },
+            {
+              "label": "外部明确未受理，可再决定是否重试",
+              "value": "not_accepted"
+            }
+          ]
+        },
+        {
+          "id": "providerMessageId",
+          "model": "providerMessageId",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "外部消息/请求标识（如有）",
+            "maxlength": 200
+          }
+        },
+        {
+          "id": "reason",
+          "model": "reason",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "核查渠道及依据（至少20字）",
+            "type": "textarea",
+            "rows": 5,
+            "maxlength": 2000
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "reconcile.outcome": [
+      {
+        "required": true,
+        "message": "请填写明确核查结果和依据",
+        "trigger": "change"
+      }
+    ],
+    "reconcile.reason": [
+      {
+        "required": true,
+        "message": "请填写明确核查结果和依据",
+        "trigger": "change"
+      }
+    ]
+  },
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "navi": {
+    "page": 1,
+    "size": 20
+  }
+}

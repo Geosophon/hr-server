@@ -1,0 +1,5 @@
+# Additional private signaling endpoint for an upstream nginx; no media/TURN ports.
+services:
+  livekit:
+    ports:
+      - "${RTC_SIGNAL_BIND_IP:?Run local.py init --signal-bind-ip}:7880:7880/tcp"

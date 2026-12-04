@@ -1,0 +1,450 @@
+{
+  "datasetId": "list",
+  "modelId": "menuButton",
+  "datasetType": "sql",
+  "datasetDesc": "菜单按钮列表",
+  "model": "菜单按钮模型",
+  "table": {
+    "name": "zz_menu_button",
+    "alias": "",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "applicationId",
+        "var": "application_id",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "menuId",
+        "var": "menu_id",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "buttonId",
+        "var": "button_id",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "buttonLabel",
+        "var": "button_label",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "buttonName",
+        "var": "button_name",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "buttonEvent",
+        "var": "button_event",
+        "values": [],
+        "compare": 50
+      }
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "size": 2000
+  },
+  "order": [
+    "update_time desc"
+  ],
+  "columns": [
+    {
+      "field": "id",
+      "fixed": "left",
+      "title": "ID",
+      "width": 70,
+      "visible": false,
+      "resizable": true
+    },
+    {
+      "field": "buttonId",
+      "title": "按钮编号",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "label",
+      "title": "标签",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "event",
+      "title": "事件",
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "slot": "openType",
+      "field": "openType",
+      "title": "打开方式",
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "openMenuPath",
+      "title": "跳转的菜单路由",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "slot": "openModal",
+      "field": "openModal",
+      "title": "弹窗打开的配置",
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    }
+  ],
+  "button": {
+    "btns": [
+      {
+        "btn": {
+          "buttonId": "detail"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "modify"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "remove"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "buttonDataset"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "save"
+        }
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "buttonId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "编号",
+            "clearable": true,
+            "placeholder": "编号"
+          },
+          "model": "buttonId"
+        },
+        {
+          "id": "buttonName",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "名称",
+            "clearable": true,
+            "placeholder": "名称"
+          },
+          "model": "buttonName"
+        },
+        {
+          "id": "buttonLabel",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "标签",
+            "clearable": true,
+            "placeholder": "标签"
+          },
+          "model": "buttonLabel"
+        },
+        {
+          "id": "buttonEvent",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "事件",
+            "clearable": true,
+            "placeholder": "事件"
+          },
+          "model": "buttonEvent"
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "buttonId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮编号",
+            "clearable": true,
+            "placeholder": "按钮编号"
+          },
+          "model": "buttonId"
+        },
+        {
+          "id": "buttonName",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮名称",
+            "clearable": true,
+            "placeholder": "按钮名称"
+          },
+          "model": "buttonName"
+        },
+        {
+          "id": "buttonLabel",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮标签",
+            "clearable": true,
+            "placeholder": "按钮标签"
+          },
+          "model": "buttonLabel"
+        },
+        {
+          "id": "buttonEvent",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮事件",
+            "clearable": true,
+            "placeholder": "按钮事件"
+          },
+          "model": "buttonEvent"
+        },
+        {
+          "id": "buttonIdx",
+          "type": "ZZNumber",
+          "attrs": {
+            "label": "按钮位置",
+            "clearable": true,
+            "placeholder": "按钮位置"
+          },
+          "model": "buttonIdx"
+        },
+        {
+          "id": "buttonIcon",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮图标",
+            "clearable": true,
+            "placeholder": "按钮图标"
+          },
+          "model": "buttonIcon"
+        },
+        {
+          "id": "buttonMemo",
+          "type": "ZZInput",
+          "attrs": {
+            "type": "textarea",
+            "label": "备注",
+            "clearable": true,
+            "placeholder": "备注"
+          },
+          "model": "buttonMemo"
+        },
+        {
+          "id": "isSys",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "是否系统按钮",
+            "clearable": true,
+            "placeholder": "是否系统按钮",
+            "active-value": 1,
+            "inactive-value": 0
+          },
+          "model": "isSys"
+        },
+        {
+          "id": "buttonStyle",
+          "type": "ZZInput",
+          "attrs": {
+            "type": "textarea",
+            "label": "按钮样式",
+            "clearable": true,
+            "placeholder": "按钮样式"
+          },
+          "model": "buttonStyle"
+        },
+        {
+          "id": "buttonBgColor",
+          "type": "ZZColor",
+          "attrs": {
+            "label": "背景色",
+            "clearable": true,
+            "placeholder": "背景色"
+          },
+          "model": "buttonBgColor"
+        },
+        {
+          "id": "buttonColor",
+          "type": "ZZColor",
+          "attrs": {
+            "label": "前景色",
+            "clearable": true,
+            "placeholder": "前景色"
+          },
+          "model": "buttonColor"
+        },
+        {
+          "id": "buttonType",
+          "type": "ZZSelect",
+          "attrs": {
+            "label": "按钮类型",
+            "clearable": true,
+            "placeholder": "按钮类型"
+          },
+          "model": "buttonType",
+          "options": [
+            {
+              "label": "primary",
+              "value": "primary"
+            },
+            {
+              "label": "success",
+              "value": "success"
+            },
+            {
+              "label": "warning",
+              "value": "warning"
+            },
+            {
+              "label": "danger",
+              "value": "danger"
+            },
+            {
+              "label": "info",
+              "value": "info"
+            },
+            {
+              "label": "text",
+              "value": "text"
+            }
+          ]
+        },
+        {
+          "id": "buttonSize",
+          "type": "ZZSelect",
+          "attrs": {
+            "label": "按钮尺寸",
+            "clearable": true,
+            "placeholder": "按钮尺寸"
+          },
+          "model": "buttonSize",
+          "options": [
+            {
+              "label": "medium",
+              "value": "medium"
+            },
+            {
+              "label": "small",
+              "value": "small"
+            },
+            {
+              "label": "mini",
+              "value": "mini"
+            }
+          ]
+        },
+        {
+          "id": "buttonPlain",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "朴素风格",
+            "clearable": true,
+            "placeholder": "朴素风格",
+            "active-value": 1,
+            "inactive-value": 0
+          },
+          "model": "buttonPlain"
+        },
+        {
+          "id": "buttonRound",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "圆角",
+            "clearable": true,
+            "placeholder": "圆角",
+            "active-value": 1,
+            "inactive-value": 0
+          },
+          "model": "buttonRound"
+        },
+        {
+          "id": "buttonCircle",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "圆形",
+            "clearable": true,
+            "placeholder": "圆形",
+            "active-value": 1,
+            "inactive-value": 0
+          },
+          "model": "buttonCircle"
+        },
+        {
+          "id": "buttonIsInfo",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "点击时提示",
+            "clearable": true,
+            "placeholder": "点击时提示",
+            "active-value": 1,
+            "inactive-value": 0
+          },
+          "model": "buttonIsInfo"
+        },
+        {
+          "id": "buttonInfoTitle",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "提示标题",
+            "isHidden": true,
+            "clearable": true,
+            "placeholder": "提示标题"
+          },
+          "model": "buttonInfoTitle"
+        },
+        {
+          "id": "buttonInfo",
+          "type": "ZZInput",
+          "attrs": {
+            "type": "textarea",
+            "label": "提示内容",
+            "isHidden": true,
+            "clearable": true,
+            "placeholder": "提示内容"
+          },
+          "model": "buttonInfo"
+        }
+      ]
+    }
+  ]
+}

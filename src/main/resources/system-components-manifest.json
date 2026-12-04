@@ -1,0 +1,131 @@
+{
+  "source": "/Users/mac/data/workspace/zz/platforms/sd/platform-sd/platform-sd-demo/src/main/resources",
+  "mappingKeys": [
+    "constantList.search",
+    "constantList.detail",
+    "constantList.increase",
+    "constantList.modify",
+    "constantList.remove",
+    "constantIncrease.search",
+    "constantIncrease.increase",
+    "constantIncrease.modify",
+    "menuList.search",
+    "menuList.detail",
+    "menuList.increase",
+    "menuList.modify",
+    "menuList.remove",
+    "menuIncrease.search",
+    "menuIncrease.increase",
+    "menuIncrease.modify",
+    "menuIncrease.remove",
+    "menuDetail.search",
+    "menuDetail.increase",
+    "menuDetail.modify",
+    "menuDetail.remove",
+    "buttonList.search",
+    "buttonList.detail",
+    "buttonList.increase",
+    "buttonList.modify",
+    "buttonList.remove",
+    "permission.search",
+    "permission.modify",
+    "permission.oper001",
+    "roleList.search",
+    "roleList.modify",
+    "roleList.remove",
+    "roleIncrease.search",
+    "roleIncrease.increase",
+    "roleIncrease.modify",
+    "userIncrease.increase",
+    "userIncrease.modify",
+    "userIncrease.search",
+    "userIncrease.oper001",
+    "userIncrease.remove",
+    "userList.search",
+    "userList.oper001",
+    "userList.audit",
+    "userList.remove",
+    "organization.search",
+    "organization.increase",
+    "organization.modify",
+    "organization.remove",
+    "positionList.search",
+    "positionList.increase",
+    "positionList.modify",
+    "positionList.remove",
+    "rankList.search",
+    "rankList.increase",
+    "rankList.modify",
+    "rankList.remove"
+  ],
+  "sqlSettings": [
+    {
+      "dataset": "application.list",
+      "sha256": "a86e8df99c0b5b2a3a9688955ca39d5cb1d5440491e61d2e4cb181785e887bbe"
+    },
+    {
+      "dataset": "busiComponent.list",
+      "sha256": "22202c941d85c2fcc61f4c387fb0e34dbf716f7a9f81e21e0006e9cd3d8a3518"
+    },
+    {
+      "dataset": "button.list",
+      "sha256": "b54b0bee348936a30bf415d5339f73f2eee56aa1a4396bba3efe635305a6d39d"
+    },
+    {
+      "dataset": "constant.list",
+      "sha256": "b6e2d9f029501ed614a4f4c42e8b8d9848890f54913ffbe6a60e803e77d3c7c4"
+    },
+    {
+      "dataset": "constant.parent",
+      "sha256": "0bc15835599955c489f9bde793bec60c02873a2ab006c09d56473a8c0562bc23"
+    },
+    {
+      "dataset": "constant.type",
+      "sha256": "0dcb4db89c366e804e207afd630990365a7d67056a0a39f5a7d5dc89f2ff9e3f"
+    },
+    {
+      "dataset": "dataset.list",
+      "sha256": "d2f3af7edaa870ac683ba86f037545624ad1069a23eaf71f5a0802f88e76101c"
+    },
+    {
+      "dataset": "menu.list",
+      "sha256": "b11d76683163eaa278e4a7201d6d64f8af00618a4ea26c48ac26657e9c0b237d"
+    },
+    {
+      "dataset": "menu.menuButtonList",
+      "sha256": "c97844b75cb4d4e899920a8daab8df5e679f43a56626e774c70714b0a81964eb"
+    },
+    {
+      "dataset": "menuButton.list",
+      "sha256": "df5c86376425ae48819914289ecdddaed914ee273ea57d457f41dab264117e0b"
+    },
+    {
+      "dataset": "menuButton.removeByButtonId",
+      "sha256": "bb2e736914df7e7969fa8c279d394f5fee497adb03204c877c91a8def5a9596a"
+    },
+    {
+      "dataset": "menuButtonOp.list",
+      "sha256": "667656b71541f0d8fa16e333e51dfefef7079cc1f7851b2e960f9bbe389d53db"
+    },
+    {
+      "dataset": "menuButtonOp.removeByButtonId",
+      "sha256": "db436e947dd40a0e092d97f63fbba3fd56ff03ffd82849a0103f9cf154584845"
+    },
+    {
+      "dataset": "role.list",
+      "sha256": "082c766c9e69633d5d51e46225f0862c0c35a23b2547904d8403e18555b253bb"
+    },
+    {
+      "dataset": "role.tenantRoles",
+      "sha256": "5747f2fc33dfb1f5348e8287e0d84b8195f983399b5fcb566f1ff7d1a3e657de"
+    },
+    {
+      "dataset": "user.list",
+      "sha256": "c547fb8caebf2931854f4692eeabefc662dc7045f12a420fe9e6f3379e3077df"
+    },
+    {
+      "dataset": "userRole.list",
+      "sha256": "9b7ecd5b3eb4c7a5911971e575ce89dfce1065d5db70bd2e112b1ab522f392be"
+    }
+  ]
+}

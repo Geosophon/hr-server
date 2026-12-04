@@ -1,0 +1,466 @@
+{
+  "table": {
+    "name": "hr_recruitment_policy",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "LEFT",
+        "table": "hr_job",
+        "alias": "j",
+        "conditions": "j.id=t1.job_id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.kind",
+      "t1.status as state",
+      "t1.revision",
+      "t1.version_no",
+      "t1.job_id",
+      "t1.development_only",
+      "t1.update_time",
+      "coalesce(j.title,'开发环境告知') as title"
+    ]
+  },
+  "columns": [
+    {
+      "field": "title",
+      "title": "配置对象",
+      "width": 260,
+      "visible": true
+    },
+    {
+      "field": "kind",
+      "title": "用途",
+      "width": 120,
+      "visible": true,
+      "slot": "kind"
+    },
+    {
+      "field": "state",
+      "title": "发布状态",
+      "width": 120,
+      "visible": true,
+      "slot": "state"
+    },
+    {
+      "field": "versionNo",
+      "title": "版本",
+      "width": 100,
+      "visible": true
+    },
+    {
+      "field": "updateTime",
+      "title": "更新时间",
+      "width": 180,
+      "visible": true,
+      "slot": "updateTime"
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "j.title",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "state",
+        "var": "t1.status",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "搜索关键词",
+            "placeholder": "请填写搜索关键词"
+          }
+        },
+        {
+          "id": "state",
+          "model": "state",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "状态",
+            "placeholder": "全部状态"
+          },
+          "options": [
+            {
+              "label": "草稿",
+              "value": "draft"
+            },
+            {
+              "label": "已发布",
+              "value": "published"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "group": "savePolicy",
+      "formItems": [
+        {
+          "id": "jobId",
+          "model": "jobId",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "职位",
+            "placeholder": "请填写职位"
+          },
+          "options": []
+        },
+        {
+          "id": "agentType",
+          "model": "agentType",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "九思岗位类型映射（需核实）",
+            "placeholder": "请填写九思岗位类型映射（需核实）",
+            "maxlength": 100
+          }
+        },
+        {
+          "id": "threshold",
+          "model": "threshold",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "初筛参考阈值",
+            "placeholder": "请填写初筛参考阈值",
+            "min": 0,
+            "max": 100
+          }
+        },
+        {
+          "id": "professionalWeight",
+          "model": "professionalWeight",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "专业能力权重",
+            "placeholder": "请填写专业能力权重",
+            "min": 0,
+            "max": 100
+          }
+        },
+        {
+          "id": "practiceWeight",
+          "model": "practiceWeight",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "实践/项目权重",
+            "placeholder": "请填写实践/项目权重",
+            "min": 0,
+            "max": 100
+          }
+        },
+        {
+          "id": "problemWeight",
+          "model": "problemWeight",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "解决问题权重",
+            "placeholder": "请填写解决问题权重",
+            "min": 0,
+            "max": 100
+          }
+        },
+        {
+          "id": "communicationWeight",
+          "model": "communicationWeight",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "岗位沟通权重",
+            "placeholder": "请填写岗位沟通权重",
+            "min": 0,
+            "max": 100
+          }
+        },
+        {
+          "id": "questionsText",
+          "model": "questionsText",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "岗位标准题（每行一道）",
+            "placeholder": "请填写岗位标准题（每行一道）",
+            "type": "textarea",
+            "rows": 6,
+            "maxlength": 10000
+          }
+        },
+        {
+          "id": "approved",
+          "model": "approved",
+          "type": "ZZSwitch",
+          "span": 24,
+          "attrs": {
+            "label": "已人工审查岗位相关题目与量表",
+            "placeholder": "请填写已人工审查岗位相关题目与量表"
+          }
+        }
+      ]
+    },
+    {
+      "group": "saveNotice",
+      "formItems": [
+        {
+          "id": "kind",
+          "model": "kind",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "告知用途",
+            "placeholder": "告知用途"
+          },
+          "options": [
+            {
+              "label": "招聘资料告知",
+              "value": "privacy"
+            },
+            {
+              "label": "面试文字与照片采集告知",
+              "value": "capture"
+            },
+            {
+              "label": "系统视频面试采集与转写告知",
+              "value": "rtc_capture"
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "model": "title",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "告知标题",
+            "placeholder": "告知标题"
+          }
+        },
+        {
+          "id": "content",
+          "model": "content",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "完整告知内容",
+            "placeholder": "完整告知内容",
+            "type": "textarea",
+            "rows": 7,
+            "maxlength": 20000
+          }
+        },
+        {
+          "id": "supportContact",
+          "model": "supportContact",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "招聘资料联系人及联系渠道",
+            "placeholder": "招聘资料联系人及联系渠道"
+          }
+        },
+        {
+          "id": "retentionDays",
+          "model": "retentionDays",
+          "type": "ZZNumber",
+          "span": 24,
+          "attrs": {
+            "label": "留存天数",
+            "placeholder": "留存天数",
+            "min": 1,
+            "max": 3650
+          }
+        },
+        {
+          "id": "developmentOnly",
+          "model": "developmentOnly",
+          "type": "ZZSwitch",
+          "span": 24,
+          "attrs": {
+            "label": "仅用于开发联调",
+            "placeholder": "仅用于开发联调"
+          }
+        },
+        {
+          "id": "approved",
+          "model": "approved",
+          "type": "ZZSwitch",
+          "span": 24,
+          "attrs": {
+            "label": "已由企业审核内容与留存策略",
+            "placeholder": "已由企业审核内容与留存策略"
+          }
+        }
+      ]
+    },
+    {
+      "group": "respondPrivacy",
+      "formItems": [
+        {
+          "id": "state",
+          "model": "state",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "处理进度",
+            "placeholder": "处理进度"
+          },
+          "options": [
+            {
+              "label": "处理中",
+              "value": "in_review"
+            },
+            {
+              "label": "已答复（登记核查结果）",
+              "value": "responded"
+            },
+            {
+              "label": "说明无法处理",
+              "value": "declined"
+            }
+          ]
+        },
+        {
+          "id": "response",
+          "model": "response",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "核查结果与处理答复",
+            "placeholder": "核查结果与处理答复",
+            "type": "textarea",
+            "rows": 5,
+            "maxlength": 4000
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "savePolicy.jobId": [
+      {
+        "required": true,
+        "message": "请填写职位",
+        "trigger": "change"
+      }
+    ],
+    "savePolicy.threshold": [
+      {
+        "required": true,
+        "message": "请填写初筛参考阈值",
+        "trigger": "change"
+      }
+    ],
+    "savePolicy.professionalWeight": [
+      {
+        "required": true,
+        "message": "请填写专业能力权重",
+        "trigger": "change"
+      }
+    ],
+    "savePolicy.practiceWeight": [
+      {
+        "required": true,
+        "message": "请填写实践/项目权重",
+        "trigger": "change"
+      }
+    ],
+    "savePolicy.problemWeight": [
+      {
+        "required": true,
+        "message": "请填写解决问题权重",
+        "trigger": "change"
+      }
+    ],
+    "savePolicy.communicationWeight": [
+      {
+        "required": true,
+        "message": "请填写岗位沟通权重",
+        "trigger": "change"
+      }
+    ],
+    "saveNotice.kind": [
+      {
+        "required": true,
+        "message": "请填写告知用途",
+        "trigger": "change"
+      }
+    ],
+    "saveNotice.title": [
+      {
+        "required": true,
+        "message": "请填写告知标题",
+        "trigger": "change"
+      }
+    ],
+    "saveNotice.content": [
+      {
+        "required": true,
+        "message": "请填写完整告知内容",
+        "trigger": "change"
+      }
+    ],
+    "saveNotice.supportContact": [
+      {
+        "required": true,
+        "message": "请填写招聘资料联系人及联系渠道",
+        "trigger": "change"
+      }
+    ],
+    "saveNotice.retentionDays": [
+      {
+        "required": true,
+        "message": "请填写留存天数",
+        "trigger": "change"
+      }
+    ],
+    "respondPrivacy.state": [
+      {
+        "required": true,
+        "message": "请填写处理进度和答复",
+        "trigger": "change"
+      }
+    ],
+    "respondPrivacy.response": [
+      {
+        "required": true,
+        "message": "请填写处理进度和答复",
+        "trigger": "change"
+      }
+    ]
+  },
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "navi": {
+    "page": 1,
+    "size": 20
+  }
+}

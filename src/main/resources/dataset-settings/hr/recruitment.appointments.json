@@ -1,0 +1,590 @@
+{
+  "table": {
+    "name": "hr_interview_schedule",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "INNER",
+        "table": "hr_candidate",
+        "alias": "c",
+        "conditions": "c.id=t1.candidate_id"
+      },
+      {
+        "type": "INNER",
+        "table": "hr_application",
+        "alias": "a",
+        "conditions": "a.id=t1.application_record_id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_schedule_proposal",
+        "alias": "sp",
+        "conditions": "t1.record_kind='proposal' and sp.id=t1.id and sp.tenant_id=t1.tenant_id and sp.application_id=t1.application_id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_appointment",
+        "alias": "ap",
+        "conditions": "t1.record_kind='appointment' and ap.id=t1.id and ap.tenant_id=t1.tenant_id and ap.application_id=t1.application_id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_interview_result",
+        "alias": "ir",
+        "conditions": "t1.record_kind='appointment' and ir.appointment_id=t1.id and ir.application_record_id=t1.application_record_id and ir.tenant_id=t1.tenant_id and ir.application_id=t1.application_id"
+      },
+      {
+        "type": "LEFT",
+        "table": "hr_interview_evaluation_summary",
+        "alias": "team",
+        "conditions": "t1.record_kind='appointment' and team.appointment_id=t1.id and team.tenant_id=t1.tenant_id and team.application_id=t1.application_id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.application_record_id",
+      "t1.state",
+      "t1.revision",
+      "t1.round_no",
+      "t1.start_at",
+      "t1.end_at",
+      "t1.meeting_state",
+      "(t1.record_kind='appointment' and exists (select 1 from hr_notification_task nt where nt.tenant_id=t1.tenant_id and nt.application_id=t1.application_id and nt.appointment_id=t1.id and (nt.appointment_revision=t1.revision or (t1.state in ('completed','no_show','cancelled','replaced') and nt.appointment_revision=t1.revision-1)) and nt.event_type in ('meeting_ready','meeting_arrangement_sent'))) as arrangement_submitted",
+      "coalesce(nullif(a.snapshot->'profile'->>'name',''),nullif(c.name,''),'未提供姓名') as candidate_name",
+      "a.snapshot->'job'->>'title' as title",
+      "t1.mode",
+      "t1.interview_id",
+      "t1.meeting_mode",
+      "t1.record_kind",
+      "t1.proposal_id",
+      "case when team.state='awaiting_conclusion' then '结论待HR确认' else case ir.conclusion when 'pass' then '通过' when 'reject' then '拒绝' when 'next_round' then '下一轮面试' when 'reserve' then '储备（待HR决定）' else null end end as interview_result",
+      "(t1.record_kind='appointment' and t1.mode='human' and t1.state='proposed' and exists (select 1 from hr_appointment_participant p where p.tenant_id=t1.tenant_id and p.application_id=t1.application_id and p.appointment_id=t1.id and p.kind='employee' and p.assignment_state='active' and p.confirmed=false)) as pending_interviewer_confirmation",
+      "sp.expires_at",
+      "case when sp.state in ('awaiting_interviewer','awaiting_candidate') and sp.expires_at<=(current_timestamp at time zone 'UTC') then sp.state end as confirmation_timed_out",
+      "(t1.record_kind='proposal' and sp.mode='human' and sp.state in ('awaiting_candidate','expired') and sp.staff_confirmed_at is not null and sp.candidate_confirmed_at is null and sp.expires_at<=(current_timestamp at time zone 'UTC') and sp.source_revision=a.revision and a.state not in ('hired','not_hired','withdrawn','closed') and exists (select 1 from hr_schedule_option so where so.proposal_id=sp.id and so.tenant_id=sp.tenant_id and so.application_id=sp.application_id and so.staff_state='accepted' and so.end_at>(current_timestamp at time zone 'UTC'))) as can_resend_candidate_confirmation",
+      "sp.confirmation_details->'staffResponse'->>'type' as feedback_type",
+      "case when sp.confirmation_details->'staffResponse'->>'type'='reject' then '拒绝' when sp.confirmation_details->'staffResponse'->>'type'='recommend' then '建议他人面试' else null end as feedback_label",
+      "sp.confirmation_details->'staffResponse'->>'reason' as feedback_reason",
+      "(select string_agg(p->>'name','、') from jsonb_array_elements(coalesce(sp.confirmation_details->'staffResponse'->'recommendedInterviewers','[]'::jsonb)) p) as recommended_names",
+      "coalesce(ir.score,team.score) as score"
+    ]
+  },
+  "columns": [
+    {
+      "field": "candidateName",
+      "title": "候选人",
+      "width": 150,
+      "visible": true
+    },
+    {
+      "field": "title",
+      "title": "投递职位",
+      "width": 220,
+      "visible": true
+    },
+    {
+      "field": "roundNo",
+      "title": "轮次",
+      "width": 70,
+      "visible": true
+    },
+    {
+      "field": "mode",
+      "title": "方式",
+      "width": 90,
+      "visible": true,
+      "slot": "mode"
+    },
+    {
+      "field": "meetingState",
+      "title": "会议安排",
+      "width": 140,
+      "visible": true,
+      "slot": "meetingState"
+    },
+    {
+      "field": "state",
+      "title": "面试进度",
+      "width": 140,
+      "visible": true,
+      "slot": "state"
+    },
+    {
+      "field": "interviewResult",
+      "title": "面试结果",
+      "width": 170,
+      "visible": true,
+      "slot": "interviewResult"
+    },
+    {
+      "field": "score",
+      "title": "评分",
+      "width": 120,
+      "visible": true,
+      "slot": "score"
+    },
+    {
+      "field": "startAt",
+      "title": "开始时间 / 候选范围",
+      "width": 180,
+      "visible": true,
+      "slot": "startAt"
+    },
+    {
+      "field": "endAt",
+      "title": "结束时间",
+      "width": 180,
+      "visible": true,
+      "slot": "endAt"
+    },
+    {
+      "field": "recommendedNames",
+      "title": "推荐面试官",
+      "width": 180,
+      "visible": true
+    },
+    {
+      "field": "feedbackReason",
+      "title": "反馈原因",
+      "width": 280,
+      "visible": true
+    },
+    {
+      "field": "feedbackLabel",
+      "title": "面试官反馈",
+      "width": 150,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "keyword",
+        "var": "c.name",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "state",
+        "var": "t1.state",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "keyword",
+          "model": "keyword",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "搜索关键词",
+            "placeholder": "请填写搜索关键词"
+          }
+        },
+        {
+          "id": "state",
+          "model": "state",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "状态",
+            "placeholder": "全部状态",
+            "filterable": true
+          },
+          "options": [
+            {
+              "label": "待面试官确认",
+              "value": "awaiting_interviewer"
+            },
+            {
+              "label": "待应聘者确认",
+              "value": "awaiting_candidate"
+            },
+            {
+              "label": "面试官反馈，待HR处理",
+              "value": "declined"
+            },
+            {
+              "label": "待确认",
+              "value": "proposed"
+            },
+            {
+              "label": "双方已确认",
+              "value": "confirmed"
+            },
+            {
+              "label": "已取消",
+              "value": "cancelled"
+            },
+            {
+              "label": "已改期替换",
+              "value": "replaced"
+            },
+            {
+              "label": "已过期",
+              "value": "expired"
+            },
+            {
+              "label": "已完成",
+              "value": "completed"
+            },
+            {
+              "label": "人工核实未参加",
+              "value": "no_show"
+            }
+          ]
+        },
+        {
+          "id": "showAll",
+          "model": "showAll",
+          "type": "ZZSwitch",
+          "span": 24,
+          "attrs": {
+            "label": "显示所有",
+            "active-value": 1,
+            "inactive-value": 0
+          }
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "group": "plan",
+      "formItems": [
+        {
+          "id": "applicationId",
+          "model": "applicationId",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "通过初面复核的申请",
+            "placeholder": "请填写通过初面复核的申请"
+          },
+          "options": []
+        },
+        {
+          "id": "employeeId",
+          "model": "employeeId",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "面试官",
+            "placeholder": "请填写面试官"
+          },
+          "options": []
+        },
+        {
+          "id": "startAt",
+          "model": "startAt",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "开始时间",
+            "placeholder": "请填写开始时间",
+            "type": "datetime",
+            "value-format": "YYYY-MM-DDTHH:mm:ss"
+          }
+        },
+        {
+          "id": "endAt",
+          "model": "endAt",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "结束时间",
+            "placeholder": "请填写结束时间",
+            "type": "datetime",
+            "value-format": "YYYY-MM-DDTHH:mm:ss"
+          }
+        },
+        {
+          "id": "note",
+          "model": "note",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "内部安排说明",
+            "placeholder": "请填写内部安排说明",
+            "type": "textarea",
+            "rows": 2
+          }
+        }
+      ]
+    },
+    {
+      "group": "reschedule",
+      "formItems": [
+        {
+          "id": "startAt",
+          "model": "startAt",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "新的开始时间",
+            "placeholder": "请填写新的开始时间",
+            "type": "datetime",
+            "value-format": "YYYY-MM-DDTHH:mm:ss"
+          }
+        },
+        {
+          "id": "endAt",
+          "model": "endAt",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "新的结束时间",
+            "placeholder": "请填写新的结束时间",
+            "type": "datetime",
+            "value-format": "YYYY-MM-DDTHH:mm:ss"
+          }
+        },
+        {
+          "id": "note",
+          "model": "note",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "改期说明",
+            "placeholder": "请填写改期说明",
+            "type": "textarea",
+            "rows": 2
+          }
+        }
+      ]
+    },
+    {
+      "group": "cancel",
+      "formItems": [
+        {
+          "id": "reason",
+          "model": "reason",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "处理依据/原因",
+            "placeholder": "请填写处理依据/原因",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 2000
+          }
+        }
+      ]
+    },
+    {
+      "group": "meeting",
+      "formItems": [
+        {
+          "id": "meetingUrl",
+          "model": "meetingUrl",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "腾讯会议HTTPS链接",
+            "placeholder": "请填写腾讯会议HTTPS链接",
+            "maxlength": 1000
+          }
+        },
+        {
+          "id": "verified",
+          "model": "verified",
+          "type": "ZZSwitch",
+          "span": 24,
+          "attrs": {
+            "label": "已人工核实链接与入会权限",
+            "placeholder": "请填写已人工核实链接与入会权限"
+          }
+        }
+      ]
+    },
+    {
+      "group": "availability",
+      "formItems": [
+        {
+          "id": "jobId",
+          "model": "jobId",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "关联职位（可不选）",
+            "placeholder": "请填写关联职位（可不选）"
+          },
+          "options": []
+        },
+        {
+          "id": "purpose",
+          "model": "purpose",
+          "type": "ZZSelect",
+          "span": 24,
+          "attrs": {
+            "label": "时段用途",
+            "placeholder": "请填写时段用途"
+          },
+          "options": [
+            {
+              "label": "数字人初面资源",
+              "value": "first"
+            },
+            {
+              "label": "人工二面",
+              "value": "second"
+            }
+          ]
+        },
+        {
+          "id": "startAt",
+          "model": "startAt",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "开始时间",
+            "placeholder": "请填写开始时间",
+            "type": "datetime",
+            "value-format": "YYYY-MM-DDTHH:mm:ss"
+          }
+        },
+        {
+          "id": "endAt",
+          "model": "endAt",
+          "type": "ZZDatePicker",
+          "span": 24,
+          "attrs": {
+            "label": "结束时间",
+            "placeholder": "请填写结束时间",
+            "type": "datetime",
+            "value-format": "YYYY-MM-DDTHH:mm:ss"
+          }
+        }
+      ]
+    },
+    {
+      "group": "noShow",
+      "formItems": [
+        {
+          "id": "reason",
+          "model": "reason",
+          "type": "ZZInput",
+          "span": 24,
+          "attrs": {
+            "label": "人工核查依据（区分设备及网络问题）",
+            "type": "textarea",
+            "rows": 4,
+            "maxlength": 1000
+          }
+        },
+        {
+          "id": "verified",
+          "model": "verified",
+          "type": "ZZSwitch",
+          "span": 24,
+          "attrs": {
+            "label": "已人工核实，不仅凭未收到回调判断"
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "plan.applicationId": [
+      {
+        "required": true,
+        "message": "请填写通过初面复核的申请",
+        "trigger": "change"
+      }
+    ],
+    "plan.employeeId": [
+      {
+        "required": true,
+        "message": "请填写面试官",
+        "trigger": "change"
+      }
+    ],
+    "plan.startAt": [
+      {
+        "required": true,
+        "message": "请填写开始时间",
+        "trigger": "change"
+      }
+    ],
+    "plan.endAt": [
+      {
+        "required": true,
+        "message": "请填写结束时间",
+        "trigger": "change"
+      }
+    ],
+    "reschedule.startAt": [
+      {
+        "required": true,
+        "message": "请填写新的开始时间",
+        "trigger": "change"
+      }
+    ],
+    "reschedule.endAt": [
+      {
+        "required": true,
+        "message": "请填写新的结束时间",
+        "trigger": "change"
+      }
+    ],
+    "cancel.reason": [
+      {
+        "required": true,
+        "message": "请填写处理依据/原因",
+        "trigger": "change"
+      }
+    ],
+    "meeting.meetingUrl": [
+      {
+        "required": true,
+        "message": "请填写腾讯会议HTTPS链接",
+        "trigger": "change"
+      }
+    ],
+    "availability.purpose": [
+      {
+        "required": true,
+        "message": "请填写时段用途",
+        "trigger": "change"
+      }
+    ],
+    "availability.startAt": [
+      {
+        "required": true,
+        "message": "请填写开始时间",
+        "trigger": "change"
+      }
+    ],
+    "availability.endAt": [
+      {
+        "required": true,
+        "message": "请填写结束时间",
+        "trigger": "change"
+      }
+    ],
+    "noShow.reason": [
+      {
+        "required": true,
+        "message": "请记录人工核查依据",
+        "trigger": "change"
+      }
+    ]
+  },
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "navi": {
+    "page": 1,
+    "size": 20
+  }
+}

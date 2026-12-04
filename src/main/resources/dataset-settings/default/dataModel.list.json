@@ -1,0 +1,272 @@
+{
+    "form": [
+        {
+            "formItems": [
+                {
+                    "id": "modelId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "数据模型编号",
+                        "clearable": true,
+                        "placeholder": "数据模型编号"
+                    },
+                    "model": "modelId"
+                },
+                {
+                    "id": "modelName",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "名称",
+                        "clearable": true,
+                        "placeholder": "名称"
+                    },
+                    "model": "modelName"
+                },
+                {
+                    "id": "modelDesc",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "type": "textarea",
+                        "label": "描述",
+                        "clearable": true,
+                        "placeholder": "描述"
+                    },
+                    "model": "modelDesc"
+                },
+                {
+                    "id": "isSys",
+                    "type": "ZZSwitch",
+                    "attrs": {
+                        "label": "是否系统按钮",
+                        "clearable": true,
+                        "placeholder": "是否系统按钮",
+                        "active-value": 1,
+                        "inactive-value": 0
+                    },
+                    "model": "isSys"
+                },
+                {
+                    "id": "applicationId",
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "所属应用",
+                        "clearable": true,
+                        "placeholder": "所属应用"
+                    },
+                    "model": "applicationId",
+                    "labelField": "applicationName",
+                    "valueField": "applicationId"
+                }
+            ]
+        }
+    ],
+    "joins": {
+        "cols": [
+            "*"
+        ]
+    },
+    "order": [
+        "update_time desc"
+    ],
+    "rules": {
+        "modelId": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            },
+            {
+                "max": 30,
+                "min": 3,
+                "ruleId": "lengthRule",
+                "message": "{key}长度必须在 {min} 到 {max} 之间"
+            }
+        ],
+        "modelName": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            },
+            {
+                "max": 30,
+                "min": 3,
+                "ruleId": "lengthRule",
+                "message": "{key}长度必须在 {min} 到 {max} 之间"
+            }
+        ],
+        "applicationId,modelId": [
+            {
+                "ruleId": "uniqueRule",
+                "message": "{key}不能重复"
+            }
+        ]
+    },
+    "table": {
+        "name": "zz_model",
+        "alias": "",
+        "keyFields": [
+            "id"
+        ]
+    },
+    "button": {
+        "btns": [
+            {
+                "btn": {
+                    "buttonId": "detail"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "modify"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "remove"
+                }
+            }
+        ]
+    },
+    "columns": [
+        {
+            "field": "id",
+            "fixed": "left",
+            "title": "ID",
+            "width": 70,
+            "visible": false,
+            "resizable": true
+        },
+        {
+            "field": "modelId",
+            "title": "数据模型编号",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "modelName",
+            "title": "名称",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "modelDesc",
+            "title": "描述",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "applicationId",
+            "title": "所属应用",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "isSys",
+            "title": "系统保留",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "foundTime",
+            "title": "创建时间",
+            "width": 180,
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        }
+    ],
+    "conditions": {
+        "join": "and",
+        "items": [
+            {
+                "key": "applicationId",
+                "var": "application_id",
+                "values": [],
+                "compare": 10
+            },
+            {
+                "key": "modelId",
+                "var": "model_id",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "modelName",
+                "var": "model_name",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "modelDesc",
+                "var": "model_desc",
+                "values": [],
+                "compare": 50
+            }
+        ]
+    },
+    "condition-form": [
+        {
+            "formItems": [
+                {
+                    "id": "modelId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "数据模型编号",
+                        "clearable": true,
+                        "placeholder": "数据模型编号"
+                    },
+                    "model": "modelId"
+                },
+                {
+                    "id": "modelName",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "名称",
+                        "clearable": true,
+                        "placeholder": "名称"
+                    },
+                    "model": "modelName"
+                },
+                {
+                    "id": "modelDesc",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "描述",
+                        "clearable": true,
+                        "placeholder": "描述"
+                    },
+                    "model": "modelDesc"
+                }
+            ]
+        }
+    ],
+    "postProcessors": [
+        {
+            "name": "formatter",
+            "config": {
+                "isSys": [
+                    {
+                        "name": "enumFormatter",
+                        "enums": {
+                            "0": "否",
+                            "1": "是"
+                        },
+                        "default": "否"
+                    }
+                ],
+                "foundTime": [
+                    {
+                        "name": "datetimeFormatter",
+                        "parttern": "yyyy-MM-dd HH:mm:ss"
+                    }
+                ]
+            }
+        }
+    ]
+}

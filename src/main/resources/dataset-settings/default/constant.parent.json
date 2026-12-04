@@ -1,0 +1,32 @@
+{
+  "datasetId": "parent",
+  "modelId": "constant",
+  "datasetType": "sql",
+  "datasetDesc": "父级常量",
+  "model": "常量数据模型",
+  "table": {
+    "name": "zz_constant"
+  },
+  "joins": {
+    "cols": [
+      "type",
+      "label",
+      "value"
+    ],
+    "distinct": "distinct"
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "type",
+        "var": "type",
+        "compare": 10
+      }
+    ]
+  },
+  "isShare": 1,
+  "joinTableArr": [
+    "zz_constant"
+  ]
+}

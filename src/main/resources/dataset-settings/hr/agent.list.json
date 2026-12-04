@@ -1,0 +1,325 @@
+{
+  "table": {
+    "name": "hr_agent",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [
+      {
+        "type": "LEFT",
+        "table": "hr_llm_model",
+        "alias": "m",
+        "conditions": "m.id=t1.model_id and m.tenant_id=t1.tenant_id and m.application_id=t1.application_id"
+      }
+    ],
+    "cols": [
+      "t1.id",
+      "t1.code",
+      "t1.name",
+      "t1.kind",
+      "t1.status",
+      "t1.version_no",
+      "t1.revision",
+      "t1.published_revision",
+      "t1.last_test_state",
+      "(select string_agg(lm.name,'、' order by b.ord) from jsonb_array_elements_text(case when jsonb_array_length(t1.model_ids)>0 then t1.model_ids when t1.model_id is not null then jsonb_build_array(t1.model_id::text) else '[]'::jsonb end) with ordinality b(model_id,ord) join hr_llm_model lm on lm.id=b.model_id::bigint and lm.tenant_id=t1.tenant_id and lm.application_id=t1.application_id) as model_name",
+      "t1.concurrency_limit",
+      "t1.capacity_revision"
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "pageSize": 20
+  },
+  "order": [
+    "t1.kind",
+    "t1.id"
+  ],
+  "columns": [
+    {
+      "field": "name",
+      "title": "智能体名称",
+      "width": 180,
+      "visible": true
+    },
+    {
+      "field": "kind",
+      "title": "用途",
+      "width": 140,
+      "visible": true,
+      "slot": "kind"
+    },
+    {
+      "field": "modelName",
+      "title": "绑定模型",
+      "width": 180,
+      "visible": true
+    },
+    {
+      "field": "concurrencyLimit",
+      "title": "并发上限",
+      "width": 100,
+      "visible": true
+    },
+    {
+      "field": "status",
+      "title": "发布状态",
+      "width": 100,
+      "visible": true,
+      "slot": "status"
+    },
+    {
+      "field": "versionNo",
+      "title": "发布版本",
+      "width": 100,
+      "visible": true
+    },
+    {
+      "field": "revision",
+      "title": "草稿修订",
+      "width": 100,
+      "visible": true
+    },
+    {
+      "field": "lastTestState",
+      "title": "发布校验",
+      "width": 130,
+      "visible": true,
+      "slot": "lastTestState"
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "name",
+        "var": "t1.name",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "kind",
+        "var": "t1.kind",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "name",
+          "type": "ZZInput",
+          "model": "name",
+          "span": 12,
+          "attrs": {
+            "label": "智能体名称",
+            "clearable": true
+          }
+        },
+        {
+          "id": "kind",
+          "type": "ZZSelect",
+          "model": "kind",
+          "span": 12,
+          "attrs": {
+            "label": "智能体用途",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "简历解析",
+              "value": "parse"
+            },
+            {
+              "label": "简历初筛",
+              "value": "screen"
+            },
+            {
+              "label": "面试出题",
+              "value": "questions"
+            },
+            {
+              "label": "面试控制",
+              "value": "director"
+            },
+            {
+              "label": "面试评分",
+              "value": "score"
+            },
+            {
+              "label": "报告生成",
+              "value": "report"
+            },
+            {
+              "label": "报告复核",
+              "value": "review"
+            },
+            {
+              "label": "职位推荐",
+              "value": "recommend"
+            },
+            {
+              "label": "邮件简历识别",
+              "value": "mail_classify"
+            },
+            {
+              "value": "ai_digest",
+              "label": "AI前沿快递"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "code",
+          "type": "ZZInput",
+          "model": "code",
+          "span": 12,
+          "attrs": {
+            "label": "智能体编号",
+            "clearable": true,
+            "maxlength": 64
+          }
+        },
+        {
+          "id": "name",
+          "type": "ZZInput",
+          "model": "name",
+          "span": 12,
+          "attrs": {
+            "label": "智能体名称",
+            "clearable": true,
+            "maxlength": 120
+          }
+        },
+        {
+          "id": "kind",
+          "type": "ZZSelect",
+          "model": "kind",
+          "span": 12,
+          "attrs": {
+            "label": "智能体用途",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "简历解析",
+              "value": "parse"
+            },
+            {
+              "label": "简历初筛",
+              "value": "screen"
+            },
+            {
+              "label": "面试出题",
+              "value": "questions"
+            },
+            {
+              "label": "面试控制",
+              "value": "director"
+            },
+            {
+              "label": "面试评分",
+              "value": "score"
+            },
+            {
+              "label": "报告生成",
+              "value": "report"
+            },
+            {
+              "label": "报告复核",
+              "value": "review"
+            },
+            {
+              "label": "职位推荐",
+              "value": "recommend"
+            },
+            {
+              "label": "邮件简历识别",
+              "value": "mail_classify"
+            },
+            {
+              "value": "ai_digest",
+              "label": "AI前沿快递"
+            }
+          ]
+        },
+        {
+          "id": "modelIds",
+          "type": "ZZSelect",
+          "model": "modelIds",
+          "span": 12,
+          "attrs": {
+            "label": "绑定大模型（按选择顺序轮询）",
+            "clearable": true,
+            "filterable": true,
+            "multiple": true,
+            "collapseTags": true,
+            "collapseTagsTooltip": true,
+            "multipleLimit": 16
+          },
+          "options": []
+        },
+        {
+          "id": "description",
+          "type": "ZZInput",
+          "model": "description",
+          "span": 12,
+          "attrs": {
+            "label": "用途说明",
+            "clearable": true,
+            "type": "textarea",
+            "maxlength": 1000
+          }
+        },
+        {
+          "id": "prompt",
+          "type": "ZZInput",
+          "model": "prompt",
+          "span": 24,
+          "attrs": {
+            "label": "提示词（留空采用本类型默认模板）",
+            "clearable": true,
+            "type": "textarea",
+            "maxlength": 16000,
+            "autosize": {
+              "minRows": 8,
+              "maxRows": 18
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "code": [
+      {
+        "required": true,
+        "message": "请填写智能体编号",
+        "trigger": "change"
+      }
+    ],
+    "name": [
+      {
+        "required": true,
+        "message": "请填写智能体名称",
+        "trigger": "change"
+      }
+    ],
+    "kind": [
+      {
+        "required": true,
+        "message": "请填写用途",
+        "trigger": "change"
+      }
+    ]
+  }
+}

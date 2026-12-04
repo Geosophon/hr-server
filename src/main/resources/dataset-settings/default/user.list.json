@@ -1,0 +1,520 @@
+{
+    "form": [
+        {
+            "formItems": [
+                {
+                    "id": "mobile",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "手机号",
+                        "clearable": true,
+                        "placeholder": "请输入手机号"
+                    },
+                    "model": "mobile"
+                },
+                {
+                    "id": "code",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "用户名",
+                        "clearable": true,
+                        "placeholder": "请输入用户名"
+                    },
+                    "model": "code"
+                },
+                {
+                    "id": "password",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "type": "password",
+                        "label": "密码",
+                        "clearable": true,
+                        "placeholder": "至少由8位及以上大写字母、小写字母、数字与特殊符号等4类中3类混合、随机组成",
+                        "show-password": true
+                    },
+                    "model": "password"
+                },
+                {
+                    "id": "rePassword",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "type": "password",
+                        "label": "密码验证",
+                        "clearable": true,
+                        "placeholder": "至少由8位及以上大写字母、小写字母、数字与特殊符号等4类中3类混合、随机组成",
+                        "show-password": true
+                    },
+                    "model": "rePassword"
+                },
+                {
+                    "id": "name",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "姓名",
+                        "clearable": true,
+                        "placeholder": "请输入姓名"
+                    },
+                    "model": "name"
+                },
+                {
+                    "id": "sex",
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "性别",
+                        "clearable": true,
+                        "placeholder": "请选择性别"
+                    },
+                    "model": "sex",
+                    "options": [
+                        {
+                            "label": "女",
+                            "value": 1
+                        },
+                        {
+                            "label": "男",
+                            "value": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "email",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "电子邮件",
+                        "clearable": true,
+                        "placeholder": "请输入电子邮件"
+                    },
+                    "model": "email"
+                },
+                {
+                    "id": "metadataJson",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "type": "textarea",
+                        "rows": 6,
+                        "label": "扩展信息",
+                        "placeholder": "请输入任意合法 JSON"
+                    },
+                    "model": "metadataJson"
+                },
+                {
+                    "id": "status",
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "状态",
+                        "clearable": true,
+                        "placeholder": "请选择状态"
+                    },
+                    "model": "status",
+                    "options": [
+                        {
+                            "label": "待审核",
+                            "value": 0
+                        },
+                        {
+                            "label": "正常",
+                            "value": 1
+                        },
+                        {
+                            "label": "禁用",
+                            "value": -1
+                        },
+                        {
+                            "label": "已驳回",
+                            "value": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "isSys",
+                    "type": "ZZSwitch",
+                    "attrs": {
+                        "label": "系统保留",
+                        "clearable": true,
+                        "active-value": 1,
+                        "inactive-value": 0
+                    },
+                    "model": "isSys"
+                },
+                {
+                    "id": "organizationId",
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "组织",
+                        "clearable": true,
+                        "placeholder": "请选择组织"
+                    },
+                    "model": "organizationId",
+                    "options": []
+                },
+                {
+                    "id": "roleIds",
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "角色",
+                        "multiple": true,
+                        "clearable": true,
+                        "placeholder": "请选择角色"
+                    },
+                    "model": "roleIds",
+                    "options": [],
+                    "datasetId": "role.list",
+                    "fetchType": 2,
+                    "labelField": "roleName",
+                    "valueField": "roleId"
+                }
+            ]
+        }
+    ],
+    "joins": {
+        "cols": [
+            "t1.id",
+            "t1.code",
+            "t1.name",
+            "t1.sex",
+            "t1.mobile",
+            "t1.email",
+            "t1.status",
+            "t1.reject_reason",
+            "t1.online_time",
+            "t1.update_time",
+            "t1.updater_name",
+            "t1.is_sys",
+            "CAST(t1.organization_id AS VARCHAR) AS organization_id",
+            "t1.metadata_json",
+            "t2.application_id",
+            "t2.tenant_id",
+            "t2.id as tenant_user_id",
+            "t3.name as organization_name"
+        ],
+        "joins": [
+            {
+                "type": "LEFT",
+                "alias": "t2",
+                "table": "zz_tenant_application_user",
+                "conditions": "t1.id=t2.user_id"
+            },
+            {
+                "type": "LEFT",
+                "alias": "t3",
+                "table": "zz_organization",
+                "conditions": "t1.organization_id=t3.id"
+            }
+        ]
+    },
+    "order": [
+        "t1.update_time desc"
+    ],
+    "rules": {
+        "code": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            },
+            {
+                "max": 30,
+                "min": 3,
+                "ruleId": "lengthRule",
+                "message": "{key}长度必须在 {min} 到 {max} 之间"
+            },
+            {
+                "ruleId": "uniqueRule",
+                "message": "{key}不能重复"
+            }
+        ],
+        "name": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            }
+        ],
+        "organizationId": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            }
+        ],
+        "email": [
+            {
+                "ruleId": "uniqueRule",
+                "message": "{key}不能重复"
+            }
+        ],
+        "mobile": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            },
+            {
+                "ruleId": "uniqueRule",
+                "message": "{key}不能重复"
+            }
+        ],
+        "password": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            }
+        ],
+        "rePassword": [
+            {
+                "ruleId": "requireRule",
+                "message": "{key}不能为空"
+            }
+        ],
+        "password,rePassword": [
+            {
+                "ruleId": "valueNotEqualRule",
+                "message": "密码和密码验证不同，请重新输入"
+            }
+        ]
+    },
+    "table": {
+        "name": "zz_user",
+        "alias": "t1",
+        "keyFields": [
+            "id"
+        ]
+    },
+    "button": {
+        "btns": [
+            {
+                "btn": {
+                    "buttonId": "detail"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "modify"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "remove"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "audit"
+                }
+            }
+        ]
+    },
+    "columns": [
+        {
+            "field": "id",
+            "fixed": "left",
+            "title": "ID",
+            "width": 70,
+            "visible": false,
+            "resizable": true
+        },
+        {
+            "field": "code",
+            "title": "登录用户名",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "name",
+            "title": "姓名",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "organizationName",
+            "title": "所属组织",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "slot": "sex",
+            "field": "sex",
+            "title": "性别",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "mobile",
+            "title": "手机号",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "email",
+            "title": "电子邮件",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "slot": "status",
+            "field": "status",
+            "title": "状态",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "updaterName",
+            "title": "修改人",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "updateTime",
+            "title": "修改时间",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "slot": "isSys",
+            "field": "isSys",
+            "title": "是否系统保留",
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "tenantUserId",
+            "title": "关联表id",
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "tenantId",
+            "title": "租户Id",
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "applicationId",
+            "title": "应用Id",
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        }
+    ],
+    "conditions": {
+        "join": "and",
+        "items": [
+            {
+                "key": "applicationId",
+                "var": "t2.application_id",
+                "values": [],
+                "compare": 10
+            },
+            {
+                "key": "tenantId",
+                "var": "t2.tenant_id",
+                "values": [],
+                "compare": 10
+            },
+            {
+                "key": "code",
+                "var": "t1.code",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "name",
+                "var": "t1.name",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "organizationId",
+                "var": "t1.organization_id",
+                "values": [],
+                "compare": 10
+            },
+            {
+                "key": "mobile",
+                "var": "t1.mobile",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "email",
+                "var": "t1.email",
+                "values": [],
+                "compare": 50
+            },
+            {
+                "key": "id",
+                "var": "t1.id",
+                "values": [],
+                "compare": 10
+            }
+        ]
+    },
+    "condition-form": [
+        {
+            "formItems": [
+                {
+                    "id": "code",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "账号",
+                        "clearable": true,
+                        "placeholder": "账号"
+                    },
+                    "model": "code"
+                },
+                {
+                    "id": "name",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "姓名",
+                        "clearable": true,
+                        "placeholder": "姓名"
+                    },
+                    "model": "name"
+                },
+                {
+                    "id": "organizationId",
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "组织",
+                        "clearable": true,
+                        "placeholder": "组织"
+                    },
+                    "model": "organizationId",
+                    "options": []
+                },
+                {
+                    "id": "mobile",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "手机号",
+                        "clearable": true,
+                        "placeholder": "手机号"
+                    },
+                    "model": "mobile"
+                },
+                {
+                    "id": "email",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "邮件",
+                        "clearable": true,
+                        "placeholder": "邮件"
+                    },
+                    "model": "email"
+                }
+            ]
+        }
+    ]
+}

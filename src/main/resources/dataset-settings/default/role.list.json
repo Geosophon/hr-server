@@ -1,0 +1,207 @@
+{
+  "datasetId": "list",
+  "modelId": "role",
+  "datasetType": "sql",
+  "datasetDesc": "角色列表",
+  "model": "角色数据模型",
+  "table": {
+    "name": "zz_role",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "t1.*",
+      "t2.id as tenant_role_id",
+      "t2.tenant_id"
+    ],
+    "joins": [
+      {
+        "type": "left",
+        "alias": "t2",
+        "table": "zz_tenant_role",
+        "conditions": [
+          "t1.application_id=t2.application_id",
+          "t1.role_id=t2.role_id"
+        ]
+      }
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "applicationId",
+        "var": "t1.application_id",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "tenantId",
+        "var": "t2.tenant_id",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "id",
+        "var": "t1.id",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "roleId",
+        "var": "t1.role_id",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "roleName",
+        "var": "t1.role_name",
+        "values": [],
+        "compare": 50
+      }
+    ]
+  },
+  "order": [
+    "t1.update_time desc"
+  ],
+  "columns": [
+    {
+      "field": "id",
+      "fixed": "left",
+      "title": "ID",
+      "width": 70,
+      "visible": false,
+      "resizable": true
+    },
+    {
+      "field": "roleId",
+      "title": "角色id",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "roleName",
+      "title": "角色名称",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "tenantRoleId",
+      "title": "关联表id",
+      "visible": false,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "tenantId",
+      "title": "租户Id",
+      "visible": false,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    }
+  ],
+  "button": {
+    "btns": [
+      {
+        "btn": {
+          "buttonId": "detail"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "modify"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "remove"
+        }
+      }
+    ]
+  },
+  "rules": {
+    "roleId": [
+      {
+        "ruleId": "requireRule",
+        "message": "{key}不能为空"
+      },
+      {
+        "max": 30,
+        "min": 3,
+        "ruleId": "lengthRule",
+        "message": "{key}长度必须在 {min} 到 {max} 之间"
+      }
+    ],
+    "roleName": [
+      {
+        "ruleId": "requireRule",
+        "message": "{key}不能为空"
+      }
+    ],
+    "applicationId,roleId": [
+      {
+        "ruleId": "uniqueRule",
+        "message": "{key}已存在，不能重复"
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "roleId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "角色id",
+            "clearable": true,
+            "placeholder": "角色id"
+          },
+          "model": "roleId"
+        },
+        {
+          "id": "roleName",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "角色名称",
+            "clearable": true,
+            "placeholder": "角色名称"
+          },
+          "model": "roleName"
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "roleId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "角色id",
+            "clearable": true,
+            "placeholder": "角色id"
+          },
+          "model": "roleId"
+        },
+        {
+          "id": "roleName",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "角色名称",
+            "clearable": true,
+            "placeholder": "角色名称"
+          },
+          "model": "roleName"
+        }
+      ]
+    }
+  ]
+}

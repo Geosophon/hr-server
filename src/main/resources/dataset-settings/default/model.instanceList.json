@@ -1,0 +1,177 @@
+{
+  "datasetId": "instanceList",
+  "modelId": "model",
+  "datasetType": "sql",
+  "datasetDesc": "获取模型管理名称",
+  "model": "流程模型",
+  "table": {
+    "name": "zz_flow_instance",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "t1.id",
+      "t1.flow_id",
+      "t2.flow_name",
+      "t1.instance_status",
+      "t1.exec_param",
+      "t1.start_time",
+      "t1.end_time",
+      "t1.result",
+      "t1.instance_name",
+      "t1.log_url"
+    ],
+    "joins": [
+      {
+        "type": "left",
+        "alias": "t2",
+        "table": "zz_flow",
+        "conditions": "t1.flow_id = t2.id"
+      }
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "flowName",
+        "var": "t2.flow_name",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "flowId",
+        "var": "t1.flow_id",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "id",
+        "var": "t1.id",
+        "values": [],
+        "compare": 10
+      },
+      {
+        "key": "instanceStatus",
+        "var": "t1.instance_status",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "startTime",
+        "var": "t1.start_time",
+        "values": [],
+        "compare": 50
+      }
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "size": 2000
+  },
+  "order": [
+    "start_time desc"
+  ],
+  "columns": [
+    {
+      "field": "flowId",
+      "title": "模型ID",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": true
+    },
+    {
+      "field": "flowName",
+      "title": "模型名称",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": true
+    },
+    {
+      "field": "id",
+      "title": "任务实例ID",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": true
+    },
+    {
+      "field": "startTime",
+      "title": "触发时间",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": true
+    },
+    {
+      "field": "endTime",
+      "title": "结束时间",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": true
+    },
+    {
+      "field": "founderName",
+      "title": "创建人",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": true
+    },
+    {
+      "field": "instanceStatus",
+      "title": "状态",
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": true
+    }
+  ],
+  "button": {
+    "btns": [
+      {
+        "btn": {
+          "buttonId": "detail"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "modify"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "remove"
+        }
+      }
+    ]
+  },
+  "postProcessors": [
+    {
+      "name": "formatter",
+      "config": {
+        "dictDataType": [
+          {
+            "name": "enumFormatter",
+            "enums": {
+              "1": "矢量数据",
+              "2": "栅格数据",
+              "3": "三维数据",
+              "4": "文件数据"
+            },
+            "default": "无"
+          }
+        ],
+        "isMultiDataTime": [
+          {
+            "name": "enumFormatter",
+            "enums": {
+              "0": "否",
+              "1": "是"
+            },
+            "default": "无"
+          }
+        ]
+      }
+    }
+  ]
+}

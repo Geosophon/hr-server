@@ -1,0 +1,189 @@
+{
+  "table": {
+    "name": "hr_interviewer",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [],
+    "cols": [
+      "t1.id",
+      "t1.employee_id",
+      "t1.employee_name",
+      "t1.enabled",
+      "t1.weekly_limit",
+      "t1.timezone",
+      "t1.revision",
+      "COALESCE((select string_agg(j.title || '（' || j.job_code || '）','、' order by j.title,j.id) from hr_interviewer_job ij join hr_job j on j.id=ij.job_id and j.tenant_id=ij.tenant_id and j.application_id=ij.application_id where ij.interviewer_id=t1.id and ij.tenant_id=t1.tenant_id and ij.application_id=t1.application_id and ij.enabled=true),'') as job_names"
+    ]
+  },
+  "order": [
+    "t1.update_time desc",
+    "t1.id desc"
+  ],
+  "navi": {
+    "page": 1,
+    "pageSize": 20
+  },
+  "columns": [
+    {
+      "field": "employeeName",
+      "title": "面试人员",
+      "width": 160,
+      "visible": true
+    },
+    {
+      "field": "jobNames",
+      "title": "可面试职位",
+      "width": 300,
+      "visible": true
+    },
+    {
+      "field": "weeklyLimit",
+      "title": "每周最多次数",
+      "width": 140,
+      "visible": true
+    },
+    {
+      "field": "enabled",
+      "title": "状态",
+      "width": 100,
+      "visible": true,
+      "slot": "enabled"
+    },
+    {
+      "field": "timezone",
+      "title": "时区",
+      "width": 160,
+      "visible": true
+    },
+    {
+      "field": "revision",
+      "title": "修订号",
+      "width": 90,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "employeeName",
+        "var": "t1.employee_name",
+        "compare": 50,
+        "values": []
+      },
+      {
+        "key": "enabled",
+        "var": "t1.enabled",
+        "compare": 10,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "employeeName",
+          "model": "employeeName",
+          "type": "ZZInput",
+          "span": 12,
+          "attrs": {
+            "label": "面试人员",
+            "clearable": true
+          }
+        },
+        {
+          "id": "enabled",
+          "model": "enabled",
+          "type": "ZZSelect",
+          "span": 12,
+          "attrs": {
+            "label": "状态",
+            "clearable": true
+          },
+          "options": [
+            {
+              "label": "启用",
+              "value": true
+            },
+            {
+              "label": "停用",
+              "value": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "employeeId",
+          "model": "employeeId",
+          "type": "ZZSelect",
+          "span": 12,
+          "attrs": {
+            "label": "面试人员",
+            "filterable": true
+          },
+          "options": []
+        },
+        {
+          "id": "jobIds",
+          "model": "jobIds",
+          "type": "ZZSelect",
+          "span": 12,
+          "attrs": {
+            "label": "可面试职位",
+            "multiple": true,
+            "filterable": true
+          },
+          "options": []
+        },
+        {
+          "id": "weeklyLimit",
+          "model": "weeklyLimit",
+          "type": "ZZNumber",
+          "span": 12,
+          "attrs": {
+            "label": "每周最多面试次数",
+            "min": 1,
+            "max": 30
+          }
+        },
+        {
+          "id": "enabled",
+          "model": "enabled",
+          "type": "ZZSelect",
+          "span": 12,
+          "attrs": {
+            "label": "启用状态"
+          },
+          "options": [
+            {
+              "label": "启用",
+              "value": true
+            },
+            {
+              "label": "停用",
+              "value": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "employeeId": [
+      {
+        "required": true,
+        "message": "请选择面试人员",
+        "trigger": "change"
+      }
+    ]
+  }
+}

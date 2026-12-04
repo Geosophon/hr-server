@@ -1,0 +1,102 @@
+{
+  "datasetId": "getModelNameList",
+  "modelId": "model",
+  "datasetType": "sql",
+  "datasetDesc": "获取模型管理名称",
+  "model": "流程模型",
+  "table": {
+    "name": "zz_flow_model"
+  },
+  "columns": [
+    {
+      "field": "id",
+      "title": "模型id"
+    },
+    {
+      "field": "modelName",
+      "title": "模型名称"
+    },
+    {
+      "field": "modelType",
+      "title": "模型类型"
+    },
+    {
+      "field": "model_sign",
+      "title": "模型标识"
+    }
+  ],
+  "joins": {
+    "cols": [
+      "id",
+      "model_name",
+      "model_sign"
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "modelName",
+        "var": "model_name",
+        "compare": 50
+      }
+    ]
+  },
+  "order": [
+    "update_time desc"
+  ],
+  "button": {
+    "btns": [
+      {
+        "btn": {
+          "buttonId": "detail"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "modify"
+        }
+      },
+      {
+        "btn": {
+          "buttonId": "remove"
+        }
+      }
+    ]
+  },
+  "postProcessors": [
+    {
+      "name": "formatter",
+      "config": {
+        "dictDataType": [
+          {
+            "name": "enumFormatter",
+            "enums": {
+              "1": "矢量数据",
+              "2": "栅格数据",
+              "3": "三维数据",
+              "4": "文件数据"
+            },
+            "default": "无"
+          }
+        ],
+        "isMultiDataTime": [
+          {
+            "name": "enumFormatter",
+            "enums": {
+              "0": "否",
+              "1": "是"
+            },
+            "default": "无"
+          }
+        ]
+      }
+    }
+  ],
+  "isSys": 0,
+  "joinTableArr": [
+    [
+      "zz_flow_model"
+    ]
+  ]
+}

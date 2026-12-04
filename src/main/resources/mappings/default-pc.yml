@@ -1,0 +1,753 @@
+constant.search:
+  transfer:
+  datasets:
+    - "constant.q_list": sql
+
+constant.save:
+  transfer:
+  datasets:
+    - "constant.s_save": sql
+
+constantList.search:
+  datasets:
+    - "constant.list": sql
+    - "constant.type": sql
+
+constantList.detail:
+  datasets:
+    - "constant.list": sql
+
+constantList.increase:
+  datasets:
+    - "constant.list": sql
+
+constantList.modify:
+  datasets:
+    - "constant.list": sql
+
+constantList.remove:
+  datasets:
+    - "constant.list": sql
+
+constantIncrease.search:
+  datasets:
+    - "constant.type": sql
+    - "constant.list": sql
+    - "constant.parent": sql
+
+constantIncrease.increase:
+  datasets:
+    - "constant.list": sql
+
+constantIncrease.modify:
+  datasets:
+    - "constant.list": sql
+
+sso.login:
+  datasets:
+    - "auth.login": bean.login
+
+sso.logout:
+  datasets:
+    - "auth.logout": bean.logout
+
+sso.genCode:
+  datasets:
+    - "auth.genCode": bean.genCode
+
+sso.checkCode:
+  datasets:
+    - "auth.checkCode": bean.checkCode
+
+sso.listTenants:
+  datasets:
+    - "auth.listTenants": bean.listTenants
+
+sso.listTenantsWithApplications:
+  transfer:
+  datasets:
+    - "auth.listTenantsWithApplications": bean.listTenantsWithApplications
+
+sso.listApplicationsWithTenants:
+  datasets:
+    - "auth.listApplicationsWithTenants": bean.listApplicationsWithTenants
+
+sso.switch:
+  datasets:
+    - "auth.switchContext": bean.switchContext
+
+sso.thirdLogin:
+  transfer:
+  datasets:
+    - "auth.thirdLogin": bean.thirdLogin
+
+sso.extLoginPrepare:
+  datasets:
+    - "auth.extLoginPrepare": bean.extLoginPrepare
+
+sso.checkSession:
+  datasets:
+    - "auth.checkSession": bean.checkSession
+
+sso.extLoginMethods:
+  datasets:
+    - "auth.extLoginMethods": bean.extLoginMethods
+
+sso.extLoginCallback:
+  datasets:
+    - "auth.extLoginCallback": bean.extLoginCallback
+
+sso.extLoginPoll:
+  datasets:
+    - "auth.extLoginPoll": bean.extLoginPoll
+
+sso.extBind:
+  datasets:
+    - "auth.extBind": bean.extBind
+
+sso.extUnbind:
+  datasets:
+    - "auth.extUnbind": bean.extUnbind
+
+sso.modify:
+  datasets:
+    - "user.modifyPassword": bean.modifyPassword
+
+dashboard.search:
+  datasets:
+    - "auth.listApplicationsWithTenants": bean.listApplicationsWithTenants
+    - "menu.findMenuTree": bean.findMenuTree
+
+application.search:
+  datasets:
+    - "application.list": sql
+
+application.detail:
+  datasets:
+    - "application.list": sql
+
+application.increase:
+  datasets:
+    - "application.list": sql
+
+application.modify:
+  datasets:
+    - "application.list": sql
+
+application.remove:
+  datasets:
+    - "application.list": sql
+
+database.search:
+  datasets:
+    - "database.list": sql
+
+database.detail:
+  datasets:
+    - "database.list": sql
+
+database.increase:
+  datasets:
+    - "database.list": sql
+
+database.modify:
+  datasets:
+    - "database.list": sql
+
+database.remove:
+  datasets:
+    - "database.list": sql
+
+addModel.increase:
+  datasets:
+    - "model.list": sql
+
+addModel.modify:
+  datasets:
+    - "model.list": sql
+
+dataModel.search:
+  datasets:
+    - "dataModel.list": sql
+
+dataModel.detail:
+  datasets:
+    - "dataModel.list": sql
+
+dataModel.increase:
+  datasets:
+    - "dataModel.list": sql
+
+dataModel.modify:
+  datasets:
+    - "dataModel.list": sql
+
+dataModel.oper001:
+  datasets:
+    - "dataModel.list": sql
+
+dataModel.remove:
+  datasets:
+    - "dataModel.list": sql
+
+dataset.search:
+  datasets:
+    - "dataset.list": sql
+    - "dataModel.list": sql
+
+dataset.detail:
+  datasets:
+    - "dataset.list": sql
+
+dataset.increase:
+  datasets:
+    - "dataset.list": sql
+
+dataset.modify:
+  datasets:
+    - "dataset.list": sql
+
+dataset.remove:
+  datasets:
+    - "dataset.list": sql
+
+datasetIncrease.increase:
+  datasets:
+    - "dataset.list": sql
+
+datasetIncrease.modify:
+  datasets:
+    - "dataset.list": sql
+
+datasetIncrease.oper001:
+  datasets:
+    - "dataset.list": sql
+
+datasetIncrease.search:
+  datasets:
+    - "dataset.list": sql
+    - "constant.list": sql
+    - "dataModel.list": sql
+    - "dataset.tableInfo": bean.tableInfo
+    - "dataset.genRuleConfig": bean.genRuleConfig
+    - "application.list": sql
+    - "dataset.listTables": bean
+
+datasetBinding.search:
+  datasets:
+    - "dataset.bindingList": sql
+    - "dataset.list4Binding": sql
+
+datasetBinding.bind:
+  datasets:
+    - "menuButtonOp.list": sql
+
+datasetBinding.unBind:
+  datasets:
+    - "menuButtonOp.list": sql
+
+busiComponent.search:
+  datasets:
+    - "busiComponent.list": sql
+    - "menu.list": sql
+    - "application.list": sql
+
+busiComponent.detail:
+  datasets:
+    - "busiComponent.list": sql
+
+busiComponent.increase:
+  datasets:
+    - "busiComponent.list": sql
+
+busiComponent.modify:
+  datasets:
+    - "busiComponent.list": sql
+
+busiComponent.remove:
+  datasets:
+    - "busiComponent.list": sql
+
+menuList.search:
+  datasets:
+    - "menu.list": sql
+    - "menu.findMenuTree": bean.findMenuTree
+
+menuList.detail:
+  datasets:
+    - "menu.list": sql
+
+menuList.increase:
+  datasets:
+    - "menu.list": sql
+
+menuList.modify:
+  datasets:
+    - "menu.list": sql
+
+menuList.remove:
+  datasets:
+    - "menu.save": bean.save
+
+menuIncrease.search:
+  datasets:
+    - "menu.findMenuTree": bean.findMenuTree
+    - "button.list": sql
+    - "busiComponent.list": sql
+    - "menu.menuButtonList": sql
+    - "menu.findByParent": bean.findByParent
+    - "application.list": sql
+    - "menu.list": sql
+    - "menu.findMenuButtons": bean.findMenuButtons
+
+menuIncrease.increase:
+  datasets:
+    - "menu.save": bean.save
+
+menuIncrease.modify:
+  datasets:
+    - "menu.save": bean.save
+
+menuIncrease.remove:
+  datasets:
+    - "menu.save": bean.save
+
+menuDetail.search:
+  datasets:
+    - "dataset.list": sql
+    - "menu.findMenuTree": bean.findMenuTree
+    - "menuButtonOp.list": sql
+    - "button.list": sql
+    - "menuButton.list": sql
+
+menuDetail.increase:
+  datasets:
+    - "dataset.list": sql
+    - "menuButtonOp.list": sql
+    - "menuButton.list": sql
+
+menuDetail.modify:
+  datasets:
+    - "menuButton.list": sql
+
+menuDetail.remove:
+  datasets:
+    - "menuButtonOp.list": sql
+    - "menuButton.list": sql
+
+buttonList.search:
+  datasets:
+    - "button.list": sql
+
+buttonList.detail:
+  datasets:
+    - "button.list": sql
+
+buttonList.increase:
+  datasets:
+    - "button.list": sql
+
+buttonList.modify:
+  datasets:
+    - "button.list": sql
+
+buttonList.remove:
+  datasets:
+    - "button.list": sql
+    - "menuButton.removeByButtonId": sql
+    - "menuButtonOp.removeByButtonId": sql
+
+permission.search:
+  datasets:
+    - "permission.list": bean.list
+    - "role.list": sql
+
+permission.modify:
+  datasets:
+    - "permission.modify": bean.modify
+
+permission.oper001:
+  datasets:
+    - "role.roleScript": bean.roleScript
+
+tenantApplication.search:
+  datasets:
+    - "application.list": sql
+    - "tenant.list": sql
+    - "permission.list": bean.list
+    - "database.listValid": sql
+    - "application.listTenantApplication": sql
+    - "permission.listTenantPermission": bean.listTenantPermission
+
+tenantApplication.increase:
+  datasets:
+    - "application.listTenantApplication": sql
+
+tenantApplication.modify:
+  datasets:
+    - "permission.modify": bean.modify
+    - "permission.modifyTenantPermission": bean.modifyTenantPermission
+    - "application.listTenantApplication": sql
+
+tenantApplication.remove:
+  datasets:
+    - "permission.removeTenantApplication": bean.removeTenantApplication
+    - "application.listTenantApplication": sql
+    - "tenant.listTenantUser": sql
+    - "tenant.listTenantUserRole": sql
+    - "permission.list": bean.list
+    - "tenant.listTenantPermission": sql
+    - "tenant.listTenantUserPermission": sql
+
+roleList.search:
+  datasets:
+    - "role.list": sql
+    - "role.roleScript": bean.roleScript
+
+roleList.remove:
+  datasets:
+    - "role.list": sql
+    - "role.tenantRoles": sql
+    - "role.roleScript": bean.roleScript
+
+roleIncrease.search:
+  datasets:
+    - "role.list": sql
+
+roleIncrease.increase:
+  datasets:
+    - "role.list": sql
+    - "role.tenantRoles": sql
+
+roleIncrease.modify:
+  datasets:
+    - "role.list": sql
+
+tenant.search:
+  datasets:
+    - "tenant.list": sql
+
+tenant.detail:
+  datasets:
+    - "tenant.list": sql
+
+tenant.increase:
+  datasets:
+    - "tenant.list": sql
+
+tenant.modify:
+  datasets:
+    - "tenant.list": sql
+
+tenant.remove:
+  datasets:
+    - "tenant.list": sql
+
+userIncrease.increase:
+  datasets:
+    - "user.save": bean.save
+
+userIncrease.modify:
+  datasets:
+    - "user.save": bean.save
+
+userIncrease.search:
+  datasets:
+    - "user.list": sql
+    - "user.searchExisting": bean.searchExisting
+    - "role.list": sql
+    - "userRole.list": sql
+    - "organization.tree": bean.platformTree
+
+userIncrease.oper001:
+  datasets:
+    - "role.roleScript": bean.roleScript
+
+userIncrease.remove:
+  datasets:
+    - "userRole.list": sql
+
+userList.search:
+  datasets:
+    - "user.list": sql
+    - "organization.tree": bean.platformTree
+
+userList.oper001:
+  datasets:
+    - "user.resetPassword": bean.resetPassword
+
+userList.remove:
+  datasets:
+    - "user.list": sql
+
+applicationRegister.search:
+  datasets:
+    - "application.list": sql
+    - "thirdApplication.thirdApplicationScript": bean
+
+applicationRegister.detail:
+  datasets:
+    - "thirdApplication.thirdApplicationScript": bean
+
+applicationRegister.increase:
+  datasets:
+    - "thirdApplication.thirdApplicationScript": bean
+
+applicationRegister.modify:
+  datasets:
+    - "thirdApplication.thirdApplicationScript": bean
+
+applicationRegister.remove:
+  datasets:
+    - "thirdApplication.thirdApplicationScript": bean
+
+thirdApplicationApiAuth.search:
+  datasets:
+    - "thirdApplicationApiAuth.search": bean
+
+thirdApplicationApiAuth.save:
+  datasets:
+    - "thirdApplicationApiAuth.save": bean.save
+
+thirdApplicationApiAuth.check:
+  datasets:
+    - "thirdApplicationApiAuth.check": bean.check
+
+applicationProvider.search:
+  datasets:
+    - "applicationProvider.search": bean
+
+applicationProvider.save:
+  datasets:
+    - "applicationProvider.save": bean.save
+
+applicationProvider.detail:
+  datasets:
+    - "applicationProvider.detail": bean.detail
+
+applicationProviderAuth.search:
+  datasets:
+    - "applicationProviderAuth.search": bean
+
+applicationProviderAuth.save:
+  datasets:
+    - "applicationProviderAuth.save": bean.save
+
+applicationProviderAuth.check:
+  datasets:
+    - "applicationProviderAuth.check": bean.check
+
+defaultMigration.diagnose:
+  datasets:
+    - "defaultMigration.diagnose": bean
+
+databaseConfig.resolve:
+  datasets:
+    - "databaseConfig.resolve": bean
+
+auth.buttonConfig:
+  datasets:
+    - "auth.buttonConfig": bean
+
+buttonConfig.resolve:
+  datasets:
+    - "auth.buttonConfig": bean
+
+modelArrange.search:
+  datasets:
+    - "model.arrangeList": sql
+
+modelArrange.remove:
+  datasets:
+    - "model.arrangeList": sql
+
+modelArrangeIncrease.search:
+  datasets:
+    - "model.getModelNameList": sql
+    - "model.getModelById": sql
+    - "model.getNextPreModel": sql
+
+modelArrangeIncrease.increase:
+  datasets:
+    - "model.addFlow": script.flow
+
+modelArrangeIncrease.modify:
+  datasets:
+    - "model.getModelNameList": sql
+
+modelManager.detail:
+  datasets:
+    - "model.list": sql
+
+modelManager.modify:
+  datasets:
+    - "model.list": sql
+    - "category.categoryOp": bean
+
+modelManager.remove:
+  datasets:
+    - "model.list": sql
+    - "category.categoryOp": bean
+
+modelManager.save:
+  datasets:
+    - "category.categoryOp": bean
+
+modelManager.search:
+  datasets:
+    - "model.list": sql
+    - "constant.list": sql
+    - "category.categoryOp": bean
+    - "model.modelOp": bean
+    - "modelNew.modelOpNew": bean
+
+modelManagerNew.detail:
+  datasets:
+    - "modelNew.modelOpNew": bean
+
+modelManagerNew.increase:
+  datasets:
+    - "category.categoryOp": bean
+    - "modelNew.modelOpNew": bean
+
+modelManagerNew.modify:
+  datasets:
+    - "category.categoryOp": bean
+    - "modelNew.modelOpNew": bean
+
+modelManagerNew.remove:
+  datasets:
+    - "category.categoryOp": bean
+    - "modelNew.modelOpNew": bean
+
+modelManagerNew.search:
+  datasets:
+    - "category.categoryOp": bean
+    - "modelNew.modelOpNew": bean
+
+modelArrangeEditor.detail:
+  transfer:
+    to: default.pc.modelManagerNew.detail
+
+modelArrangeEditor.increase:
+  transfer:
+    to: default.pc.modelManagerNew.increase
+
+modelArrangeEditor.modify:
+  transfer:
+    to: default.pc.modelManagerNew.modify
+
+modelArrangeEditor.remove:
+  transfer:
+    to: default.pc.modelManagerNew.remove
+
+modelArrangeEditor.search:
+  transfer:
+    to: default.pc.modelManagerNew.search
+
+taskInstance.search:
+  datasets:
+    - "model.instanceList": sql
+    - "instance.instanceOp": bean
+
+taskInstance.detail:
+  datasets:
+    - "instance.instanceOp": bean
+
+taskInstance.log:
+  datasets:
+    - "instance.instanceOp": bean
+
+taskInstance.retry:
+  datasets:
+    - "instance.instanceOp": bean
+
+taskInstance.stop:
+  datasets:
+    - "instance.instanceOp": bean
+
+# 示例：带 transfer 跳转的入口。
+# 业务语义为「取消编辑返回菜单列表」：执行完 datasets 后跳转到目标 menuList.detail 入口。
+# 这条样本用于覆盖设计文档 checklist 中的「非空 transfer 场景」断言。
+
+menuList.cancel:
+  transfer:
+    to: default.pc.menuList.detail
+
+# 示例：顺序执行多个数据集的入口 (mode: SERIAL)。
+# 业务语义为「加载菜单详情并预取其按钮列表」：router 严格按 datasets 声明顺序执行，
+# 前一个数据集的结果可被后一个通过 Context.getResult() 引用。
+# 这条样本用于覆盖设计文档 checklist 中的「多 datasets 顺序执行」断言。
+
+menuList.detailWithButtons:
+  mode: SERIAL
+  datasets:
+    - "menu.list": sql
+    - "button.list": sql
+
+auth.init:
+  datasets:
+    - "auth.init": bean
+
+id.search:
+  datasets:
+    - "common.id": bean
+
+roleList.modify:
+  datasets:
+    - "role.roleScript": bean.roleScript
+
+userList.audit:
+  datasets:
+    - "user.audit": bean.audit
+
+organization.search:
+  datasets:
+    - "organization.tree": bean.tree
+    - "organization.members": bean.members
+
+organization.increase:
+  datasets:
+    - "organization.save": bean.save
+
+organization.modify:
+  datasets:
+    - "organization.save": bean.save
+    - "organization.move": bean.move
+    - "organization.toggleStatus": bean.toggleStatus
+
+organization.remove:
+  datasets:
+    - "organization.remove": bean.remove
+
+positionList.search:
+  datasets:
+    - "position.list": bean.list
+
+positionList.increase:
+  datasets:
+    - "position.save": bean.save
+
+positionList.modify:
+  datasets:
+    - "position.save": bean.save
+
+positionList.remove:
+  datasets:
+    - "position.remove": bean.remove
+
+rankList.search:
+  datasets:
+    - "rank.list": bean.list
+
+rankList.increase:
+  datasets:
+    - "rank.save": bean.save
+
+rankList.modify:
+  datasets:
+    - "rank.save": bean.save
+
+rankList.remove:
+  datasets:
+    - "rank.remove": bean.remove

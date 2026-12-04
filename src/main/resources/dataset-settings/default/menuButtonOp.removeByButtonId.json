@@ -1,0 +1,19 @@
+{
+  "datasetId": "removeByButtonId",
+  "modelId": "menuButtonOp",
+  "datasetType": "sql",
+  "datasetDesc": "级联删除专用",
+  "model": "菜单按钮Op数据模型",
+  "table": {
+    "name": "zz_menu_button_op",
+    "alias": "",
+    "keyFields": [
+      "button_id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  }
+}

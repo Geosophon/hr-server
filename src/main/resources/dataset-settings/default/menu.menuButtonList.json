@@ -1,0 +1,797 @@
+{
+  "datasetId": "menuButtonList",
+  "modelId": "menu",
+  "datasetType": "sql",
+  "datasetDesc": "菜单按钮绑定列表",
+  "model": "菜单模型",
+  "table": {
+    "name": "zz_menu_button",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "t1.id",
+      "t1.menu_id",
+      "t1.button_id",
+      "t1.model_id",
+      "t1.ops",
+      "t1.label",
+      "t1.title",
+      "t1.event",
+      "t1.icon",
+      "t1.idx",
+      "t1.style",
+      "t1.bg_color",
+      "t1.color",
+      "t1.open_type",
+      "t1.open_modal",
+      "t1.open_menu_id",
+      "t1.open_menu_path",
+      "t1.is_hidden",
+      "t1.always_show",
+      "t1.seq",
+      "t1.type",
+      "t1.size",
+      "t1.plain",
+      "t1.round",
+      "t1.circle",
+      "t1.is_info",
+      "t1.info_title",
+      "t1.info",
+      "t1.op",
+      "t1.display_position",
+      "t1.text",
+      "t1.link",
+      "t1.icon_right",
+      "t1.p_menu_id",
+      "t1.p_button_id",
+      "t1.p_application_id",
+      "t1.display_position",
+      "t2.menu_name as menu_name",
+      "t2.application_id as application_id",
+      "t3.button_name",
+      "t3.button_label"
+    ],
+    "joins": [
+      {
+        "type": "inner",
+        "alias": "t2",
+        "table": "zz_menu",
+        "conditions": [
+          "t1.menu_id = t2.menu_id",
+          "t1.application_id = t2.application_id"
+        ]
+      },
+      {
+        "type": "LEFT",
+        "alias": "t3",
+        "table": "zz_button",
+        "conditions": [
+          "t1.button_id = t3.button_id",
+          "t1.application_id = t3.application_id"
+        ]
+      }
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "applicationId",
+        "var": "t1.application_id",
+        "join": "and",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "menuId",
+        "var": "t1.menu_id",
+        "join": "and",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "menuName",
+        "var": "t2.menu_name",
+        "join": "and",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "buttonId",
+        "var": "t1.button_id",
+        "join": "and",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "buttonLabel",
+        "var": "t3.button_label",
+        "join": "and",
+        "values": [],
+        "compare": 50
+      }
+    ]
+  },
+  "columns": [
+    {
+      "field": "id",
+      "width": 80,
+      "visible": false,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "menuId",
+      "fixed": "left",
+      "title": "菜单编号",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "buttonId",
+      "fixed": "left",
+      "title": "按钮编号",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "menuName",
+      "title": "菜单名称",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "applicationId",
+      "title": "所属应用",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "label",
+      "title": "标签",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "event",
+      "title": "事件",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "seq",
+      "title": "显示顺序",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "icon",
+      "title": "左侧图标",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "iconRight",
+      "title": "右侧图标",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "idx",
+      "title": "索引",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "style",
+      "title": "样式",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "bgColor",
+      "title": "背景色",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "color",
+      "title": "字体色",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "type",
+      "title": "按钮类型",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "size",
+      "title": "尺寸",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "plain",
+      "title": "是否朴素",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "round",
+      "title": "是否圆角",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "circle",
+      "title": "是否圆形",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "openType",
+      "title": "打开方式",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "openModal",
+      "title": "弹窗配置",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "openMenuId",
+      "title": "跳转菜单",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "title",
+      "title": "跳转页签",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "openMenuPath",
+      "title": "跳转路由",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "isHidden",
+      "title": "是否隐藏",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "alwaysShow",
+      "title": "总是显示",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "isInfo",
+      "title": "是否提示",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "infoTitle",
+      "title": "提示标题",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "info",
+      "title": "提示内容",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "pMenuId",
+      "title": "授权方菜单号",
+      "width": 120,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "pButtonId",
+      "title": "授权方按钮号",
+      "width": 120,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "pApplicationId",
+      "title": "授权方应用编号",
+      "width": 150,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    },
+    {
+      "field": "displayPosition",
+      "title": "显示位置",
+      "width": 100,
+      "visible": true,
+      "sortable": true,
+      "resizable": true,
+      "show-overflow": "ellipsis"
+    }
+  ],
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "menuId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "菜单号",
+            "clearable": true,
+            "placeholder": "菜单号"
+          },
+          "model": "menuId"
+        },
+        {
+          "id": "menuName",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "菜单名称",
+            "clearable": true,
+            "placeholder": "菜单名称"
+          },
+          "model": "menuName"
+        },
+        {
+          "id": "buttonId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮编号",
+            "clearable": true,
+            "placeholder": "按钮编号"
+          },
+          "model": "buttonId"
+        },
+        {
+          "id": "buttonLabel",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮标签",
+            "clearable": true,
+            "placeholder": "按钮标签"
+          },
+          "model": "buttonLabel"
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "id",
+          "type": "ZZNumber",
+          "model": "id",
+          "isHidden": 0
+        },
+        {
+          "id": "menuId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "菜单id",
+            "placeholder": "菜单id"
+          },
+          "model": "menuId",
+          "isHidden": 0
+        },
+        {
+          "id": "buttonId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "操作按钮id",
+            "placeholder": "操作按钮id"
+          },
+          "model": "buttonId",
+          "isHidden": 0
+        },
+        {
+          "id": "modelId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "数据模型id",
+            "placeholder": "数据模型id"
+          },
+          "model": "modelId",
+          "isHidden": 0
+        },
+        {
+          "id": "ops",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "数据集操作权限/后台操作urls",
+            "placeholder": "数据集操作权限/后台操作urls"
+          },
+          "model": "ops",
+          "isHidden": 0
+        },
+        {
+          "id": "label",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "自定义按钮标签",
+            "placeholder": "自定义按钮标签"
+          },
+          "model": "label",
+          "isHidden": 0
+        },
+        {
+          "id": "title",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "跳转页签标签",
+            "placeholder": "跳转页签标签"
+          },
+          "model": "title",
+          "isHidden": 0
+        },
+        {
+          "id": "event",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "自定义按钮事件",
+            "placeholder": "自定义按钮事件"
+          },
+          "model": "event",
+          "isHidden": 0
+        },
+        {
+          "id": "icon",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "自定义按钮图标",
+            "placeholder": "自定义按钮图标"
+          },
+          "model": "icon",
+          "isHidden": 0
+        },
+        {
+          "id": "idx",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "按钮索引",
+            "placeholder": "按钮索引"
+          },
+          "model": "idx",
+          "isHidden": 0
+        },
+        {
+          "id": "style",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮样式",
+            "placeholder": "按钮样式"
+          },
+          "model": "style",
+          "isHidden": 0
+        },
+        {
+          "id": "bgColor",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "背景色",
+            "placeholder": "背景色"
+          },
+          "model": "bgColor",
+          "isHidden": 0
+        },
+        {
+          "id": "color",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "字体色",
+            "placeholder": "字体色"
+          },
+          "model": "color",
+          "isHidden": 0
+        },
+        {
+          "id": "openType",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "打开方式,2-弹窗,1-跳转",
+            "placeholder": "打开方式,2-弹窗,1-跳转"
+          },
+          "model": "openType",
+          "isHidden": 0
+        },
+        {
+          "id": "openModal",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "弹窗打开的配置",
+            "placeholder": "弹窗打开的配置"
+          },
+          "model": "openModal",
+          "isHidden": 0
+        },
+        {
+          "id": "openMenuId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "跳转的菜单id",
+            "placeholder": "跳转的菜单id"
+          },
+          "model": "openMenuId",
+          "isHidden": 0
+        },
+        {
+          "id": "openMenuPath",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "跳转的菜单路由",
+            "placeholder": "跳转的菜单路由"
+          },
+          "model": "openMenuPath",
+          "isHidden": 0
+        },
+        {
+          "id": "isHidden",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "是否隐藏",
+            "placeholder": "是否隐藏"
+          },
+          "model": "isHidden",
+          "isHidden": 0
+        },
+        {
+          "id": "alwaysShow",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "总是显示",
+            "placeholder": "总是显示"
+          },
+          "model": "alwaysShow",
+          "isHidden": 0
+        },
+        {
+          "id": "seq",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "显示顺序",
+            "placeholder": "显示顺序"
+          },
+          "model": "seq",
+          "isHidden": 0
+        },
+        {
+          "id": "type",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "按钮类型",
+            "placeholder": "按钮类型"
+          },
+          "model": "type",
+          "isHidden": 0
+        },
+        {
+          "id": "size",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "尺寸：medium / small / mini",
+            "placeholder": "尺寸：medium / small / mini"
+          },
+          "model": "size",
+          "isHidden": 0
+        },
+        {
+          "id": "plain",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "是否朴素",
+            "placeholder": "是否朴素"
+          },
+          "model": "plain",
+          "isHidden": 0
+        },
+        {
+          "id": "round",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "是否圆角",
+            "placeholder": "是否圆角"
+          },
+          "model": "round",
+          "isHidden": 0
+        },
+        {
+          "id": "circle",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "是否圆形",
+            "placeholder": "是否圆形"
+          },
+          "model": "circle",
+          "isHidden": 0
+        },
+        {
+          "id": "isInfo",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "是否需要提示",
+            "placeholder": "是否需要提示"
+          },
+          "model": "isInfo",
+          "isHidden": 0
+        },
+        {
+          "id": "infoTitle",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "提示标题",
+            "placeholder": "提示标题"
+          },
+          "model": "infoTitle",
+          "isHidden": 0
+        },
+        {
+          "id": "info",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "提示内容",
+            "placeholder": "提示内容"
+          },
+          "model": "info",
+          "isHidden": 0
+        },
+        {
+          "id": "op",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "button对应的op",
+            "placeholder": "button对应的op"
+          },
+          "model": "op",
+          "isHidden": 0
+        },
+        {
+          "id": "pMenuId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "授权方菜单号",
+            "placeholder": "授权方菜单号"
+          },
+          "model": "pMenuId",
+          "isHidden": 0
+        },
+        {
+          "id": "pButtonId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "授权方按钮号",
+            "placeholder": "授权方按钮号"
+          },
+          "model": "pButtonId",
+          "isHidden": 0
+        },
+        {
+          "id": "pApplicationId",
+          "type": "ZZInput",
+          "attrs": {
+            "label": "授权方应用编号",
+            "placeholder": "授权方应用编号"
+          },
+          "model": "pApplicationId",
+          "isHidden": 0
+        },
+        {
+          "id": "displayPosition",
+          "type": "ZZSwitch",
+          "attrs": {
+            "label": "显示位置：0 无位置，1-界面，2-table",
+            "placeholder": "显示位置：0 无位置，1-界面，2-table"
+          },
+          "model": "displayPosition",
+          "isHidden": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+server:
+  port: 38083
+  context-path: /hr/hr-server
+  request:
+    maxBodySize: 22MB
+    maxFileSize: 21MB
+
+solon:
+  app:
+    name: hr-server
+    group: mixed
+  env: dev
+
+dubbo:
+  application:
+    name: ${solon.app.name}
+    logger: slf4j
+    qos-enable: false
+  registry:
+    address: N/A
+  consumer:
+    scope: local
+  protocol:
+    port: 22224
+
+solon.logging:
+  appender:
+    console:
+      level: INFO
+    file:
+      async: true
+      level: INFO
+      name: ./logs/${solon.app.name}.log
+      max-history: 7
+      max-file-size: 10MB
+
+zz.platform.sd:
+  name: hr-server
+  session:
+    expire: 60
+    unit: 4 # ChronoUnit.MINUTES：平台会话有效期 1 小时
+  providers:
+    hr:
+      mode: local
+      application-id: hr
+      client-id: qw
+      tenant-id: zz
+      # 需要让其他 platform-sd 服务远程调用本应用时取消注释
+      # remote:
+      #   enabled: true
+      #   auth-type: hmac
+      #   credential-provider-id: default
+      #   credential-cache-seconds: 60
+    hr-h5:
+      mode: local
+      application-id: hr
+      client-id: h5
+      tenant-id: zz
+    hr-service:
+      mode: local
+      application-id: hr
+      client-id: service
+      tenant-id: zz
+    default:
+      mode: local
+      application-id: default
+      client-id: pc
+      auth-type: none
+  default-platform:
+    mode: MIXED
+    application-id: default
+    client-id: pc
+    default-provider-id: default
+  mapping:
+    default-routes:
+      enabled: true
+      application-id: default
+      client-id: pc
+      routes:
+        - sso.login
+        - sso.logout
+        - sso.genCode
+        - sso.checkCode
+        - sso.listTenants
+        - sso.listApplicationsWithTenants
+        - sso.switch
+        - sso.checkSession
+        - sso.modify
+        - sso.extLoginPrepare
+        - sso.extLoginCallback
+        - sso.extLoginPoll
+        - sso.extLoginMethods
+        - sso.extBind
+        - sso.extUnbind
+        - auth.init
+        - id.search
+  redis:
+    enabled: true
+  auth:
+    sso-config:
+      excludes:
+        - /hr/h5/candidateRtc/prepareCapture
+        - /hr/h5/candidateRtc/captureTasks
+        - /hr/h5/candidateRtc/leave
+        - /hr/h5/candidateRtc/joinToken
+        - /hr/h5/candidateRtc/wait
+        - /hr/h5/candidateRtc/status
+        - /hr/h5/candidateRtc/prepare
+        - /rtc/internal/claim
+        - /rtc/internal/event
+        - /rtc/webhook
+        - /hr/h5/candidateAuth/methods
+        - /hr/h5/candidateAuth/captcha
+        - /hr/h5/candidateAuth/send
+        - /hr/h5/candidateAuth/login
+    auth-config:
+      excludes:
+        - userProfile/detail
+        - resumeShareView/mine
+        - resumeShareView/revoke
+        # Session remains mandatory; the Dataset checks active membership and copy ownership.
+        - aiDigestView/detail
+        - meetingCopyView/detail
+        - evaluationCopyView/detail
+        - evaluationCopyView/download
+    ext-login:
+      enabled: true
+      credential-key: ${ZZ_EXT_CREDENTIAL_KEY:}
+      credential-key-id: ${ZZ_EXT_CREDENTIAL_KEY_ID:env-v1}
+      providers:
+        wecom:
+          enabled: true
+        wechat-mp:
+          enabled: true
+
+# Trusted public recruitment scope; never selected from request headers.
+hr.recruitment:
+  tenant-id: zz
+
+# API/通知继续精确使用原 HR 应用，不受新增环境登录配置影响。
+hr.wecom.application-client-code: hr
+# Blank selects the environment default: dev=false, test/prod=true. Restart after changing.
+hr.wecom.api-enabled: ${HR_WECOM_API_ENABLED:}
+# Public HR page URL; independent of the API application's authentication callback.
+# Employee notifications use the deployed HR management entry, including dev/test senders.
+hr.notify.employee-base-url: ${HR_EMPLOYEE_BASE_URL:https://www.example.invalid/hr/hr-qw/}
+
+# Reference the platform account; AppSecret remains in its encrypted credential store.
+hr.wechat.connection-code: ${HR_WECHAT_CONNECTION_CODE:E5G7A4}
+hr.wechat.client-code: ${HR_WECHAT_CLIENT_CODE:E5G7A4_account}
+hr.wechat.public-origin: ${HR_WECHAT_PUBLIC_ORIGIN:https://www.example.invalid}
+hr.wechat.web-base-url: ${HR_CANDIDATE_BASE_URL:https://www.example.invalid/hr/hr-h5}
+
+# Machine callback client is not an employee or candidate identity.
+
+# Local rollout/forward-repair switch; preserves published job browsing.
+hr.recruitment.enabled: true
+
+# Capture is enabled by default; each mailbox connection has its own enable switch.
+hr.mail-capture.enabled: ${HR_MAIL_CAPTURE_ENABLED:true}
+hr.mail-capture.allowed-hosts: ${HR_MAIL_CAPTURE_ALLOWED_HOSTS:imap.exmail.qq.com}
+
+# Fixed delay after each background poll completes; positive integer seconds, applied on restart.
+hr.agent-queue.enabled: ${HR_AGENT_QUEUE_ENABLED:true}
+hr.offer.documents.enabled: ${HR_OFFER_DOCUMENTS_ENABLED:true}
+hr.agent-queue.interval-seconds: ${HR_AGENT_QUEUE_INTERVAL_SECONDS:5}
+hr.agent-operation.interval-seconds: ${HR_AGENT_OPERATION_INTERVAL_SECONDS:10}
+hr.mail-capture.interval-seconds: ${HR_MAIL_CAPTURE_INTERVAL_SECONDS:10}
+hr.offer.documents.interval-seconds: ${HR_OFFER_DOCUMENTS_INTERVAL_SECONDS:3}
+hr.worker.interval-seconds: ${HR_WORKER_INTERVAL_SECONDS:30}
+hr.worker.rtc-only: ${HR_WORKER_RTC_ONLY:false}
+
+# New automatic meetings use the platform WeCom connection. External sends require an HR confirmation.
+hr.meeting.enabled: ${HR_MEETING_ENABLED:false}
+
+# Candidate identity: choose exactly one method; restart after changing.
+hr.candidate.auth-mode: ${HR_CANDIDATE_AUTH_MODE:sms}
+
+# Apply evaluation_copy_migration before enabling the copy entry in an existing environment.
+hr.evaluation-copy.enabled: ${HR_EVALUATION_COPY_ENABLED:true}
+
+# LiveKit is an additional channel. Existing meeting configuration remains unchanged.
+hr.livekit.enabled: ${HR_LIVEKIT_ENABLED:false}
+hr.livekit.join-enabled: ${HR_LIVEKIT_JOIN_ENABLED:true}
+# Only dev/test may disable the appointment time window for local media tests.
+hr.livekit.enforce-schedule-window: ${HR_LIVEKIT_ENFORCE_SCHEDULE_WINDOW:true}
+hr.livekit.capture-enabled: ${HR_LIVEKIT_CAPTURE_ENABLED:true}
+hr.livekit.url: ${HR_LIVEKIT_URL:}
+# Optional browser endpoint; the backend SDK and transcriber keep using hr.livekit.url.
+hr.livekit.client-url: ${HR_LIVEKIT_CLIENT_URL:}
+hr.livekit.api-key: ${HR_LIVEKIT_API_KEY:}
+hr.livekit.api-secret: ${HR_LIVEKIT_API_SECRET:}
+hr.livekit.candidate-entry: ${HR_LIVEKIT_CANDIDATE_ENTRY:}
+hr.livekit.employee-entry: ${HR_LIVEKIT_EMPLOYEE_ENTRY:}
+hr.livekit.mobile-entry: ${HR_LIVEKIT_MOBILE_ENTRY:}
+hr.rtcTranscription.enabled: ${HR_RTC_TRANSCRIPTION_ENABLED:false}
+hr.rtcTranscription.callback-key: ${HR_RTC_TRANSCRIPTION_CALLBACK_KEY:}
+
+# Resume sharing is enabled by default; deployments may explicitly disable it.
+hr.resume-share.enabled: ${HR_RESUME_SHARE_ENABLED:true}
+# Explicit environment-specific backend prefix, distinct from the employee app.
+hr.resume-share.public-base-url: ${HR_RESUME_SHARE_PUBLIC_BASE_URL:}
+
+# Requires additive migration, saved settings and a published ai_digest agent.
+hr.ai-digest.enabled: ${HR_AI_DIGEST_ENABLED:true}
+
+# Enable after the additive screening evolution migration and menu authorization.
+hr.screening-evolution.enabled: ${HR_SCREENING_EVOLUTION_ENABLED:false}

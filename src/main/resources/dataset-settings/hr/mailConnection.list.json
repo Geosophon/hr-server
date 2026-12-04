@@ -1,0 +1,251 @@
+{
+  "table": {
+    "name": "hr_mail_connection",
+    "alias": "t1",
+    "keyFields": [
+      "id"
+    ]
+  },
+  "joins": {
+    "joins": [],
+    "cols": [
+      "t1.id",
+      "t1.name",
+      "t1.email",
+      "t1.folder",
+      "t1.owner_id",
+      "t1.enabled",
+      "t1.revision",
+      "t1.health",
+      "t1.error_code",
+      "t1.last_sync_at",
+      "t1.tested_revision"
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "pageSize": 20
+  },
+  "order": [
+    "t1.id desc"
+  ],
+  "columns": [
+    {
+      "field": "name",
+      "title": "连接名称",
+      "minWidth": 120,
+      "visible": true
+    },
+    {
+      "field": "email",
+      "title": "采集邮箱",
+      "minWidth": 120,
+      "visible": true
+    },
+    {
+      "field": "folder",
+      "title": "文件夹",
+      "minWidth": 120,
+      "visible": true
+    },
+    {
+      "field": "enabled",
+      "title": "启用",
+      "minWidth": 120,
+      "visible": true
+    },
+    {
+      "field": "health",
+      "title": "连接状态",
+      "minWidth": 120,
+      "visible": true
+    },
+    {
+      "field": "lastSyncAt",
+      "title": "最近处理",
+      "minWidth": 120,
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "items": [
+      {
+        "key": "name",
+        "var": "t1.name",
+        "compare": 50,
+        "values": []
+      }
+    ]
+  },
+  "condition-form": [
+    {
+      "formItems": [
+        {
+          "id": "name",
+          "type": "ZZInput",
+          "model": "name",
+          "span": 12,
+          "attrs": {
+            "label": "连接名称"
+          }
+        }
+      ]
+    }
+  ],
+  "form": [
+    {
+      "formItems": [
+        {
+          "id": "name",
+          "type": "ZZInput",
+          "model": "name",
+          "span": 12,
+          "attrs": {
+            "label": "连接名称",
+            "maxlength": 120
+          }
+        },
+        {
+          "id": "email",
+          "type": "ZZInput",
+          "model": "email",
+          "span": 12,
+          "attrs": {
+            "label": "邮箱地址",
+            "maxlength": 254
+          }
+        },
+        {
+          "id": "host",
+          "type": "ZZInput",
+          "model": "host",
+          "span": 12,
+          "attrs": {
+            "label": "IMAP服务器",
+            "maxlength": 254
+          }
+        },
+        {
+          "id": "port",
+          "type": "ZZNumber",
+          "model": "port",
+          "span": 12,
+          "attrs": {
+            "label": "TLS端口",
+            "min": 993,
+            "max": 993
+          }
+        },
+        {
+          "id": "folder",
+          "type": "ZZInput",
+          "model": "folder",
+          "span": 12,
+          "attrs": {
+            "label": "采集文件夹",
+            "maxlength": 255
+          }
+        },
+        {
+          "id": "ownerId",
+          "type": "ZZSelect",
+          "model": "ownerId",
+          "span": 12,
+          "attrs": {
+            "label": "采集负责人"
+          },
+          "options": []
+        },
+        {
+          "id": "captureMode",
+          "type": "ZZSelect",
+          "model": "captureMode",
+          "span": 12,
+          "attrs": {
+            "label": "首次采集范围"
+          },
+          "options": [
+            {
+              "value": "new_only",
+              "label": "启用后的新邮件"
+            },
+            {
+              "value": "since",
+              "label": "从指定时间开始"
+            }
+          ]
+        },
+        {
+          "id": "sinceAt",
+          "type": "ZZInput",
+          "model": "sinceAt",
+          "span": 12,
+          "attrs": {
+            "label": "历史起点（含时区）",
+            "placeholder": "2026-10-01T00:00:00+08:00"
+          }
+        },
+        {
+          "id": "intervalSeconds",
+          "type": "ZZNumber",
+          "model": "intervalSeconds",
+          "span": 12,
+          "attrs": {
+            "label": "同步间隔（秒）",
+            "min": 60,
+            "max": 3600
+          }
+        },
+        {
+          "id": "secret",
+          "type": "ZZInput",
+          "model": "secret",
+          "span": 12,
+          "attrs": {
+            "label": "客户端授权凭据",
+            "type": "password",
+            "autocomplete": "new-password",
+            "showPassword": true
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "name": [
+      {
+        "required": true,
+        "message": "请填写连接名称",
+        "trigger": "blur"
+      }
+    ],
+    "email": [
+      {
+        "required": true,
+        "message": "请填写邮箱",
+        "trigger": "blur"
+      }
+    ],
+    "host": [
+      {
+        "required": true,
+        "message": "请填写服务器",
+        "trigger": "blur"
+      }
+    ],
+    "folder": [
+      {
+        "required": true,
+        "message": "请填写文件夹",
+        "trigger": "blur"
+      }
+    ],
+    "ownerId": [
+      {
+        "required": true,
+        "message": "请填写负责人",
+        "trigger": "blur"
+      }
+    ]
+  }
+}

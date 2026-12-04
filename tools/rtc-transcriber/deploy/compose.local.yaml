@@ -1,0 +1,75 @@
+name: hr-rtc-local
+services:
+  livekit:
+    image: ${RTC_LIVEKIT_IMAGE:?Run local.py init}
+    command: ["--config", "/etc/livekit.yaml"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:7880:7880/tcp"
+      - "${RTC_BIND_IP:-127.0.0.1}:7881:7881/tcp"
+      - "${RTC_BIND_IP:-127.0.0.1}:7882:7882/udp"
+      - "${RTC_BIND_IP:-127.0.0.1}:3478:3478/udp"
+      - "${RTC_BIND_IP:-127.0.0.1}:30000-30039:30000-30039/udp"
+    volumes:
+      - ${RTC_STATE_DIR}/livekit.yaml:/etc/livekit.yaml:ro
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+  tls:
+    image: ${RTC_NGINX_IMAGE:?Run local.py init}
+    restart: unless-stopped
+    depends_on: [livekit]
+    read_only: true
+    ports: ["${RTC_BIND_IP:-127.0.0.1}:17443:8443/tcp"]
+    volumes:
+      - ${RTC_STATE_DIR}/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${RTC_STATE_DIR}/tls:/etc/hr-tls:ro
+    tmpfs: ["/tmp:size=16m,noexec,nosuid", "/var/cache/nginx:size=16m,noexec,nosuid", "/var/run:size=1m,noexec,nosuid"]
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+  funasr:
+    image: ${RTC_FUNASR_IMAGE:?Run local.py init}
+    entrypoint: ["/bin/bash", "/opt/hr/start-funasr-local.sh"]
+    working_dir: /tmp
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 6g
+    cpus: 4
+    ports: ["127.0.0.1:10096:10095/tcp"]
+    environment:
+      TZ: UTC
+      HOME: /tmp
+      MODELSCOPE_CACHE: /workspace/models/.modelscope
+      PYTHONPYCACHEPREFIX: /tmp/pycache
+      GLOG_minloglevel: "2"
+      GLOG_logtostderr: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      ALL_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      all_proxy: ""
+      NO_PROXY: "*"
+    volumes:
+      - ./start-funasr-local.sh:/opt/hr/start-funasr-local.sh:ro
+      - ${RTC_STATE_DIR}/models:/workspace/models
+    tmpfs: ["/tmp:size=1g,nosuid"]
+    ulimits:
+      core: {soft: 0, hard: 0}
+    # Suppress provider output entirely: upstream INFO output can contain transcripts.
+    logging: {driver: none}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',10095),2).close()"]
+      interval: 20s
+      timeout: 4s
+      start_period: 30m
+      retries: 3

@@ -1,0 +1,47 @@
+{
+  "datasetId": "list",
+  "modelId": "xj",
+  "datasetType": "sql",
+  "datasetDesc": "xj测试查询",
+  "model": "xj测试数据",
+  "table": {
+    "name": "t_xj",
+    "alias": "t1",
+    "keyFields": [
+      "id",
+      "value"
+    ]
+  },
+  "joins": {
+    "cols": [
+      "*"
+    ]
+  },
+  "conditions": {
+    "join": "and",
+    "items": [
+      {
+        "key": "id",
+        "var": "id",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "name",
+        "var": "name",
+        "values": [],
+        "compare": 50
+      },
+      {
+        "key": "age",
+        "var": "age",
+        "values": [],
+        "compare": 10
+      }
+    ]
+  },
+  "navi": {
+    "page": 1,
+    "size": 20
+  }
+}

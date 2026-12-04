@@ -1,0 +1,640 @@
+{
+    "form": [
+        {
+            "group": "基本信息",
+            "style": "",
+            "formItems": [
+                {
+                    "id": "id",
+                    "type": "ZZNumber",
+                    "model": "id",
+                    "isHidden": 1
+                },
+                {
+                    "id": "menuId",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "菜单id",
+                        "placeholder": "菜单id"
+                    },
+                    "model": "menuId",
+                    "isHidden": 0
+                },
+                {
+                    "id": "menuName",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "菜单名称",
+                        "placeholder": "菜单名称"
+                    },
+                    "model": "menuName",
+                    "isHidden": 0
+                },
+                {
+                    "id": "menuIcon",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "图标",
+                        "placeholder": "图标"
+                    },
+                    "model": "menuIcon",
+                    "isHidden": 0
+                },
+                {
+                    "id": "menuSeq",
+                    "span": 8,
+                    "type": "ZZNumber",
+                    "attrs": {
+                        "label": "序号",
+                        "placeholder": "序号"
+                    },
+                    "model": "menuSeq",
+                    "isHidden": 0
+                },
+                {
+                    "id": "isDaemon",
+                    "span": 8,
+                    "type": "ZZSwitch",
+                    "attrs": {
+                        "label": "是否后台菜单",
+                        "placeholder": "是否后台菜单"
+                    },
+                    "model": "isDaemon",
+                    "isHidden": 0
+                },
+                {
+                    "id": "isHidden",
+                    "span": 8,
+                    "type": "ZZSwitch",
+                    "attrs": {
+                        "label": "是否隐藏",
+                        "placeholder": "是否隐藏"
+                    },
+                    "model": "isHidden",
+                    "isHidden": 0
+                },
+                {
+                    "id": "parentMenuId",
+                    "span": 8,
+                    "type": "ZZCascader",
+                    "attrs": {
+                        "label": "上级菜单id",
+                        "placeholder": "上级菜单id"
+                    },
+                    "model": "parentMenuId",
+                    "props": {
+                        "lazy": true,
+                        "emitPath": false,
+                        "checkStrictly": true
+                    },
+                    "isHidden": 0,
+                    "datasetId": "menu.findByParent",
+                    "fetchType": 2,
+                    "labelField": "menuName",
+                    "valueField": "menuId",
+                    "fetchMethod": "i",
+                    "parentField": "parentMenuId"
+                },
+                {
+                    "id": "menuTree",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "上下级",
+                        "placeholder": "上下级"
+                    },
+                    "model": "menuTree",
+                    "isHidden": 1
+                },
+                {
+                    "id": "client",
+                    "span": 8,
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "客户端",
+                        "placeholder": "客户端"
+                    },
+                    "model": "client",
+                    "isHidden": 0
+                },
+                {
+                    "id": "hideClose",
+                    "span": 8,
+                    "type": "ZZSwitch",
+                    "attrs": {
+                        "label": "隐藏关闭按钮",
+                        "placeholder": "隐藏关闭按钮"
+                    },
+                    "model": "hideClose",
+                    "isHidden": 0
+                },
+                {
+                    "id": "applicationId",
+                    "span": 8,
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "应用id",
+                        "placeholder": "应用id"
+                    },
+                    "model": "applicationId",
+                    "isHidden": 0,
+                    "datasetId": "application.list",
+                    "fetchType": 2,
+                    "labelField": "applicationName",
+                    "valueField": "applicationId"
+                },
+                {
+                    "id": "attr",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "自定义属性",
+                        "placeholder": "自定义属性"
+                    },
+                    "model": "attr",
+                    "isHidden": 0
+                }
+            ],
+            "titleStyle": ""
+        },
+        {
+            "group": "路由信息",
+            "style": "",
+            "formItems": [
+                {
+                    "id": "routerName",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "路由名称",
+                        "placeholder": "路由名称"
+                    },
+                    "model": "routerName",
+                    "isHidden": 0
+                },
+                {
+                    "id": "routerPath",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "路由地址",
+                        "placeholder": "路由地址"
+                    },
+                    "model": "routerPath",
+                    "isHidden": 0
+                },
+                {
+                    "id": "routerRedirect",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "直接跳转",
+                        "placeholder": "直接跳转"
+                    },
+                    "model": "routerRedirect",
+                    "isHidden": 0
+                },
+                {
+                    "id": "component",
+                    "span": 8,
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "组件路径",
+                        "placeholder": "组件路径"
+                    },
+                    "model": "component",
+                    "isHidden": 0
+                }
+            ],
+            "titleStyle": ""
+        },
+        {
+            "group": "按钮设置",
+            "style": "",
+            "formItems": [
+                {
+                    "id": "btnObj",
+                    "slot": "btnObj",
+                    "span": 24,
+                    "type": "ZZInput",
+                    "model": "btnObj",
+                    "isHidden": 0
+                }
+            ],
+            "titleStyle": ""
+        },
+        {
+            "group": "业务组件",
+            "style": "",
+            "formItems": [
+                {
+                    "id": "isBusi",
+                    "span": 8,
+                    "type": "ZZSwitch",
+                    "attrs": {
+                        "label": "使用业务组件"
+                    },
+                    "model": "isBusi",
+                    "isHidden": 0
+                },
+                {
+                    "id": "busiMode",
+                    "span": 8,
+                    "type": "ZZSelect",
+                    "attrs": {
+                        "label": "组件模式",
+                        "placeholder": "0-替换 1-单个嵌入 2-多个嵌入 3-弹窗"
+                    },
+                    "model": "busiMode",
+                    "options": [
+                        {
+                            "label": "只使用组件",
+                            "value": 1
+                        },
+                        {
+                            "label": "替换",
+                            "value": 2
+                        },
+                        {
+                            "label": "单个嵌入",
+                            "value": 3
+                        },
+                        {
+                            "label": "多个嵌入",
+                            "value": 4
+                        },
+                        {
+                            "label": "弹窗",
+                            "value": 5
+                        }
+                    ],
+                    "isHidden": 1
+                },
+                {
+                    "id": "busiComponentObj",
+                    "span": 8,
+                    "type": "ZZOpenSelect",
+                    "attrs": {
+                        "label": "业务组件编号",
+                        "placeholder": "业务组件编号"
+                    },
+                    "model": "busiComponentObj",
+                    "isHidden": 1,
+                    "datasetId": "busiComponent.list",
+                    "fetchType": 2,
+                    "labelField": "code",
+                    "valueField": "code"
+                }
+            ],
+            "titleStyle": ""
+        }
+    ],
+    "joins": {
+        "cols": [
+            "t1.id as id",
+            "t1.menu_id as menu_id",
+            "t1.menu_name as menu_name",
+            "t1.menu_icon as menu_icon",
+            "t1.menu_seq as menu_seq",
+            "t1.is_daemon as is_daemon",
+            "t1.is_hidden as is_hidden",
+            "t1.parent_menu_id as parent_menu_id",
+            "t1.menu_tree as menu_tree",
+            "t1.client as client",
+            "t1.hide_close as hide_close",
+            "t1.router_redirect as router_redirect",
+            "t1.router_name as router_name",
+            "t1.router_path as router_path",
+            "t1.component as component",
+            "t1.application_id as application_id",
+            "t1.attr as attr",
+            "t1.busi_component as busi_component",
+            "t1.busi_mode as busi_mode",
+            "t2.menu_name as menu_name"
+        ],
+        "joins": [
+            {
+                "type": "LEFT",
+                "alias": "t2",
+                "table": "zz_menu",
+                "conditions": [
+                    "t1.parent_menu_id = t2.menu_id",
+                    "t1.application_id = t2.application_id"
+                ]
+            }
+        ]
+    },
+    "order": [
+        "t1.menu_id asc"
+    ],
+    "table": {
+        "name": "zz_menu",
+        "alias": "t1",
+        "keyFields": [
+            "id"
+        ]
+    },
+    "button": {
+        "btns": [
+            {
+                "btn": {
+                    "buttonId": "detail"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "modify"
+                }
+            },
+            {
+                "btn": {
+                    "buttonId": "remove"
+                }
+            }
+        ]
+    },
+    "columns": [
+        {
+            "field": "id",
+            "width": 80,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "menuId",
+            "title": "菜单id",
+            "width": 150,
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "menuName",
+            "title": "菜单名称",
+            "width": 200,
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "menuIcon",
+            "title": "图标",
+            "width": 100,
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "slot": "menuSeq",
+            "field": "menuSeq",
+            "title": "序号",
+            "width": 200,
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "isDaemon",
+            "title": "是否后台菜单",
+            "width": 150,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "isHidden",
+            "title": "是否隐藏",
+            "width": 100,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "parentMenuId",
+            "title": "上级菜单id",
+            "width": 150,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "menuTree",
+            "title": "上下级",
+            "width": 80,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "client",
+            "title": "客户端",
+            "width": "200",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "hideClose",
+            "title": "隐藏关闭按钮",
+            "width": 150,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "routerRedirect",
+            "title": "直接跳转",
+            "width": 100,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "routerName",
+            "title": "路由名称",
+            "width": "200",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "routerPath",
+            "title": "路由地址",
+            "width": "100",
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "component",
+            "title": "组件路径",
+            "width": "200",
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "applicationId",
+            "title": "应用id",
+            "width": 100,
+            "visible": true,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "attr",
+            "title": "自定义属性",
+            "width": 125,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "busiComponent",
+            "title": "业务组件编号",
+            "width": 150,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        },
+        {
+            "field": "busiMode",
+            "title": "0-替换 1-单个嵌入 2-多个嵌入 3-弹窗",
+            "width": 575,
+            "visible": false,
+            "sortable": true,
+            "resizable": true,
+            "show-overflow": "ellipsis"
+        }
+    ],
+    "conditions": {
+        "join": "and",
+        "items": [
+            {
+                "key": "applicationId",
+                "var": "application_id",
+                "values": [
+                ],
+                "compare": 10
+            },
+            {
+                "key": "menuId",
+                "var": "t1.menu_id",
+                "join": "and",
+                "values": [
+                ],
+                "compare": 50
+            },
+            {
+                "key": "menuName",
+                "var": "t1.menu_name",
+                "join": "and",
+                "values": [
+                ],
+                "compare": 50
+            },
+            {
+                "key": "parentMenuId",
+                "var": "t1.parent_menu_id",
+                "join": "and",
+                "values": [
+                ],
+                "compare": 50
+            },
+            {
+                "key": "id",
+                "var": "t1.id",
+                "join": "and",
+                "values": [
+                ],
+                "compare": 10
+            }
+        ]
+    },
+    "condition-form": [
+        {
+            "formItems": [
+                {
+                    "id": "menuId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "菜单id",
+                        "clearable": true,
+                        "placeholder": "菜单id"
+                    },
+                    "model": "menuId",
+                    "isHidden": 0
+                },
+                {
+                    "id": "menuName",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "菜单名称",
+                        "clearable": true,
+                        "placeholder": "菜单名称"
+                    },
+                    "model": "menuName",
+                    "isHidden": 0
+                },
+                {
+                    "id": "parentMenuId",
+                    "type": "ZZInput",
+                    "attrs": {
+                        "label": "上级菜单id",
+                        "clearable": true,
+                        "placeholder": "上级菜单id"
+                    },
+                    "model": "parentMenuId",
+                    "isHidden": 0
+                }
+            ]
+        }
+    ],
+    "postProcessors": [
+        {
+            "name": "formatter",
+            "config": {
+                "isDaemon": [
+                    {
+                        "name": "enumFormatter",
+                        "default": ""
+                    }
+                ],
+                "isHidden": [
+                    {
+                        "name": "enumFormatter",
+                        "default": ""
+                    }
+                ],
+                "hideClose": [
+                    {
+                        "name": "enumFormatter",
+                        "default": ""
+                    }
+                ]
+            }
+        }
+    ]
+}
